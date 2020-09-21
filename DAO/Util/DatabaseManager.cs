@@ -20,7 +20,7 @@ namespace DAO.Util
         private  DatabaseManager() { }
 
         private static DatabaseManager _instance;
-
+       
         public static DatabaseManager getInstance()
         {
             if (_instance == null)
@@ -56,6 +56,11 @@ namespace DAO.Util
             SqlCommand cmd = new SqlCommand(query, sqlConnection);
             SqlDataReader reader = cmd.ExecuteReader();
             return reader;
+        }
+
+        public void testFunction()
+        {
+            int num = 0;
         }
 
     }
