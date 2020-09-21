@@ -9,7 +9,7 @@
 - Have a basic knowledge of the `C# programming language`
 - Familiar with `Visual Studio IDE`
 - Higher design with the `Bunifu library`
-- proficient in using `SQL server`
+- Proficient in using `SQL server`
 
 ### Clone
 
