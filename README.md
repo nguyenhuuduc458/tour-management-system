@@ -13,7 +13,7 @@
 
 ### Clone
 
-- Clone this repository to your local machine using  `https://github.com/nguyenhuuduc458/PhanLop.git`
+- Clone this repository to your local machine using  `https://gitlab.com/nguyenhuuduc458/PhanLop.git`
 
 ### Team 
 > Nguyễn Hữu Đức 
