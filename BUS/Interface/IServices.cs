@@ -7,7 +7,8 @@ using System.Threading.Tasks;
 
 namespace BUS.Interface
 {
-    public interface IServices<T> where T : class
+    public interface IServices<T> 
+        where T : class
     {
         IEnumerable<T> GetAll();
         T GetById(int id);
@@ -19,4 +20,4 @@ namespace BUS.Interface
         void DeleteRange(IEnumerable<T> entities);
     }
 }
-}
+
