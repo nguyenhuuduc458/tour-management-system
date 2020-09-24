@@ -6,15 +6,17 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Linq.Expressions;
 using System.Data.Entity;
+using DTO;
 
 namespace DAO.Repository
 {
     public class Repository<T> : IRepository<T> where T : class
     {
-        protected readonly DbContext Context;
-        public Repository(DbContext context)
+        protected DbContext Context;
+        public Repository()
         {
-            Context = context;
+            //Context = context;
+            Context = new TourManagementEntities();
         }
         public void Delete(T entity)
         {
@@ -33,7 +35,7 @@ namespace DAO.Repository
 
         public IEnumerable<T> GetAll()
         {
-            return Context.Set<T>().ToList();
+            return Context.Set<T>();
         }
         public T GetById(int id)
         {
