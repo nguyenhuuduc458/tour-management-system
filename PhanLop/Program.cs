@@ -1,5 +1,7 @@
-﻿using BUS.Services;
+
+using BUS.Services;
 using DTO;
+using PhanLop.UI.TourUI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,20 +18,20 @@ namespace PhanLop
         [STAThread]
         static void Main()
         {
-            //Application.EnableVisualStyles();
-            //Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new Form1());
-            CustomerServices service = CustomerServices.getInstance();
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new TourFRM());
+            //CustomerServices service = CustomerServices.getInstance();
             //IEnumerable<Customer> test = service.GetAll();
             //Customer hien = service.GetById(1);
             //Console.WriteLine(hien.FirstName);
             ////Console.WriteLine(test.ToList().ToString()); 
 
-            IEnumerable<Customer> test = service.searchByName("Minh");
-            foreach (Customer c in test)
-            {
-                Console.WriteLine(c.FirstName + " " + c.LastName);
-            }
+            //IEnumerable<Customer> test = service.searchByName("Minh");
+            //foreach (Customer c in test)
+            //{
+            //    Console.WriteLine(c.FirstName + " " + c.LastName);
+            //}
         }
     }
 }
