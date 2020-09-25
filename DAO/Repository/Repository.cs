@@ -37,6 +37,14 @@ namespace DAO.Repository
         {
             return Context.Set<T>();
         }
+
+        public T GetById(string id)
+        {
+            string nameId = typeof(T).FullName;
+            //return Context.Set<T>().Where(i => i.)
+            return null;
+        }
+
         public T GetById(int id)
         {
             return Context.Set<T>().Find(id);

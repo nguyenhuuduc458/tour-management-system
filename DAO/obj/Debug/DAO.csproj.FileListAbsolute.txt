@@ -9,14 +9,3 @@ D:\HKII_4\BS_classification model\PhanLop\DAO\bin\Debug\EntityFramework.SqlServe
 D:\HKII_4\BS_classification model\PhanLop\DAO\obj\Debug\DAO.csprojResolveAssemblyReference.cache
 D:\HKII_4\BS_classification model\PhanLop\DAO\obj\Debug\DAO.dll
 D:\HKII_4\BS_classification model\PhanLop\DAO\obj\Debug\DAO.pdb
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\bin\Debug\DAO.dll
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\bin\Debug\DAO.pdb
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\bin\Debug\DTO.dll
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\bin\Debug\EntityFramework.dll
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\bin\Debug\EntityFramework.SqlServer.dll
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\bin\Debug\DTO.pdb
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\bin\Debug\EntityFramework.xml
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\bin\Debug\EntityFramework.SqlServer.xml
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\obj\Debug\DAO.csprojResolveAssemblyReference.cache
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\obj\Debug\DAO.dll
-E:\Baitap\HK7\PhanLop\PhanLop\DAO\obj\Debug\DAO.pdb
