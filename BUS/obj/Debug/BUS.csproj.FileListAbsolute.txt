@@ -20,3 +20,14 @@ E:\Baitap\HK7\PhanLop\PhanLop\BUS\bin\Debug\EntityFramework.xml
 E:\Baitap\HK7\PhanLop\PhanLop\BUS\obj\Debug\BUS.csprojResolveAssemblyReference.cache
 E:\Baitap\HK7\PhanLop\PhanLop\BUS\obj\Debug\BUS.dll
 E:\Baitap\HK7\PhanLop\PhanLop\BUS\obj\Debug\BUS.pdb
+D:\IT\XDPMPL\PhanLop\BUS\bin\Debug\BUS.dll
+D:\IT\XDPMPL\PhanLop\BUS\bin\Debug\BUS.pdb
+D:\IT\XDPMPL\PhanLop\BUS\bin\Debug\DAO.dll
+D:\IT\XDPMPL\PhanLop\BUS\bin\Debug\DTO.dll
+D:\IT\XDPMPL\PhanLop\BUS\bin\Debug\EntityFramework.dll
+D:\IT\XDPMPL\PhanLop\BUS\bin\Debug\DAO.pdb
+D:\IT\XDPMPL\PhanLop\BUS\bin\Debug\DTO.pdb
+D:\IT\XDPMPL\PhanLop\BUS\bin\Debug\EntityFramework.xml
+D:\IT\XDPMPL\PhanLop\BUS\obj\Debug\BUS.csprojResolveAssemblyReference.cache
+D:\IT\XDPMPL\PhanLop\BUS\obj\Debug\BUS.dll
+D:\IT\XDPMPL\PhanLop\BUS\obj\Debug\BUS.pdb

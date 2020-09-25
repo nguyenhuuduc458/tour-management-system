@@ -57,7 +57,7 @@
             this.topPanel.ForeColor = System.Drawing.SystemColors.ControlText;
             this.topPanel.Location = new System.Drawing.Point(0, 0);
             this.topPanel.Name = "topPanel";
-            this.topPanel.Size = new System.Drawing.Size(817, 50);
+            this.topPanel.Size = new System.Drawing.Size(890, 50);
             this.topPanel.TabIndex = 0;
             // 
             // btnMinimize
@@ -83,7 +83,7 @@
             this.btnMinimize.IconVisible = true;
             this.btnMinimize.IconZoom = 90D;
             this.btnMinimize.IsTab = false;
-            this.btnMinimize.Location = new System.Drawing.Point(749, 12);
+            this.btnMinimize.Location = new System.Drawing.Point(822, 12);
             this.btnMinimize.Name = "btnMinimize";
             this.btnMinimize.Normalcolor = System.Drawing.Color.Transparent;
             this.btnMinimize.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
@@ -95,6 +95,7 @@
             this.btnMinimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnMinimize.Textcolor = System.Drawing.Color.DimGray;
             this.btnMinimize.TextFont = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMinimize.Click += new System.EventHandler(this.btnMinimize_Click);
             // 
             // btnClose
             // 
@@ -119,7 +120,7 @@
             this.btnClose.IconVisible = true;
             this.btnClose.IconZoom = 90D;
             this.btnClose.IsTab = false;
-            this.btnClose.Location = new System.Drawing.Point(780, 12);
+            this.btnClose.Location = new System.Drawing.Point(853, 12);
             this.btnClose.Name = "btnClose";
             this.btnClose.Normalcolor = System.Drawing.Color.Transparent;
             this.btnClose.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
@@ -131,6 +132,7 @@
             this.btnClose.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnClose.Textcolor = System.Drawing.Color.DimGray;
             this.btnClose.TextFont = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // lblFRM
             // 
@@ -155,9 +157,9 @@
             // contentPanel
             // 
             this.contentPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.contentPanel.Location = new System.Drawing.Point(0, 108);
+            this.contentPanel.Location = new System.Drawing.Point(0, 103);
             this.contentPanel.Name = "contentPanel";
-            this.contentPanel.Size = new System.Drawing.Size(817, 357);
+            this.contentPanel.Size = new System.Drawing.Size(890, 635);
             this.contentPanel.TabIndex = 3;
             // 
             // btnTourList
@@ -213,7 +215,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(817, 465);
+            this.ClientSize = new System.Drawing.Size(890, 738);
             this.Controls.Add(this.btnTourType);
             this.Controls.Add(this.btnTourList);
             this.Controls.Add(this.contentPanel);

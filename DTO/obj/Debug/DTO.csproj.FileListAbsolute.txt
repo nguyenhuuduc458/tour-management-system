@@ -18,3 +18,13 @@ E:\Baitap\HK7\PhanLop\PhanLop\DTO\bin\Debug\EntityFramework.SqlServer.xml
 E:\Baitap\HK7\PhanLop\PhanLop\DTO\obj\Debug\DTO.csprojResolveAssemblyReference.cache
 E:\Baitap\HK7\PhanLop\PhanLop\DTO\obj\Debug\DTO.dll
 E:\Baitap\HK7\PhanLop\PhanLop\DTO\obj\Debug\DTO.pdb
+D:\IT\XDPMPL\PhanLop\DTO\bin\Debug\DTO.dll.config
+D:\IT\XDPMPL\PhanLop\DTO\bin\Debug\DTO.dll
+D:\IT\XDPMPL\PhanLop\DTO\bin\Debug\DTO.pdb
+D:\IT\XDPMPL\PhanLop\DTO\bin\Debug\EntityFramework.dll
+D:\IT\XDPMPL\PhanLop\DTO\bin\Debug\EntityFramework.SqlServer.dll
+D:\IT\XDPMPL\PhanLop\DTO\bin\Debug\EntityFramework.xml
+D:\IT\XDPMPL\PhanLop\DTO\bin\Debug\EntityFramework.SqlServer.xml
+D:\IT\XDPMPL\PhanLop\DTO\obj\Debug\DTO.csprojResolveAssemblyReference.cache
+D:\IT\XDPMPL\PhanLop\DTO\obj\Debug\DTO.dll
+D:\IT\XDPMPL\PhanLop\DTO\obj\Debug\DTO.pdb
