@@ -222,21 +222,21 @@
   <data name="btnDeleteLocationOrderNumber.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADkAAAAsCAYAAADfAxCtAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADeSURBVGhD7dG9CsFRGMfxM1ooWUgiuQwvSSFvWeQK7Fb3
-        IIPRRZhtyqb8HRYLKZNk8E7e+uucTu6A4dfvU8/yPNO3RxAR0S+5osNsqDiRzvjIRhjV4kvLmskTwp+V
-        lVhtthvIo41CtVQbi0MwP27oyEBOLqfziznj2J9etidlXXWkei8q1cZIBIxEwUgUjETBSBSMRMFIFIxE
-        wUgUjETBSBSMRMFIFN9Ib0ZuV+u7WeO43d+2O2k9dWS4JJv11upsbjA63c0jUp72dKQSLMi2ei3S6MBE
-        32ESiYj+RYgPwqdpY+YeJ/4AAAAASUVORK5CYII=
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADjSURBVGhD7dmxCkFRHMdxL2A0eQNvYDEp3QcwqvsAsrKI
+        F7AwGJhsBnVHi8UsIkl0Rbcb3UEnkm7RX8c9ue/w8/vWbzln+nTGk1BKCfqIRBmRKPsvpDPxpVDeSDI3
+        g5i29EZejByOfbEqW5kuboKStthNV1qDY4TM2mtZ7h/mGid1f0namkdI/byoaRuRCBGJEpEoEYkSkSgR
+        iRKRKBGJEpEoEYkSkSgRiRKRKP2QmeJKTufQHOP0DN+Sypu/kEb3INWOZ65w6juBlOq7CKlXa7vfp0Wa
+        Bl6Ca4xEHpEoIxJjSj7qU1Y1bO27hwAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="btnInsertLocationOrderNumber.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADkAAAAsCAYAAADfAxCtAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADeSURBVGhD7dG9CsFRGMfxM1ooWUgiuQwvSSFvWeQK7Fb3
-        IIPRRZhtyqb8HRYLKZNk8E7e+uucTu6A4dfvU8/yPNO3RxAR0S+5osNsqDiRzvjIRhjV4kvLmskTwp+V
-        lVhtthvIo41CtVQbi0MwP27oyEBOLqfziznj2J9etidlXXWkei8q1cZIBIxEwUgUjETBSBSMRMFIFIxE
-        wUgUjETBSBSMRMFIFN9Ib0ZuV+u7WeO43d+2O2k9dWS4JJv11upsbjA63c0jUp72dKQSLMi2ei3S6MBE
-        32ESiYj+RYgPwqdpY+YeJ/4AAAAASUVORK5CYII=
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADjSURBVGhD7dmxCkFRHMdxL2A0eQNvYDEp3QcwqvsAsrKI
+        F7AwGJhsBnVHi8UsIkl0Rbcb3UEnkm7RX8c9ue/w8/vWbzln+nTGk1BKCfqIRBmRKPsvpDPxpVDeSDI3
+        g5i29EZejByOfbEqW5kuboKStthNV1qDY4TM2mtZ7h/mGid1f0namkdI/byoaRuRCBGJEpEoEYkSkSgR
+        iRKRKBGJEpEoEYkSkSgRiRKRKP2QmeJKTufQHOP0DN+Sypu/kEb3INWOZ65w6juBlOq7CKlXa7vfp0Wa
+        Bl6Ca4xEHpEoIxJjSj7qU1Y1bO27hwAAAABJRU5ErkJggg==
 </value>
   </data>
   <metadata name="bdsLocation.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">

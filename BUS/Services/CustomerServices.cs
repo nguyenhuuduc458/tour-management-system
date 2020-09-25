@@ -8,13 +8,14 @@ using DTO;
 using System.Linq.Expressions;
 //using DAO.UnitOfWork;
 using DAO.Repository;
+using DAO.Interface;
 
 namespace BUS.Services
 {
     public class CustomerServices : Services<Customer>, ICustomerServices
     {
         private static CustomerServices instance;
-        private CustomerRepository customerRepository;
+        private ICustomerRepository customerRepository;
 
         private CustomerServices() : base()
         {

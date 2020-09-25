@@ -9,6 +9,6 @@ namespace DAO.Interface
 {
     public interface ICustomerRepository : IRepository<Customer>
     {
-        IEnumerable<Customer> getAll();
+        IEnumerable<Customer> searchByName(String request);
     }
 }

@@ -1,23 +1,25 @@
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\PhanLop.exe.config
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\PhanLop.exe
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\PhanLop.pdb
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\Bunifu_UI_v1.5.4.dll
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\BUS.dll
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\DTO.dll
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\MetroFramework.Design.dll
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\MetroFramework.dll
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\MetroFramework.Fonts.dll
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\DAO.dll
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\EntityFramework.dll
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\BUS.pdb
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\DTO.pdb
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\DAO.pdb
-D:\IT\XDPMPL\PhanLop\PhanLop\bin\Debug\EntityFramework.xml
-D:\IT\XDPMPL\PhanLop\PhanLop\obj\Debug\PhanLop.csprojResolveAssemblyReference.cache
-D:\IT\XDPMPL\PhanLop\PhanLop\obj\Debug\PhanLop.MainFRM.resources
-D:\IT\XDPMPL\PhanLop\PhanLop\obj\Debug\PhanLop.Properties.Resources.resources
-D:\IT\XDPMPL\PhanLop\PhanLop\obj\Debug\PhanLop.UI.TourUI.TourFRM.resources
-D:\IT\XDPMPL\PhanLop\PhanLop\obj\Debug\PhanLop.UI.TourUI.TourUC.resources
-D:\IT\XDPMPL\PhanLop\PhanLop\obj\Debug\PhanLop.csproj.GenerateResource.Cache
-D:\IT\XDPMPL\PhanLop\PhanLop\obj\Debug\PhanLop.exe
-D:\IT\XDPMPL\PhanLop\PhanLop\obj\Debug\PhanLop.pdb
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\PhanLop.exe.config
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\PhanLop.exe
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\PhanLop.pdb
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\Bunifu_UI_v1.5.4.dll
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\BUS.dll
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\DTO.dll
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\EntityFramework.dll
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\EntityFramework.SqlServer.dll
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\MetroFramework.Design.dll
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\MetroFramework.dll
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\MetroFramework.Fonts.dll
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\DAO.dll
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\BUS.pdb
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\DTO.pdb
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\EntityFramework.xml
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\EntityFramework.SqlServer.xml
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\bin\Debug\DAO.pdb
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\obj\Debug\PhanLop.csprojResolveAssemblyReference.cache
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\obj\Debug\PhanLop.MainFRM.resources
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\obj\Debug\PhanLop.Properties.Resources.resources
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\obj\Debug\PhanLop.UI.TourUI.TourFRM.resources
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\obj\Debug\PhanLop.UI.TourUI.TourUC.resources
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\obj\Debug\PhanLop.csproj.GenerateResource.Cache
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\obj\Debug\PhanLop.exe
+D:\HKII_4\BS_classification model\PhanLop\PhanLop\obj\Debug\PhanLop.pdb

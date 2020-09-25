@@ -6,14 +6,15 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Linq.Expressions;
 using DAO.Repository;
+using DAO.Interface;
 
 namespace BUS.Services
 {
 
-    public class Services<T>
+    public class Services<T> : IServices<T>
         where T : class
     {
-        private Repository<T> repository;
+        private IRepository<T> repository;
 
         public Services()
         {
@@ -41,6 +42,12 @@ namespace BUS.Services
         {
             //throw new NotImplementedException();
             return repository.GetAll();
+        }
+
+        public T GetById(string id)
+        {
+            //Expression<Func<T, bool>> predicate = { (id) => repository.Where() };
+            return repository.GetById(id);
         }
 
         public T GetById(int id)
