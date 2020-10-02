@@ -118,10 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <metadata name="bdsTourType.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>354, 17</value>
-  </metadata>
-  <metadata name="bdsTourType.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>354, 17</value>
+    <value>17, 14</value>
   </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="btnInsertTour.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -157,33 +154,35 @@
         XDf7iQtOXHDighMXW4o/H33kS4uWSooAAAAASUVORK5CYII=
 </value>
   </data>
-  <metadata name="bdsTour.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
+  <metadata name="TourId.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
   </metadata>
-  <data name="btnDeleteLocationOrderNumber.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAAEgAAAAsCAYAAADGiP4LAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEFSURBVGhD7dK/SgJQFMfxO7oUiEsRoUSPUUoIJZrSIj6B
-        e6vvIA2OPURzm9AWpDcXlyJwCnGoNAv7w7V7u7QE/tak7wfOcs725RgAAJbf6s5lIVO+tivZK/ffx3dY
-        37f1mMaYjYKt7tb7Dxd27OCc71Br3D6lS91GCLRZtHe9m2k8w3ucfLhUvvMSAvm3wm++C4EWIJBAIIFA
-        AoEEAgkEEggkEEggkEAggUACgQQCCQQSCCQQSCCQQCCBQAKBBAIJBBIIJBBIIJDwE2jtwI4G97O4hvc6
-        +3TJvc57CLRVsc3jk8FzvOHL6dnwbfuodx4CeelD2/IvxXxPiJNrJ2IeAMDfY8wcz1zlHOAAHQ0AAAAA
-        SUVORK5CYII=
-</value>
-  </data>
-  <data name="btnInsertLocationOrderNumber.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAAEgAAAAsCAYAAADGiP4LAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEFSURBVGhD7dK/SgJQFMfxO7oUiEsRoUSPUUoIJZrSIj6B
-        e6vvIA2OPURzm9AWpDcXlyJwCnGoNAv7w7V7u7QE/tak7wfOcs725RgAAJbf6s5lIVO+tivZK/ffx3dY
-        37f1mMaYjYKt7tb7Dxd27OCc71Br3D6lS91GCLRZtHe9m2k8w3ucfLhUvvMSAvm3wm++C4EWIJBAIIFA
-        AoEEAgkEEggkEEggkEAggUACgQQCCQQSCCQQSCCQQCCBQAKBBAIJBBIIJBBIIJDwE2jtwI4G97O4hvc6
-        +3TJvc57CLRVsc3jk8FzvOHL6dnwbfuodx4CeelD2/IvxXxPiJNrJ2IeAMDfY8wcz1zlHOAAHQ0AAAAA
-        SUVORK5CYII=
-</value>
-  </data>
+  <metadata name="TourTypeId.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="TourPriceId.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="TourName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="TourFeature.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="TourDep.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="TourDes.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Price.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="TourTypeName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <metadata name="bdsTourPrice.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>113, 17</value>
+    <value>248, 15</value>
   </metadata>
   <data name="btnClearTourPrice.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -214,6 +213,28 @@
         lVhtthvIo41CtVQbi0MwP27oyEBOLqfziznj2J9etidlXXWkei8q1cZIBIxEwUgUjETBSBSMRMFIFIxE
         wUgUjETBSBSMRMFIFN9Ib0ZuV+u7WeO43d+2O2k9dWS4JJv11upsbjA63c0jUp72dKQSLMi2ei3S6MBE
         32ESiYj+RYgPwqdpY+YeJ/4AAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btnSaveLocationOrderNumber.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAEgAAAAsCAYAAADGiP4LAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEFSURBVGhD7dK/SgJQFMfxO7oUiEsRoUSPUUoIJZrSIj6B
+        e6vvIA2OPURzm9AWpDcXlyJwCnGoNAv7w7V7u7QE/tak7wfOcs725RgAAJbf6s5lIVO+tivZK/ffx3dY
+        37f1mMaYjYKt7tb7Dxd27OCc71Br3D6lS91GCLRZtHe9m2k8w3ucfLhUvvMSAvm3wm++C4EWIJBAIIFA
+        AoEEAgkEEggkEEggkEAggUACgQQCCQQSCCQQSCCQQCCBQAKBBAIJBBIIJBBIIJDwE2jtwI4G97O4hvc6
+        +3TJvc57CLRVsc3jk8FzvOHL6dnwbfuodx4CeelD2/IvxXxPiJNrJ2IeAMDfY8wcz1zlHOAAHQ0AAAAA
+        SUVORK5CYII=
+</value>
+  </data>
+  <data name="btnInsertLocationOrderNumber.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAEgAAAAsCAYAAADGiP4LAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEFSURBVGhD7dK/SgJQFMfxO7oUiEsRoUSPUUoIJZrSIj6B
+        e6vvIA2OPURzm9AWpDcXlyJwCnGoNAv7w7V7u7QE/tak7wfOcs725RgAAJbf6s5lIVO+tivZK/ffx3dY
+        37f1mMaYjYKt7tb7Dxd27OCc71Br3D6lS91GCLRZtHe9m2k8w3ucfLhUvvMSAvm3wm++C4EWIJBAIIFA
+        AoEEAgkEEggkEEggkEAggUACgQQCCQQSCCQQSCCQQCCBQAKBBAIJBBIIJBBIIJDwE2jtwI4G97O4hvc6
+        +3TJvc57CLRVsc3jk8FzvOHL6dnwbfuodx4CeelD2/IvxXxPiJNrJ2IeAMDfY8wcz1zlHOAAHQ0AAAAA
+        SUVORK5CYII=
 </value>
   </data>
   <data name="btnClearLocation.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -247,8 +268,19 @@
         32ESiYj+RYgPwqdpY+YeJ/4AAAAASUVORK5CYII=
 </value>
   </data>
+  <data name="btnDeleteLocationOrderNumber.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAEgAAAAsCAYAAADGiP4LAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEFSURBVGhD7dK/SgJQFMfxO7oUiEsRoUSPUUoIJZrSIj6B
+        e6vvIA2OPURzm9AWpDcXlyJwCnGoNAv7w7V7u7QE/tak7wfOcs725RgAAJbf6s5lIVO+tivZK/ffx3dY
+        37f1mMaYjYKt7tb7Dxd27OCc71Br3D6lS91GCLRZtHe9m2k8w3ucfLhUvvMSAvm3wm++C4EWIJBAIIFA
+        AoEEAgkEEggkEEggkEAggUACgQQCCQQSCCQQSCCQQCCBQAKBBAIJBBIIJBBIIJDwE2jtwI4G97O4hvc6
+        +3TJvc57CLRVsc3jk8FzvOHL6dnwbfuodx4CeelD2/IvxXxPiJNrJ2IeAMDfY8wcz1zlHOAAHQ0AAAAA
+        SUVORK5CYII=
+</value>
+  </data>
   <metadata name="bdsLocation.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>236, 17</value>
+    <value>139, 14</value>
   </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>71</value>

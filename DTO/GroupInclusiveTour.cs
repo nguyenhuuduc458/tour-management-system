@@ -18,5 +18,7 @@ namespace DTO
         public string GITId { get; set; }
         public string GITName { get; set; }
         public string TourId { get; set; }
+        public System.DateTime StartDate { get; set; }
+        public System.DateTime EndDate { get; set; }
     }
 }

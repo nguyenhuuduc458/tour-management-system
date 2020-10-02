@@ -22,9 +22,9 @@ namespace PhanLop.UI.TourUI
         public void loadData()
         {
             // tour
-            TourServices tourServices = TourServices.getInstance();
-            bdsTour.DataSource = tourServices.GetAll();
-            dtgTour.DataSource = bdsTour;
+            //TourServices tourServices = TourServices.getInstance();
+            //bdsTour.DataSource = tourServices.GetAll();
+            //dtgTour.DataSource = bdsTour;
 
             // tour type
             TourTypeServices tourTypeServices = TourTypeServices.getInstance();
@@ -38,15 +38,15 @@ namespace PhanLop.UI.TourUI
 
         private void dtgTour_CurrentCellChanged(object sender, EventArgs e)
         {
-            Tour t = bdsTour.Current as Tour;
-            txtTourName.Text = t.TourName;
-            txtTourId.Text = t.TourId;
-            cbTourTypeId.SelectedValue = t.TourTypeId;
-            txtTourDep.Text = t.TourDep;
-            txtTourDes.Text = t.TourDes;
-            txtTourFeature.Text = t.TourFeature;
-            dtpStartDateTour.Value = (DateTime)t.StartDate;
-            dtpEndDateTour.Value = (DateTime)t.EndDate;
+            //Tour t = bdsTour.Current as Tour;
+            //txtTourName.Text = t.TourName;
+            //txtTourId.Text = t.TourId;
+            //cbTourTypeId.SelectedValue = t.TourTypeId;
+            //txtTourDep.Text = t.TourDep;
+            //txtTourDes.Text = t.TourDes;
+            //txtTourFeature.Text = t.TourFeature;
+            //dtpStartDateTour.Value = (DateTime)t.StartDate;
+            //dtpEndDateTour.Value = (DateTime)t.EndDate;
         }
     }
 }

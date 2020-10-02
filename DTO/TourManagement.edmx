@@ -52,6 +52,8 @@
           <Property Name="GITId" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="GITName" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="TourId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StartDate" Type="datetime" Nullable="false" />
+          <Property Name="EndDate" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="Location">
           <Key>
@@ -71,9 +73,8 @@
           <Property Name="TourFeature" Type="nvarchar" MaxLength="50" />
           <Property Name="TourDep" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="TourDes" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="StartDate" Type="datetime" Nullable="false" />
-          <Property Name="EndDate" Type="datetime" Nullable="false" />
           <Property Name="TourTypeId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TourPriceId" Type="int" />
         </EntityType>
         <EntityType Name="TourDetail">
           <Key>
@@ -112,7 +113,6 @@
           <Property Name="Price" Type="float" Nullable="false" />
           <Property Name="StartDate" Type="datetime" Nullable="false" />
           <Property Name="EndDate" Type="datetime" Nullable="false" />
-          <Property Name="TourId" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TourType">
           <Key>
@@ -137,6 +137,18 @@ warning 6035: The relationship 'FK_GITDetail_Customer' has columns that are not 
         <!--Errors Found During Generation:
 warning 6035: The relationship 'FK_GITDetail_GITId' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
         <Association Name="FK_GITDetail_GITId" />-->
+        <Association Name="FK_Tour_TourPrice">
+          <End Role="TourPrice" Type="Self.TourPrice" Multiplicity="0..1" />
+          <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TourPrice">
+              <PropertyRef Name="TourPriceId" />
+            </Principal>
+            <Dependent Role="Tour">
+              <PropertyRef Name="TourPriceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <!--Errors Found During Generation:
 warning 6035: The relationship 'FK_Tour_TourType' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
         <Association Name="FK_Tour_TourType" />-->
@@ -152,9 +164,6 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_GIT' has columns that are no
         <!--Errors Found During Generation:
 warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
         <Association Name="FK_TourGuideWithGIT_TourGuide" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_TourPrice_Tour" />-->
         <EntityContainer Name="TourManagementModelStoreContainer">
           <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Expense" EntityType="Self.Expense" Schema="dbo" store:Type="Tables" />
@@ -168,6 +177,10 @@ warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part
           <EntitySet Name="TourGuideWithGIT" EntityType="Self.TourGuideWithGIT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TourPrice" EntityType="Self.TourPrice" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TourType" EntityType="Self.TourType" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Tour_TourPrice" Association="Self.FK_Tour_TourPrice">
+            <End Role="TourPrice" EntitySet="TourPrice" />
+            <End Role="Tour" EntitySet="Tour" />
+          </AssociationSet>
         </EntityContainer>
       </Schema>
     </edmx:StorageModels>
@@ -221,6 +234,8 @@ warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part
           <Property Name="GITId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="GITName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TourId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
         </EntityType>
         <EntityType Name="Location">
           <Key>
@@ -240,9 +255,9 @@ warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part
           <Property Name="TourFeature" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="TourDep" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TourDes" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="TourTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TourPriceId" Type="Int32" />
+          <NavigationProperty Name="TourPrice" Relationship="Self.FK_Tour_TourPrice" FromRole="Tour" ToRole="TourPrice" />
         </EntityType>
         <EntityType Name="TourDetail">
           <Key>
@@ -281,7 +296,7 @@ warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part
           <Property Name="Price" Type="Double" Nullable="false" />
           <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="TourId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Tours" Relationship="Self.FK_Tour_TourPrice" FromRole="TourPrice" ToRole="Tour" />
         </EntityType>
         <EntityType Name="TourType">
           <Key>
@@ -291,6 +306,18 @@ warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part
           <Property Name="TourTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="TourTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
         </EntityType>
+        <Association Name="FK_Tour_TourPrice">
+          <End Role="TourPrice" Type="Self.TourPrice" Multiplicity="0..1" />
+          <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TourPrice">
+              <PropertyRef Name="TourPriceId" />
+            </Principal>
+            <Dependent Role="Tour">
+              <PropertyRef Name="TourPriceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="TourManagementEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Customers" EntityType="Self.Customer" />
           <EntitySet Name="Expenses" EntityType="Self.Expense" />
@@ -304,6 +331,10 @@ warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part
           <EntitySet Name="TourGuideWithGITs" EntityType="Self.TourGuideWithGIT" />
           <EntitySet Name="TourPrices" EntityType="Self.TourPrice" />
           <EntitySet Name="TourTypes" EntityType="Self.TourType" />
+          <AssociationSet Name="FK_Tour_TourPrice" Association="Self.FK_Tour_TourPrice">
+            <End Role="TourPrice" EntitySet="TourPrices" />
+            <End Role="Tour" EntitySet="Tours" />
+          </AssociationSet>
         </EntityContainer>
       </Schema>
     </edmx:ConceptualModels>
@@ -361,6 +392,8 @@ warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part
                 <ScalarProperty Name="GITId" ColumnName="GITId" />
                 <ScalarProperty Name="GITName" ColumnName="GITName" />
                 <ScalarProperty Name="TourId" ColumnName="TourId" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -382,9 +415,8 @@ warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part
                 <ScalarProperty Name="TourFeature" ColumnName="TourFeature" />
                 <ScalarProperty Name="TourDep" ColumnName="TourDep" />
                 <ScalarProperty Name="TourDes" ColumnName="TourDes" />
-                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
-                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
                 <ScalarProperty Name="TourTypeId" ColumnName="TourTypeId" />
+                <ScalarProperty Name="TourPriceId" ColumnName="TourPriceId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -427,7 +459,6 @@ warning 6035: The relationship 'FK_TourPrice_Tour' has columns that are not part
                 <ScalarProperty Name="Price" ColumnName="Price" />
                 <ScalarProperty Name="StartDate" ColumnName="StartDate" />
                 <ScalarProperty Name="EndDate" ColumnName="EndDate" />
-                <ScalarProperty Name="TourId" ColumnName="TourId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
