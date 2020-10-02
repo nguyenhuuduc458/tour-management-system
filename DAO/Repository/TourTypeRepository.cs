@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DAO.Repository
 {
-    public class TourTypeRepository : Repository<TourType>, ITourTypeRepository
+    public class TourTypeRepository : Repository<TourType>
     {
         public TourTypeRepository() : base() { }
         public TourManagementEntities context

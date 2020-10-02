@@ -15,7 +15,7 @@ namespace BUS.Services
     public class LocationServices : Services<Location>, ILocationServices
     {
         private static LocationServices instance;
-        private ILocationRepository locationRepository;
+        private LocationRepository locationRepository;
 
         private LocationServices() : base()
         {

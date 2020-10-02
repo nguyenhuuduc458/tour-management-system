@@ -16,7 +16,7 @@ namespace BUS.Services
     public class ExpenseServices : Services<Expense>, IExpenseServices
     {
         private static ExpenseServices instance;
-        private IExpenseRepository expenseRepository;
+        private ExpenseRepository expenseRepository;
 
         private ExpenseServices() : base()
         {

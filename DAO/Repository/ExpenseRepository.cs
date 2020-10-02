@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DAO.Repository
 {
-    public class ExpenseRepository : Repository<Expense>, IExpenseRepository
+    public class ExpenseRepository : Repository<Expense>
     {
         public ExpenseRepository() : base() { }
 

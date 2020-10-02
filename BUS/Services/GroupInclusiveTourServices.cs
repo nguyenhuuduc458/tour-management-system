@@ -16,7 +16,7 @@ namespace BUS.Services
     public class GroupInclusiveTourServices : Services<GroupInclusiveTour>, IGroupInclusiveTourServices
     {
         private static GroupInclusiveTourServices instance;
-        private IGroupInclusiveTourRepository groupInclusiveTourRepository;
+        private GroupInclusiveTourRepository groupInclusiveTourRepository;
 
         private GroupInclusiveTourServices() : base()
         {

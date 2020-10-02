@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DAO.Repository
 {
-    public class GITDetailRepository : Repository<GITDetail>, IGITDetailRepository
+    public class GITDetailRepository : Repository<GITDetail>
     {
         public GITDetailRepository() : base() { }
 

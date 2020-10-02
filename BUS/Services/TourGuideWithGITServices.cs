@@ -15,7 +15,7 @@ namespace BUS.Services
     public class TourGuideWithGITServices : Services<TourGuideWithGIT>, ITourGuideWithGITServices
     {
         private static TourGuideWithGITServices instance;
-        private ITourGuideWithGITRepository tourGuideWithGITRepository;
+        private TourGuideWithGITRepository tourGuideWithGITRepository;
 
         private TourGuideWithGITServices() : base()
         {
