@@ -30,16 +30,18 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TourUC));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
             this.cardTourInfo = new Bunifu.Framework.UI.BunifuCards();
+            this.cbTourTypeId = new MetroFramework.Controls.MetroComboBox();
+            this.bdsTourType = new System.Windows.Forms.BindingSource(this.components);
             this.lblEndDateTour = new System.Windows.Forms.Label();
             this.dtpEndDateTour = new Bunifu.Framework.UI.BunifuDatepicker();
             this.dtpStartDateTour = new Bunifu.Framework.UI.BunifuDatepicker();
@@ -49,8 +51,7 @@
             this.txtTourDep = new Bunifu.Framework.UI.BunifuMetroTextbox();
             this.lblTourDep = new System.Windows.Forms.Label();
             this.lblTourType = new System.Windows.Forms.Label();
-            this.txtTourType = new Bunifu.Framework.UI.BunifuMetroTextbox();
-            this.bunifuMetroTextbox1 = new Bunifu.Framework.UI.BunifuMetroTextbox();
+            this.txtTourFeature = new Bunifu.Framework.UI.BunifuMetroTextbox();
             this.lblTourFeature = new System.Windows.Forms.Label();
             this.txtTourName = new Bunifu.Framework.UI.BunifuMetroTextbox();
             this.txtTourId = new Bunifu.Framework.UI.BunifuMetroTextbox();
@@ -78,8 +79,8 @@
             this.bdsTour = new System.Windows.Forms.BindingSource(this.components);
             this.lblTourList = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.lblShow = new System.Windows.Forms.Label();
-            this.cbShow = new MetroFramework.Controls.MetroComboBox();
+            this.lblTourShow = new System.Windows.Forms.Label();
+            this.cbTourShow = new MetroFramework.Controls.MetroComboBox();
             this.tabControl = new MetroFramework.Controls.MetroTabControl();
             this.tabPrice = new MetroFramework.Controls.MetroTabPage();
             this.grpTourPriceList = new System.Windows.Forms.GroupBox();
@@ -130,6 +131,7 @@
             this.locationNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsLocation = new System.Windows.Forms.BindingSource(this.components);
             this.cardTourInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsTourType)).BeginInit();
             this.buttonPanelTour.SuspendLayout();
             this.searchTourPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgTour)).BeginInit();
@@ -158,6 +160,7 @@
             this.cardTourInfo.BorderRadius = 5;
             this.cardTourInfo.BottomSahddow = true;
             this.cardTourInfo.color = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.cardTourInfo.Controls.Add(this.cbTourTypeId);
             this.cardTourInfo.Controls.Add(this.lblEndDateTour);
             this.cardTourInfo.Controls.Add(this.dtpEndDateTour);
             this.cardTourInfo.Controls.Add(this.dtpStartDateTour);
@@ -167,8 +170,7 @@
             this.cardTourInfo.Controls.Add(this.txtTourDep);
             this.cardTourInfo.Controls.Add(this.lblTourDep);
             this.cardTourInfo.Controls.Add(this.lblTourType);
-            this.cardTourInfo.Controls.Add(this.txtTourType);
-            this.cardTourInfo.Controls.Add(this.bunifuMetroTextbox1);
+            this.cardTourInfo.Controls.Add(this.txtTourFeature);
             this.cardTourInfo.Controls.Add(this.lblTourFeature);
             this.cardTourInfo.Controls.Add(this.txtTourName);
             this.cardTourInfo.Controls.Add(this.txtTourId);
@@ -179,8 +181,27 @@
             this.cardTourInfo.Name = "cardTourInfo";
             this.cardTourInfo.RightSahddow = true;
             this.cardTourInfo.ShadowDepth = 20;
-            this.cardTourInfo.Size = new System.Drawing.Size(382, 254);
+            this.cardTourInfo.Size = new System.Drawing.Size(382, 284);
             this.cardTourInfo.TabIndex = 0;
+            // 
+            // cbTourTypeId
+            // 
+            this.cbTourTypeId.BackColor = System.Drawing.Color.White;
+            this.cbTourTypeId.DataSource = this.bdsTourType;
+            this.cbTourTypeId.DisplayMember = "TourTypeId";
+            this.cbTourTypeId.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.cbTourTypeId.FormattingEnabled = true;
+            this.cbTourTypeId.ItemHeight = 23;
+            this.cbTourTypeId.Location = new System.Drawing.Point(201, 32);
+            this.cbTourTypeId.Name = "cbTourTypeId";
+            this.cbTourTypeId.Size = new System.Drawing.Size(146, 29);
+            this.cbTourTypeId.TabIndex = 17;
+            this.cbTourTypeId.UseSelectable = true;
+            this.cbTourTypeId.ValueMember = "TourTypeId";
+            // 
+            // bdsTourType
+            // 
+            this.bdsTourType.DataSource = typeof(DTO.TourType);
             // 
             // lblEndDateTour
             // 
@@ -188,7 +209,7 @@
             this.lblEndDateTour.BackColor = System.Drawing.Color.Transparent;
             this.lblEndDateTour.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblEndDateTour.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblEndDateTour.Location = new System.Drawing.Point(192, 195);
+            this.lblEndDateTour.Location = new System.Drawing.Point(198, 209);
             this.lblEndDateTour.Name = "lblEndDateTour";
             this.lblEndDateTour.Size = new System.Drawing.Size(87, 13);
             this.lblEndDateTour.TabIndex = 16;
@@ -202,9 +223,9 @@
             this.dtpEndDateTour.ForeColor = System.Drawing.Color.White;
             this.dtpEndDateTour.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpEndDateTour.FormatCustom = "dd-MM-yyyy";
-            this.dtpEndDateTour.Location = new System.Drawing.Point(195, 211);
+            this.dtpEndDateTour.Location = new System.Drawing.Point(201, 225);
             this.dtpEndDateTour.Name = "dtpEndDateTour";
-            this.dtpEndDateTour.Size = new System.Drawing.Size(157, 26);
+            this.dtpEndDateTour.Size = new System.Drawing.Size(146, 26);
             this.dtpEndDateTour.TabIndex = 15;
             this.dtpEndDateTour.Value = new System.DateTime(2020, 9, 23, 21, 28, 5, 440);
             // 
@@ -215,9 +236,9 @@
             this.dtpStartDateTour.ForeColor = System.Drawing.Color.White;
             this.dtpStartDateTour.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpStartDateTour.FormatCustom = "dd-MM-yyyy";
-            this.dtpStartDateTour.Location = new System.Drawing.Point(32, 211);
+            this.dtpStartDateTour.Location = new System.Drawing.Point(32, 225);
             this.dtpStartDateTour.Name = "dtpStartDateTour";
-            this.dtpStartDateTour.Size = new System.Drawing.Size(157, 26);
+            this.dtpStartDateTour.Size = new System.Drawing.Size(149, 26);
             this.dtpStartDateTour.TabIndex = 2;
             this.dtpStartDateTour.Value = new System.DateTime(2020, 9, 23, 21, 28, 5, 440);
             // 
@@ -227,7 +248,7 @@
             this.lblStartDateTour.BackColor = System.Drawing.Color.Transparent;
             this.lblStartDateTour.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblStartDateTour.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblStartDateTour.Location = new System.Drawing.Point(29, 195);
+            this.lblStartDateTour.Location = new System.Drawing.Point(29, 209);
             this.lblStartDateTour.Name = "lblStartDateTour";
             this.lblStartDateTour.Size = new System.Drawing.Size(84, 13);
             this.lblStartDateTour.TabIndex = 14;
@@ -240,7 +261,7 @@
             this.lblTourDes.BackColor = System.Drawing.Color.Transparent;
             this.lblTourDes.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTourDes.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblTourDes.Location = new System.Drawing.Point(161, 150);
+            this.lblTourDes.Location = new System.Drawing.Point(198, 160);
             this.lblTourDes.Name = "lblTourDes";
             this.lblTourDes.Size = new System.Drawing.Size(61, 13);
             this.lblTourDes.TabIndex = 13;
@@ -258,11 +279,11 @@
             this.txtTourDes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTourDes.ForeColor = System.Drawing.Color.Black;
             this.txtTourDes.isPassword = false;
-            this.txtTourDes.Location = new System.Drawing.Point(164, 167);
+            this.txtTourDes.Location = new System.Drawing.Point(201, 177);
             this.txtTourDes.Margin = new System.Windows.Forms.Padding(4);
             this.txtTourDes.MaxLength = 32767;
             this.txtTourDes.Name = "txtTourDes";
-            this.txtTourDes.Size = new System.Drawing.Size(124, 24);
+            this.txtTourDes.Size = new System.Drawing.Size(146, 28);
             this.txtTourDes.TabIndex = 12;
             this.txtTourDes.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             // 
@@ -277,11 +298,11 @@
             this.txtTourDep.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTourDep.ForeColor = System.Drawing.Color.Black;
             this.txtTourDep.isPassword = false;
-            this.txtTourDep.Location = new System.Drawing.Point(32, 167);
+            this.txtTourDep.Location = new System.Drawing.Point(32, 177);
             this.txtTourDep.Margin = new System.Windows.Forms.Padding(4);
             this.txtTourDep.MaxLength = 32767;
             this.txtTourDep.Name = "txtTourDep";
-            this.txtTourDep.Size = new System.Drawing.Size(124, 24);
+            this.txtTourDep.Size = new System.Drawing.Size(146, 28);
             this.txtTourDep.TabIndex = 11;
             this.txtTourDep.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             // 
@@ -291,7 +312,7 @@
             this.lblTourDep.BackColor = System.Drawing.Color.Transparent;
             this.lblTourDep.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTourDep.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblTourDep.Location = new System.Drawing.Point(29, 150);
+            this.lblTourDep.Location = new System.Drawing.Point(29, 160);
             this.lblTourDep.Name = "lblTourDep";
             this.lblTourDep.Size = new System.Drawing.Size(64, 13);
             this.lblTourDep.TabIndex = 10;
@@ -304,50 +325,31 @@
             this.lblTourType.BackColor = System.Drawing.Color.Transparent;
             this.lblTourType.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTourType.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblTourType.Location = new System.Drawing.Point(161, 15);
+            this.lblTourType.Location = new System.Drawing.Point(198, 15);
             this.lblTourType.Name = "lblTourType";
             this.lblTourType.Size = new System.Drawing.Size(74, 13);
             this.lblTourType.TabIndex = 9;
             this.lblTourType.Text = "Mã loại tour";
             this.lblTourType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // txtTourType
+            // txtTourFeature
             // 
-            this.txtTourType.BorderColorFocused = System.Drawing.Color.Blue;
-            this.txtTourType.BorderColorIdle = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.txtTourType.BorderColorMouseHover = System.Drawing.Color.Blue;
-            this.txtTourType.BorderThickness = 1;
-            this.txtTourType.characterCasing = System.Windows.Forms.CharacterCasing.Normal;
-            this.txtTourType.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtTourType.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTourType.ForeColor = System.Drawing.Color.Black;
-            this.txtTourType.isPassword = false;
-            this.txtTourType.Location = new System.Drawing.Point(164, 32);
-            this.txtTourType.Margin = new System.Windows.Forms.Padding(4);
-            this.txtTourType.MaxLength = 32767;
-            this.txtTourType.Name = "txtTourType";
-            this.txtTourType.Size = new System.Drawing.Size(124, 24);
-            this.txtTourType.TabIndex = 8;
-            this.txtTourType.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            // 
-            // bunifuMetroTextbox1
-            // 
-            this.bunifuMetroTextbox1.BorderColorFocused = System.Drawing.Color.Blue;
-            this.bunifuMetroTextbox1.BorderColorIdle = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.bunifuMetroTextbox1.BorderColorMouseHover = System.Drawing.Color.Blue;
-            this.bunifuMetroTextbox1.BorderThickness = 1;
-            this.bunifuMetroTextbox1.characterCasing = System.Windows.Forms.CharacterCasing.Normal;
-            this.bunifuMetroTextbox1.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.bunifuMetroTextbox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.bunifuMetroTextbox1.ForeColor = System.Drawing.Color.Black;
-            this.bunifuMetroTextbox1.isPassword = false;
-            this.bunifuMetroTextbox1.Location = new System.Drawing.Point(32, 122);
-            this.bunifuMetroTextbox1.Margin = new System.Windows.Forms.Padding(4);
-            this.bunifuMetroTextbox1.MaxLength = 32767;
-            this.bunifuMetroTextbox1.Name = "bunifuMetroTextbox1";
-            this.bunifuMetroTextbox1.Size = new System.Drawing.Size(124, 24);
-            this.bunifuMetroTextbox1.TabIndex = 7;
-            this.bunifuMetroTextbox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.txtTourFeature.BorderColorFocused = System.Drawing.Color.Blue;
+            this.txtTourFeature.BorderColorIdle = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.txtTourFeature.BorderColorMouseHover = System.Drawing.Color.Blue;
+            this.txtTourFeature.BorderThickness = 1;
+            this.txtTourFeature.characterCasing = System.Windows.Forms.CharacterCasing.Normal;
+            this.txtTourFeature.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtTourFeature.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTourFeature.ForeColor = System.Drawing.Color.Black;
+            this.txtTourFeature.isPassword = false;
+            this.txtTourFeature.Location = new System.Drawing.Point(32, 128);
+            this.txtTourFeature.Margin = new System.Windows.Forms.Padding(4);
+            this.txtTourFeature.MaxLength = 32767;
+            this.txtTourFeature.Name = "txtTourFeature";
+            this.txtTourFeature.Size = new System.Drawing.Size(315, 28);
+            this.txtTourFeature.TabIndex = 7;
+            this.txtTourFeature.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             // 
             // lblTourFeature
             // 
@@ -355,7 +357,7 @@
             this.lblTourFeature.BackColor = System.Drawing.Color.Transparent;
             this.lblTourFeature.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTourFeature.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblTourFeature.Location = new System.Drawing.Point(29, 105);
+            this.lblTourFeature.Location = new System.Drawing.Point(29, 111);
             this.lblTourFeature.Name = "lblTourFeature";
             this.lblTourFeature.Size = new System.Drawing.Size(61, 13);
             this.lblTourFeature.TabIndex = 6;
@@ -373,11 +375,11 @@
             this.txtTourName.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTourName.ForeColor = System.Drawing.Color.Black;
             this.txtTourName.isPassword = false;
-            this.txtTourName.Location = new System.Drawing.Point(32, 77);
+            this.txtTourName.Location = new System.Drawing.Point(32, 79);
             this.txtTourName.Margin = new System.Windows.Forms.Padding(4);
             this.txtTourName.MaxLength = 32767;
             this.txtTourName.Name = "txtTourName";
-            this.txtTourName.Size = new System.Drawing.Size(124, 24);
+            this.txtTourName.Size = new System.Drawing.Size(315, 28);
             this.txtTourName.TabIndex = 5;
             this.txtTourName.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             // 
@@ -396,7 +398,7 @@
             this.txtTourId.Margin = new System.Windows.Forms.Padding(4);
             this.txtTourId.MaxLength = 32767;
             this.txtTourId.Name = "txtTourId";
-            this.txtTourId.Size = new System.Drawing.Size(124, 24);
+            this.txtTourId.Size = new System.Drawing.Size(146, 28);
             this.txtTourId.TabIndex = 2;
             this.txtTourId.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             // 
@@ -406,7 +408,7 @@
             this.lblTourName.BackColor = System.Drawing.Color.Transparent;
             this.lblTourName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTourName.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblTourName.Location = new System.Drawing.Point(29, 60);
+            this.lblTourName.Location = new System.Drawing.Point(29, 64);
             this.lblTourName.Name = "lblTourName";
             this.lblTourName.Size = new System.Drawing.Size(55, 13);
             this.lblTourName.TabIndex = 4;
@@ -551,7 +553,7 @@
             this.buttonPanelTour.Controls.Add(this.btnDeleteTour);
             this.buttonPanelTour.Controls.Add(this.btnUpdateTour);
             this.buttonPanelTour.Controls.Add(this.btnClearTour);
-            this.buttonPanelTour.Location = new System.Drawing.Point(7, 285);
+            this.buttonPanelTour.Location = new System.Drawing.Point(7, 315);
             this.buttonPanelTour.Name = "buttonPanelTour";
             this.buttonPanelTour.Size = new System.Drawing.Size(393, 50);
             this.buttonPanelTour.TabIndex = 8;
@@ -604,21 +606,20 @@
             this.dtgTour.AllowUserToDeleteRows = false;
             this.dtgTour.AllowUserToResizeRows = false;
             this.dtgTour.AutoGenerateColumns = false;
-            this.dtgTour.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.ColumnHeader;
+            this.dtgTour.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dtgTour.BackgroundColor = System.Drawing.Color.White;
             this.dtgTour.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgTour.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgTour.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle19.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle19.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle19.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle19.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            dataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgTour.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle19;
             this.dtgTour.ColumnHeadersHeight = 35;
-            this.dtgTour.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dtgTour.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.idDataGridViewTextBoxColumn,
             this.tourIdDataGridViewTextBoxColumn,
@@ -630,40 +631,40 @@
             this.endDateDataGridViewTextBoxColumn,
             this.tourTypeIdDataGridViewTextBoxColumn});
             this.dtgTour.DataSource = this.bdsTour;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgTour.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle20.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle20.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle20.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgTour.DefaultCellStyle = dataGridViewCellStyle20;
             this.dtgTour.EnableHeadersVisualStyles = false;
             this.dtgTour.Location = new System.Drawing.Point(416, 25);
             this.dtgTour.Name = "dtgTour";
             this.dtgTour.ReadOnly = true;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgTour.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle21.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle21.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle21.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle21.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle21.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle21.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgTour.RowHeadersDefaultCellStyle = dataGridViewCellStyle21;
             this.dtgTour.RowHeadersVisible = false;
             this.dtgTour.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgTour.RowTemplate.Height = 25;
             this.dtgTour.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgTour.Size = new System.Drawing.Size(460, 310);
+            this.dtgTour.Size = new System.Drawing.Size(890, 310);
             this.dtgTour.TabIndex = 2;
+            this.dtgTour.CurrentCellChanged += new System.EventHandler(this.dtgTour_CurrentCellChanged);
             // 
             // idDataGridViewTextBoxColumn
             // 
             this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn.HeaderText = "STT";
+            this.idDataGridViewTextBoxColumn.HeaderText = "Số thứ tự";
             this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
             this.idDataGridViewTextBoxColumn.ReadOnly = true;
-            this.idDataGridViewTextBoxColumn.Width = 54;
             // 
             // tourIdDataGridViewTextBoxColumn
             // 
@@ -671,7 +672,6 @@
             this.tourIdDataGridViewTextBoxColumn.HeaderText = "Mã tour";
             this.tourIdDataGridViewTextBoxColumn.Name = "tourIdDataGridViewTextBoxColumn";
             this.tourIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourIdDataGridViewTextBoxColumn.Width = 73;
             // 
             // tourNameDataGridViewTextBoxColumn
             // 
@@ -679,7 +679,6 @@
             this.tourNameDataGridViewTextBoxColumn.HeaderText = "Tên tour";
             this.tourNameDataGridViewTextBoxColumn.Name = "tourNameDataGridViewTextBoxColumn";
             this.tourNameDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourNameDataGridViewTextBoxColumn.Width = 78;
             // 
             // tourFeatureDataGridViewTextBoxColumn
             // 
@@ -687,7 +686,6 @@
             this.tourFeatureDataGridViewTextBoxColumn.HeaderText = "Đặc điểm";
             this.tourFeatureDataGridViewTextBoxColumn.Name = "tourFeatureDataGridViewTextBoxColumn";
             this.tourFeatureDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourFeatureDataGridViewTextBoxColumn.Width = 84;
             // 
             // tourDepDataGridViewTextBoxColumn
             // 
@@ -695,7 +693,6 @@
             this.tourDepDataGridViewTextBoxColumn.HeaderText = "Khởi hành";
             this.tourDepDataGridViewTextBoxColumn.Name = "tourDepDataGridViewTextBoxColumn";
             this.tourDepDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourDepDataGridViewTextBoxColumn.Width = 87;
             // 
             // tourDesDataGridViewTextBoxColumn
             // 
@@ -703,7 +700,6 @@
             this.tourDesDataGridViewTextBoxColumn.HeaderText = "Điểm đến";
             this.tourDesDataGridViewTextBoxColumn.Name = "tourDesDataGridViewTextBoxColumn";
             this.tourDesDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourDesDataGridViewTextBoxColumn.Width = 84;
             // 
             // startDateDataGridViewTextBoxColumn
             // 
@@ -711,7 +707,6 @@
             this.startDateDataGridViewTextBoxColumn.HeaderText = "Ngày bắt đầu";
             this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
             this.startDateDataGridViewTextBoxColumn.ReadOnly = true;
-            this.startDateDataGridViewTextBoxColumn.Width = 107;
             // 
             // endDateDataGridViewTextBoxColumn
             // 
@@ -719,7 +714,6 @@
             this.endDateDataGridViewTextBoxColumn.HeaderText = "Ngày kết thúc";
             this.endDateDataGridViewTextBoxColumn.Name = "endDateDataGridViewTextBoxColumn";
             this.endDateDataGridViewTextBoxColumn.ReadOnly = true;
-            this.endDateDataGridViewTextBoxColumn.Width = 110;
             // 
             // tourTypeIdDataGridViewTextBoxColumn
             // 
@@ -727,7 +721,6 @@
             this.tourTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã loại tour";
             this.tourTypeIdDataGridViewTextBoxColumn.Name = "tourTypeIdDataGridViewTextBoxColumn";
             this.tourTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourTypeIdDataGridViewTextBoxColumn.Width = 97;
             // 
             // bdsTour
             // 
@@ -746,31 +739,31 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.lblShow);
-            this.panel1.Controls.Add(this.cbShow);
-            this.panel1.Location = new System.Drawing.Point(752, 341);
+            this.panel1.Controls.Add(this.lblTourShow);
+            this.panel1.Controls.Add(this.cbTourShow);
+            this.panel1.Location = new System.Drawing.Point(1181, 341);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(135, 37);
             this.panel1.TabIndex = 10;
             // 
-            // lblShow
+            // lblTourShow
             // 
-            this.lblShow.AutoSize = true;
-            this.lblShow.BackColor = System.Drawing.Color.Transparent;
-            this.lblShow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblShow.ForeColor = System.Drawing.Color.Black;
-            this.lblShow.Location = new System.Drawing.Point(7, 11);
-            this.lblShow.Name = "lblShow";
-            this.lblShow.Size = new System.Drawing.Size(51, 13);
-            this.lblShow.TabIndex = 24;
-            this.lblShow.Text = "Hiển thị";
-            this.lblShow.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblTourShow.AutoSize = true;
+            this.lblTourShow.BackColor = System.Drawing.Color.Transparent;
+            this.lblTourShow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            this.lblTourShow.ForeColor = System.Drawing.Color.Black;
+            this.lblTourShow.Location = new System.Drawing.Point(7, 11);
+            this.lblTourShow.Name = "lblTourShow";
+            this.lblTourShow.Size = new System.Drawing.Size(51, 13);
+            this.lblTourShow.TabIndex = 24;
+            this.lblTourShow.Text = "Hiển thị";
+            this.lblTourShow.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // cbShow
+            // cbTourShow
             // 
-            this.cbShow.FormattingEnabled = true;
-            this.cbShow.ItemHeight = 23;
-            this.cbShow.Items.AddRange(new object[] {
+            this.cbTourShow.FormattingEnabled = true;
+            this.cbTourShow.ItemHeight = 23;
+            this.cbTourShow.Items.AddRange(new object[] {
             "5",
             "10",
             "15",
@@ -781,11 +774,11 @@
             "40",
             "45",
             "50"});
-            this.cbShow.Location = new System.Drawing.Point(64, 3);
-            this.cbShow.Name = "cbShow";
-            this.cbShow.Size = new System.Drawing.Size(61, 29);
-            this.cbShow.TabIndex = 25;
-            this.cbShow.UseSelectable = true;
+            this.cbTourShow.Location = new System.Drawing.Point(66, 3);
+            this.cbTourShow.Name = "cbTourShow";
+            this.cbTourShow.Size = new System.Drawing.Size(61, 29);
+            this.cbTourShow.TabIndex = 25;
+            this.cbTourShow.UseSelectable = true;
             // 
             // tabControl
             // 
@@ -795,7 +788,7 @@
             this.tabControl.Location = new System.Drawing.Point(0, 387);
             this.tabControl.Name = "tabControl";
             this.tabControl.SelectedIndex = 1;
-            this.tabControl.Size = new System.Drawing.Size(890, 248);
+            this.tabControl.Size = new System.Drawing.Size(1320, 248);
             this.tabControl.TabIndex = 11;
             this.tabControl.UseSelectable = true;
             // 
@@ -808,7 +801,7 @@
             this.tabPrice.HorizontalScrollbarSize = 10;
             this.tabPrice.Location = new System.Drawing.Point(4, 38);
             this.tabPrice.Name = "tabPrice";
-            this.tabPrice.Size = new System.Drawing.Size(882, 206);
+            this.tabPrice.Size = new System.Drawing.Size(1312, 206);
             this.tabPrice.Style = MetroFramework.MetroColorStyle.Blue;
             this.tabPrice.TabIndex = 0;
             this.tabPrice.Text = "Giá tour";
@@ -821,9 +814,9 @@
             this.grpTourPriceList.BackColor = System.Drawing.Color.Transparent;
             this.grpTourPriceList.Controls.Add(this.dtgTourPrice);
             this.grpTourPriceList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpTourPriceList.Location = new System.Drawing.Point(286, 18);
+            this.grpTourPriceList.Location = new System.Drawing.Point(528, 18);
             this.grpTourPriceList.Name = "grpTourPriceList";
-            this.grpTourPriceList.Size = new System.Drawing.Size(586, 183);
+            this.grpTourPriceList.Size = new System.Drawing.Size(774, 183);
             this.grpTourPriceList.TabIndex = 3;
             this.grpTourPriceList.TabStop = false;
             this.grpTourPriceList.Text = "Bảng giá tour";
@@ -838,15 +831,15 @@
             this.dtgTourPrice.BackgroundColor = System.Drawing.Color.White;
             this.dtgTourPrice.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgTourPrice.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgTourPrice.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle22.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle22.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle22.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle22.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            dataGridViewCellStyle22.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            dataGridViewCellStyle22.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle22.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgTourPrice.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle22;
             this.dtgTourPrice.ColumnHeadersHeight = 35;
             this.dtgTourPrice.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dtgTourPrice.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -856,32 +849,32 @@
             this.endDateDataGridViewTextBoxColumn1,
             this.tourIdDataGridViewTextBoxColumn1});
             this.dtgTourPrice.DataSource = this.bdsTourPrice;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgTourPrice.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle23.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle23.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle23.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle23.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle23.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle23.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgTourPrice.DefaultCellStyle = dataGridViewCellStyle23;
             this.dtgTourPrice.EnableHeadersVisualStyles = false;
             this.dtgTourPrice.Location = new System.Drawing.Point(6, 19);
             this.dtgTourPrice.Name = "dtgTourPrice";
             this.dtgTourPrice.ReadOnly = true;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgTourPrice.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle24.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle24.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle24.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle24.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle24.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle24.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgTourPrice.RowHeadersDefaultCellStyle = dataGridViewCellStyle24;
             this.dtgTourPrice.RowHeadersVisible = false;
             this.dtgTourPrice.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgTourPrice.RowTemplate.Height = 25;
             this.dtgTourPrice.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dtgTourPrice.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgTourPrice.Size = new System.Drawing.Size(574, 158);
+            this.dtgTourPrice.Size = new System.Drawing.Size(762, 158);
             this.dtgTourPrice.TabIndex = 3;
             // 
             // tourPriceIdDataGridViewTextBoxColumn
@@ -940,7 +933,7 @@
             this.grpTourPriceInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpTourPriceInfo.Location = new System.Drawing.Point(9, 18);
             this.grpTourPriceInfo.Name = "grpTourPriceInfo";
-            this.grpTourPriceInfo.Size = new System.Drawing.Size(271, 167);
+            this.grpTourPriceInfo.Size = new System.Drawing.Size(513, 133);
             this.grpTourPriceInfo.TabIndex = 2;
             this.grpTourPriceInfo.TabStop = false;
             this.grpTourPriceInfo.Text = "Thông tin giá tour";
@@ -951,9 +944,9 @@
             this.buttonPanelTourPrice.Controls.Add(this.btnClearTourPrice);
             this.buttonPanelTourPrice.Controls.Add(this.btnUpdateTourPrice);
             this.buttonPanelTourPrice.Controls.Add(this.btnInsertTourPrice);
-            this.buttonPanelTourPrice.Location = new System.Drawing.Point(9, 112);
+            this.buttonPanelTourPrice.Location = new System.Drawing.Point(110, 71);
             this.buttonPanelTourPrice.Name = "buttonPanelTourPrice";
-            this.buttonPanelTourPrice.Size = new System.Drawing.Size(255, 50);
+            this.buttonPanelTourPrice.Size = new System.Drawing.Size(277, 53);
             this.buttonPanelTourPrice.TabIndex = 12;
             // 
             // bunifuFlatButton1
@@ -979,13 +972,13 @@
             this.bunifuFlatButton1.IconVisible = false;
             this.bunifuFlatButton1.IconZoom = 90D;
             this.bunifuFlatButton1.IsTab = false;
-            this.bunifuFlatButton1.Location = new System.Drawing.Point(207, 7);
+            this.bunifuFlatButton1.Location = new System.Drawing.Point(207, 8);
             this.bunifuFlatButton1.Name = "bunifuFlatButton1";
             this.bunifuFlatButton1.Normalcolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.bunifuFlatButton1.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(80)))), ((int)(((byte)(92)))));
             this.bunifuFlatButton1.OnHoverTextColor = System.Drawing.Color.White;
             this.bunifuFlatButton1.selected = false;
-            this.bunifuFlatButton1.Size = new System.Drawing.Size(45, 36);
+            this.bunifuFlatButton1.Size = new System.Drawing.Size(65, 36);
             this.bunifuFlatButton1.TabIndex = 8;
             this.bunifuFlatButton1.Text = "Xóa";
             this.bunifuFlatButton1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1083,7 +1076,7 @@
             this.dtpEndDateTourPrice.CustomFormat = "dd-MM-yyyy hh:mm";
             this.dtpEndDateTourPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpEndDateTourPrice.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpEndDateTourPrice.Location = new System.Drawing.Point(141, 86);
+            this.dtpEndDateTourPrice.Location = new System.Drawing.Point(382, 45);
             this.dtpEndDateTourPrice.Name = "dtpEndDateTourPrice";
             this.dtpEndDateTourPrice.Size = new System.Drawing.Size(123, 20);
             this.dtpEndDateTourPrice.TabIndex = 10;
@@ -1094,11 +1087,11 @@
             this.lblEndDateTourPrice.BackColor = System.Drawing.Color.Transparent;
             this.lblEndDateTourPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblEndDateTourPrice.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblEndDateTourPrice.Location = new System.Drawing.Point(138, 70);
+            this.lblEndDateTourPrice.Location = new System.Drawing.Point(379, 29);
             this.lblEndDateTourPrice.Name = "lblEndDateTourPrice";
-            this.lblEndDateTourPrice.Size = new System.Drawing.Size(81, 13);
+            this.lblEndDateTourPrice.Size = new System.Drawing.Size(80, 13);
             this.lblEndDateTourPrice.TabIndex = 9;
-            this.lblEndDateTourPrice.Text = "Thời gian BĐ";
+            this.lblEndDateTourPrice.Text = "Thời gian KT";
             this.lblEndDateTourPrice.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // dateTimePicker1
@@ -1107,7 +1100,7 @@
             this.dateTimePicker1.CustomFormat = "dd-MM-yyyy hh:mm";
             this.dateTimePicker1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTimePicker1.Location = new System.Drawing.Point(9, 86);
+            this.dateTimePicker1.Location = new System.Drawing.Point(253, 45);
             this.dateTimePicker1.Name = "dateTimePicker1";
             this.dateTimePicker1.Size = new System.Drawing.Size(123, 20);
             this.dateTimePicker1.TabIndex = 8;
@@ -1118,7 +1111,7 @@
             this.lblStartDateTourPrice.BackColor = System.Drawing.Color.Transparent;
             this.lblStartDateTourPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblStartDateTourPrice.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblStartDateTourPrice.Location = new System.Drawing.Point(6, 70);
+            this.lblStartDateTourPrice.Location = new System.Drawing.Point(250, 29);
             this.lblStartDateTourPrice.Name = "lblStartDateTourPrice";
             this.lblStartDateTourPrice.Size = new System.Drawing.Size(81, 13);
             this.lblStartDateTourPrice.TabIndex = 7;
@@ -1183,7 +1176,7 @@
             this.tabLocation.HorizontalScrollbarSize = 10;
             this.tabLocation.Location = new System.Drawing.Point(4, 38);
             this.tabLocation.Name = "tabLocation";
-            this.tabLocation.Size = new System.Drawing.Size(882, 206);
+            this.tabLocation.Size = new System.Drawing.Size(1312, 206);
             this.tabLocation.TabIndex = 1;
             this.tabLocation.Text = "Địa điểm";
             this.tabLocation.VerticalScrollbarBarColor = true;
@@ -1201,7 +1194,7 @@
             this.grpLocationListInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpLocationListInfo.Location = new System.Drawing.Point(9, 18);
             this.grpLocationListInfo.Name = "grpLocationListInfo";
-            this.grpLocationListInfo.Size = new System.Drawing.Size(271, 126);
+            this.grpLocationListInfo.Size = new System.Drawing.Size(459, 130);
             this.grpLocationListInfo.TabIndex = 8;
             this.grpLocationListInfo.TabStop = false;
             this.grpLocationListInfo.Text = "Thông tin địa điểm";
@@ -1212,10 +1205,10 @@
             this.buttonPanelLocation.Controls.Add(this.btnClearLocation);
             this.buttonPanelLocation.Controls.Add(this.btnUpdateLocation);
             this.buttonPanelLocation.Controls.Add(this.btnInsertLocation);
-            this.buttonPanelLocation.Location = new System.Drawing.Point(10, 71);
+            this.buttonPanelLocation.Location = new System.Drawing.Point(93, 67);
             this.buttonPanelLocation.Name = "buttonPanelLocation";
-            this.buttonPanelLocation.Size = new System.Drawing.Size(255, 50);
-            this.buttonPanelLocation.TabIndex = 12;
+            this.buttonPanelLocation.Size = new System.Drawing.Size(277, 53);
+            this.buttonPanelLocation.TabIndex = 13;
             // 
             // btnDeleteLocation
             // 
@@ -1240,13 +1233,13 @@
             this.btnDeleteLocation.IconVisible = false;
             this.btnDeleteLocation.IconZoom = 90D;
             this.btnDeleteLocation.IsTab = false;
-            this.btnDeleteLocation.Location = new System.Drawing.Point(207, 7);
+            this.btnDeleteLocation.Location = new System.Drawing.Point(207, 8);
             this.btnDeleteLocation.Name = "btnDeleteLocation";
             this.btnDeleteLocation.Normalcolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.btnDeleteLocation.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(80)))), ((int)(((byte)(92)))));
             this.btnDeleteLocation.OnHoverTextColor = System.Drawing.Color.White;
             this.btnDeleteLocation.selected = false;
-            this.btnDeleteLocation.Size = new System.Drawing.Size(45, 36);
+            this.btnDeleteLocation.Size = new System.Drawing.Size(65, 36);
             this.btnDeleteLocation.TabIndex = 8;
             this.btnDeleteLocation.Text = "Xóa";
             this.btnDeleteLocation.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -1330,7 +1323,7 @@
             this.bunifuCustomTextbox1.BackColor = System.Drawing.Color.White;
             this.bunifuCustomTextbox1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.bunifuCustomTextbox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.bunifuCustomTextbox1.Location = new System.Drawing.Point(123, 45);
+            this.bunifuCustomTextbox1.Location = new System.Drawing.Point(239, 44);
             this.bunifuCustomTextbox1.Name = "bunifuCustomTextbox1";
             this.bunifuCustomTextbox1.Size = new System.Drawing.Size(139, 20);
             this.bunifuCustomTextbox1.TabIndex = 6;
@@ -1341,7 +1334,7 @@
             this.lblLocationName.BackColor = System.Drawing.Color.Transparent;
             this.lblLocationName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblLocationName.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblLocationName.Location = new System.Drawing.Point(120, 29);
+            this.lblLocationName.Location = new System.Drawing.Point(236, 28);
             this.lblLocationName.Name = "lblLocationName";
             this.lblLocationName.Size = new System.Drawing.Size(82, 13);
             this.lblLocationName.TabIndex = 5;
@@ -1353,9 +1346,9 @@
             this.bunifuCustomTextbox2.BackColor = System.Drawing.Color.White;
             this.bunifuCustomTextbox2.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.bunifuCustomTextbox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.bunifuCustomTextbox2.Location = new System.Drawing.Point(9, 45);
+            this.bunifuCustomTextbox2.Location = new System.Drawing.Point(83, 44);
             this.bunifuCustomTextbox2.Name = "bunifuCustomTextbox2";
-            this.bunifuCustomTextbox2.Size = new System.Drawing.Size(108, 20);
+            this.bunifuCustomTextbox2.Size = new System.Drawing.Size(125, 20);
             this.bunifuCustomTextbox2.TabIndex = 4;
             // 
             // lblLocationId
@@ -1364,7 +1357,7 @@
             this.lblLocationId.BackColor = System.Drawing.Color.Transparent;
             this.lblLocationId.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblLocationId.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblLocationId.Location = new System.Drawing.Point(6, 29);
+            this.lblLocationId.Location = new System.Drawing.Point(80, 28);
             this.lblLocationId.Name = "lblLocationId";
             this.lblLocationId.Size = new System.Drawing.Size(77, 13);
             this.lblLocationId.TabIndex = 3;
@@ -1378,7 +1371,7 @@
             this.btnDeleteLocationOrderNumber.ActiveFillColor = System.Drawing.Color.White;
             this.btnDeleteLocationOrderNumber.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
             this.btnDeleteLocationOrderNumber.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            this.btnDeleteLocationOrderNumber.BackColor = System.Drawing.SystemColors.Control;
+            this.btnDeleteLocationOrderNumber.BackColor = System.Drawing.Color.Transparent;
             this.btnDeleteLocationOrderNumber.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnDeleteLocationOrderNumber.BackgroundImage")));
             this.btnDeleteLocationOrderNumber.ButtonText = "<<";
             this.btnDeleteLocationOrderNumber.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1389,9 +1382,9 @@
             this.btnDeleteLocationOrderNumber.IdleFillColor = System.Drawing.Color.White;
             this.btnDeleteLocationOrderNumber.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnDeleteLocationOrderNumber.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnDeleteLocationOrderNumber.Location = new System.Drawing.Point(596, 119);
+            this.btnDeleteLocationOrderNumber.Location = new System.Drawing.Point(1008, 118);
             this.btnDeleteLocationOrderNumber.Name = "btnDeleteLocationOrderNumber";
-            this.btnDeleteLocationOrderNumber.Size = new System.Drawing.Size(57, 44);
+            this.btnDeleteLocationOrderNumber.Size = new System.Drawing.Size(72, 44);
             this.btnDeleteLocationOrderNumber.TabIndex = 7;
             this.btnDeleteLocationOrderNumber.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1402,7 +1395,7 @@
             this.btnInsertLocationOrderNumber.ActiveFillColor = System.Drawing.Color.White;
             this.btnInsertLocationOrderNumber.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
             this.btnInsertLocationOrderNumber.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            this.btnInsertLocationOrderNumber.BackColor = System.Drawing.SystemColors.Control;
+            this.btnInsertLocationOrderNumber.BackColor = System.Drawing.Color.Transparent;
             this.btnInsertLocationOrderNumber.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnInsertLocationOrderNumber.BackgroundImage")));
             this.btnInsertLocationOrderNumber.ButtonText = ">>";
             this.btnInsertLocationOrderNumber.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -1413,9 +1406,9 @@
             this.btnInsertLocationOrderNumber.IdleFillColor = System.Drawing.Color.White;
             this.btnInsertLocationOrderNumber.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsertLocationOrderNumber.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnInsertLocationOrderNumber.Location = new System.Drawing.Point(596, 69);
+            this.btnInsertLocationOrderNumber.Location = new System.Drawing.Point(1008, 68);
             this.btnInsertLocationOrderNumber.Name = "btnInsertLocationOrderNumber";
-            this.btnInsertLocationOrderNumber.Size = new System.Drawing.Size(57, 44);
+            this.btnInsertLocationOrderNumber.Size = new System.Drawing.Size(72, 44);
             this.btnInsertLocationOrderNumber.TabIndex = 6;
             this.btnInsertLocationOrderNumber.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -1424,7 +1417,7 @@
             this.groupBox1.BackColor = System.Drawing.Color.Transparent;
             this.groupBox1.Controls.Add(this.lbTourDetail);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(659, 18);
+            this.groupBox1.Location = new System.Drawing.Point(1089, 18);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(213, 183);
             this.groupBox1.TabIndex = 5;
@@ -1448,9 +1441,9 @@
             this.grpLocationList.Controls.Add(this.searchLocationName);
             this.grpLocationList.Controls.Add(this.dtgLocation);
             this.grpLocationList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpLocationList.Location = new System.Drawing.Point(296, 18);
+            this.grpLocationList.Location = new System.Drawing.Point(474, 18);
             this.grpLocationList.Name = "grpLocationList";
-            this.grpLocationList.Size = new System.Drawing.Size(294, 183);
+            this.grpLocationList.Size = new System.Drawing.Size(523, 183);
             this.grpLocationList.TabIndex = 4;
             this.grpLocationList.TabStop = false;
             this.grpLocationList.Text = "Danh sách các địa điểm tham quan";
@@ -1459,7 +1452,7 @@
             // 
             this.searchLocationName.Controls.Add(this.txtSearchLocationName);
             this.searchLocationName.Controls.Add(this.lblSearchLocationName);
-            this.searchLocationName.Location = new System.Drawing.Point(6, 148);
+            this.searchLocationName.Location = new System.Drawing.Point(0, 148);
             this.searchLocationName.Name = "searchLocationName";
             this.searchLocationName.Size = new System.Drawing.Size(280, 29);
             this.searchLocationName.TabIndex = 10;
@@ -1497,15 +1490,15 @@
             this.dtgLocation.BackgroundColor = System.Drawing.Color.White;
             this.dtgLocation.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgLocation.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle7.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgLocation.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle25.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle25.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle25.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle25.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            dataGridViewCellStyle25.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            dataGridViewCellStyle25.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle25.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgLocation.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle25;
             this.dtgLocation.ColumnHeadersHeight = 35;
             this.dtgLocation.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dtgLocation.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -1513,38 +1506,38 @@
             this.locationIdDataGridViewTextBoxColumn,
             this.locationNameDataGridViewTextBoxColumn});
             this.dtgLocation.DataSource = this.bdsLocation;
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgLocation.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle26.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle26.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle26.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle26.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle26.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle26.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgLocation.DefaultCellStyle = dataGridViewCellStyle26;
             this.dtgLocation.EnableHeadersVisualStyles = false;
             this.dtgLocation.Location = new System.Drawing.Point(6, 19);
             this.dtgLocation.Name = "dtgLocation";
             this.dtgLocation.ReadOnly = true;
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgLocation.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle27.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle27.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle27.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle27.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle27.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle27.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgLocation.RowHeadersDefaultCellStyle = dataGridViewCellStyle27;
             this.dtgLocation.RowHeadersVisible = false;
             this.dtgLocation.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgLocation.RowTemplate.Height = 25;
             this.dtgLocation.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dtgLocation.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgLocation.Size = new System.Drawing.Size(280, 126);
+            this.dtgLocation.Size = new System.Drawing.Size(511, 126);
             this.dtgLocation.TabIndex = 3;
             // 
             // idDataGridViewTextBoxColumn1
             // 
             this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn1.HeaderText = "STT";
+            this.idDataGridViewTextBoxColumn1.HeaderText = "Số thứ tự";
             this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
             this.idDataGridViewTextBoxColumn1.ReadOnly = true;
             // 
@@ -1579,9 +1572,11 @@
             this.Controls.Add(this.lblTourInfo);
             this.Controls.Add(this.cardTourInfo);
             this.Name = "TourUC";
-            this.Size = new System.Drawing.Size(890, 635);
+            this.Size = new System.Drawing.Size(1320, 635);
+            this.Load += new System.EventHandler(this.TourUC_Load);
             this.cardTourInfo.ResumeLayout(false);
             this.cardTourInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsTourType)).EndInit();
             this.buttonPanelTour.ResumeLayout(false);
             this.searchTourPanel.ResumeLayout(false);
             this.searchTourPanel.PerformLayout();
@@ -1626,8 +1621,7 @@
         private Bunifu.Framework.UI.BunifuMetroTextbox txtTourDep;
         private System.Windows.Forms.Label lblTourDep;
         private System.Windows.Forms.Label lblTourType;
-        private Bunifu.Framework.UI.BunifuMetroTextbox txtTourType;
-        private Bunifu.Framework.UI.BunifuMetroTextbox bunifuMetroTextbox1;
+        private Bunifu.Framework.UI.BunifuMetroTextbox txtTourFeature;
         private System.Windows.Forms.Label lblTourFeature;
         private Bunifu.Framework.UI.BunifuMetroTextbox txtTourName;
         private Bunifu.Framework.UI.BunifuMetroTextbox txtTourId;
@@ -1641,20 +1635,11 @@
         private System.Windows.Forms.Panel searchTourPanel;
         private System.Windows.Forms.Label lblSearchTour;
         private Bunifu.Framework.UI.BunifuMetroTextbox txtSearchTour;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourTypeIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn endDateDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn startDateDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourDesDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourDepDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourFeatureDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridView dtgTour;
         private System.Windows.Forms.Label lblTourList;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label lblShow;
-        private MetroFramework.Controls.MetroComboBox cbShow;
+        private System.Windows.Forms.Label lblTourShow;
+        private MetroFramework.Controls.MetroComboBox cbTourShow;
         private MetroFramework.Controls.MetroTabControl tabControl;
         private MetroFramework.Controls.MetroTabPage tabPrice;
         private MetroFramework.Controls.MetroTabPage tabLocation;
@@ -1685,18 +1670,10 @@
         private System.Windows.Forms.DataGridView dtgLocation;
         private System.Windows.Forms.BindingSource bdsLocation;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn locationIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn locationNameDataGridViewTextBoxColumn;
         private Bunifu.Framework.UI.BunifuThinButton2 btnDeleteLocationOrderNumber;
         private Bunifu.Framework.UI.BunifuThinButton2 btnInsertLocationOrderNumber;
         private System.Windows.Forms.ListBox lbTourDetail;
         private System.Windows.Forms.GroupBox grpLocationListInfo;
-        private System.Windows.Forms.Panel buttonPanelLocation;
-        private Bunifu.Framework.UI.BunifuFlatButton btnDeleteLocation;
-        private Bunifu.Framework.UI.BunifuThinButton2 btnClearLocation;
-        private Bunifu.Framework.UI.BunifuThinButton2 btnUpdateLocation;
-        private Bunifu.Framework.UI.BunifuThinButton2 btnInsertLocation;
         private WindowsFormsControlLibrary1.BunifuCustomTextbox bunifuCustomTextbox1;
         private System.Windows.Forms.Label lblLocationName;
         private WindowsFormsControlLibrary1.BunifuCustomTextbox bunifuCustomTextbox2;
@@ -1704,5 +1681,24 @@
         private System.Windows.Forms.Panel searchLocationName;
         private System.Windows.Forms.Label lblSearchLocationName;
         private WindowsFormsControlLibrary1.BunifuCustomTextbox txtSearchLocationName;
+        private MetroFramework.Controls.MetroComboBox cbTourTypeId;
+        private System.Windows.Forms.BindingSource bdsTourType;
+        private System.Windows.Forms.Panel buttonPanelLocation;
+        private Bunifu.Framework.UI.BunifuFlatButton btnDeleteLocation;
+        private Bunifu.Framework.UI.BunifuThinButton2 btnClearLocation;
+        private Bunifu.Framework.UI.BunifuThinButton2 btnUpdateLocation;
+        private Bunifu.Framework.UI.BunifuThinButton2 btnInsertLocation;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourFeatureDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourDepDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourDesDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn startDateDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn endDateDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourTypeIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn locationIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn locationNameDataGridViewTextBoxColumn;
     }
 }

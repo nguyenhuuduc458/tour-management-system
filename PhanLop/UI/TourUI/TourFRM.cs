@@ -19,8 +19,13 @@ namespace PhanLop.UI.TourUI
 
         private void btnTourList_Click(object sender, EventArgs e)
         {
-            contentPanel.Controls.Clear();
-            contentPanel.Controls.Add(new TourUC());
+            if (sender == btnTourList)
+                btnTourList.Click += null;
+            else
+            {
+                contentPanel.Controls.Clear();
+                contentPanel.Controls.Add(new TourUC());
+            }
         }
 
         private void TourFRM_Load(object sender, EventArgs e)

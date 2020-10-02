@@ -115,6 +115,7 @@
     <None Include="Properties\DataSources\DTO.Tour.datasource" />
     <None Include="Properties\DataSources\DTO.TourDetail.datasource" />
     <None Include="Properties\DataSources\DTO.TourPrice.datasource" />
+    <None Include="Properties\DataSources\DTO.TourType.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

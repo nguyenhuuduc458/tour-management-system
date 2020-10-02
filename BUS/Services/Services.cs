@@ -41,7 +41,7 @@ namespace BUS.Services
         public IEnumerable<T> GetAll()
         {
             //throw new NotImplementedException();
-            return repository.GetAll();
+            return repository.GetAll().ToList();
         }
 
         public T GetById(string id)
