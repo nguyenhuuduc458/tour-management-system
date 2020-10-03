@@ -16,7 +16,7 @@ namespace BUS.Services
     public class GITDetaijlServicesServices : Services<GITDetail>, IGITDetailServices
     {
         private static GITDetaijlServicesServices instance;
-        private IGITDetailRepository GITDetaijlServicesRepository;
+        private GITDetailRepository GITDetaijlServicesRepository;
 
         private GITDetaijlServicesServices() : base()
         {

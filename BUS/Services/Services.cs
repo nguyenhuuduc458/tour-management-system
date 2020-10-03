@@ -41,13 +41,7 @@ namespace BUS.Services
         public IEnumerable<T> GetAll()
         {
             //throw new NotImplementedException();
-            return repository.GetAll();
-        }
-
-        public T GetById(string id)
-        {
-            //Expression<Func<T, bool>> predicate = { (id) => repository.Where() };
-            return repository.GetById(id);
+            return repository.GetAll().ToList();
         }
 
         public T GetById(int id)

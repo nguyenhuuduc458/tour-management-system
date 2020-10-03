@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 namespace DAO.Repository
 {
-    public class LocationRepository : Repository<Location>, ILocationRepository
+    public class LocationRepository : Repository<Location>
     {
         public LocationRepository() : base() { }
 

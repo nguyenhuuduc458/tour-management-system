@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DAO.Repository
 {
-    public class GroupInclusiveTourRepository : Repository<GroupInclusiveTour>, IGroupInclusiveTourRepository
+    public class GroupInclusiveTourRepository : Repository<GroupInclusiveTour>
     {
         public GroupInclusiveTourRepository() : base() { }
 

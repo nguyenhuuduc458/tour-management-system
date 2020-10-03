@@ -69,6 +69,7 @@
     <Compile Include="Location.cs">
       <DependentUpon>TourManagement.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TourModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tour.cs">
       <DependentUpon>TourManagement.tt</DependentUpon>
@@ -105,17 +106,21 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="App.Config" />
+    <None Include="packages.config" />
     <EntityDeploy Include="TourManagement.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>TourManagement.Designer.cs</LastGenOutput>
     </EntityDeploy>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="App.Config" />
-    <None Include="packages.config" />
+    <None Include="Properties\DataSources\Tour.datasource" />
+    <None Include="Properties\DataSources\TourPrice.datasource" />
+    <None Include="Properties\DataSources\TourType.datasource" />
     <None Include="TourManagement.edmx.diagram">
       <DependentUpon>TourManagement.edmx</DependentUpon>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="TourManagement.Context.tt">
@@ -128,9 +133,6 @@
       <DependentUpon>TourManagement.edmx</DependentUpon>
       <LastGenOutput>TourManagement.cs</LastGenOutput>
     </Content>
-  </ItemGroup>
-  <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

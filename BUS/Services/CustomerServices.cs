@@ -15,7 +15,7 @@ namespace BUS.Services
     public class CustomerServices : Services<Customer>, ICustomerServices
     {
         private static CustomerServices instance;
-        private ICustomerRepository customerRepository;
+        private CustomerRepository customerRepository;
 
         private CustomerServices() : base()
         {

@@ -15,7 +15,7 @@ namespace BUS.Services
     public class TourTypeServices : Services<TourType>, ITourTypeServices
     {
         private static TourTypeServices instance;
-        private ITourTypeRepository tourTypeRepository;
+        private TourTypeRepository tourTypeRepository;
 
         private TourTypeServices() : base()
         {
@@ -29,6 +29,13 @@ namespace BUS.Services
                 instance = new TourTypeServices();
             }
             return instance;
+        }
+
+        public TourType GetById(string id)
+        {
+            Expression<Func<TourType, bool>> predicate = m => m.TourTypeId.Equals(id);
+            var tourType = tourTypeRepository.Find(predicate).FirstOrDefault();
+            return tourType == null ? null : tourType; 
         }
     }
 }

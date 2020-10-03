@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace DAO.Repository
 {
-    public class TourGuideWithGITRepository : Repository<TourGuideWithGIT>, ITourGuideWithGITRepository
+    public class TourGuideWithGITRepository : Repository<TourGuideWithGIT>
     {
         public TourGuideWithGITRepository() : base() { }
         public TourManagementEntities context

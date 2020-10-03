@@ -15,7 +15,7 @@ namespace BUS.Services
     public class TourDetailServices : Services<TourDetail>, ITourDetailServices
     {
         private static TourDetailServices instance;
-        private ITourDetailRepository tourDetailRepository;
+        private TourDetailRepository tourDetailRepository;
 
         private TourDetailServices() : base()
         {

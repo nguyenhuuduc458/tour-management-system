@@ -12,7 +12,6 @@ namespace BUS.Interface
     {
         IEnumerable<T> GetAll();
         T GetById(int id);
-        T GetById(string id);
         IEnumerable<T> Find(Expression<Func<T, bool>> predicate);
         void Insert(T entity);
         void InsertRange(IEnumerable<T> entities);
