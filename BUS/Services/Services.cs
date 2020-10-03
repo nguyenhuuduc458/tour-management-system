@@ -44,12 +44,6 @@ namespace BUS.Services
             return repository.GetAll().ToList();
         }
 
-        public T GetById(string id)
-        {
-            //Expression<Func<T, bool>> predicate = { (id) => repository.Where() };
-            return repository.GetById(id);
-        }
-
         public T GetById(int id)
         {
             return repository.GetById(id);

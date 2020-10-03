@@ -9,9 +9,10 @@ using System.Linq.Expressions;
 //using DAO.UnitOfWork;
 using DAO.Repository;
 using DAO.Interface;
+using DTO.Models;
 
 namespace BUS.Services
-{ 
+{
     public class TourServices : Services<Tour>, ITourServices
     {
         private static TourServices instance;
@@ -24,11 +25,17 @@ namespace BUS.Services
 
         public static TourServices getInstance()
         {
-            if(instance == null)
+            if (instance == null)
             {
                 instance = new TourServices();
             }
             return instance;
         }
+
+        public IEnumerable<TourModel> getModel()
+        {
+            return tourRepository.getModel();
+        }
+
     }
 }

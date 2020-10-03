@@ -69,6 +69,7 @@
     <Compile Include="Location.cs">
       <DependentUpon>TourManagement.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TourModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tour.cs">
       <DependentUpon>TourManagement.tt</DependentUpon>

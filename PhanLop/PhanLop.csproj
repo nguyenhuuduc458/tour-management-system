@@ -112,6 +112,7 @@
     </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\DataSources\DTO.Location.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.TourModel.datasource" />
     <None Include="Properties\DataSources\DTO.Tour.datasource" />
     <None Include="Properties\DataSources\DTO.TourDetail.datasource" />
     <None Include="Properties\DataSources\DTO.TourPrice.datasource" />

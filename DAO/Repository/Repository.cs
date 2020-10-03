@@ -21,11 +21,15 @@ namespace DAO.Repository
         public void Delete(T entity)
         {
             Context.Set<T>().Remove(entity);
+            Complete();
         }
 
         public void DeleteRange(IEnumerable<T> entities)
         {
             Context.Set<T>().RemoveRange(entities);
+            Complete();
+
+
         }
 
         public IEnumerable<T> Find(Expression<Func<T, bool>> predicate)
@@ -38,11 +42,9 @@ namespace DAO.Repository
             return Context.Set<T>();
         }
 
-        public T GetById(string id)
+        public T GetById(Expression<Func<T, bool>> predicate)
         {
-            string nameId = typeof(T).FullName;
-            //return Context.Set<T>().Where(i => i.)
-            return null;
+            return Context.Set<T>().Where(predicate).FirstOrDefault();
         }
 
         public T GetById(int id)
@@ -53,17 +55,32 @@ namespace DAO.Repository
         public void Insert(T entity)
         {
             Context.Set<T>().Add(entity);
+            Complete();
+
         }
 
         public void InsertRange(IEnumerable<T> entities)
         {
             Context.Set<T>().AddRange(entities);
+            Complete();
+
         }
 
         public void Update(T entity)
         {
             Context.Set<T>().Attach(entity);
             Context.Entry(entity).State = EntityState.Modified;
+            Complete();
+
+        }
+        public int Complete()
+        {
+            return Context.SaveChanges();
+        }
+
+        public void Dispose()
+        {
+            Context.Dispose();
         }
     }
 }

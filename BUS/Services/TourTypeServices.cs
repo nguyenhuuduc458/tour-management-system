@@ -30,5 +30,12 @@ namespace BUS.Services
             }
             return instance;
         }
+
+        public TourType GetById(string id)
+        {
+            Expression<Func<TourType, bool>> predicate = m => m.TourTypeId.Equals(id);
+            var tourType = tourTypeRepository.Find(predicate).FirstOrDefault();
+            return tourType == null ? null : tourType; 
+        }
     }
 }
