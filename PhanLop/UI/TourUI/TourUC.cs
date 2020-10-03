@@ -34,7 +34,6 @@ namespace PhanLop.UI.TourUI
 
             // tour type
             bdsTourType.DataSource = tourTypeServices.GetAll();
-            //cbTourTypeIdTour.SelectedIndex = 0;
 
             //tour price
             bdsTourPrice.DataSource = tourPriceServices.GetAll();
@@ -51,32 +50,35 @@ namespace PhanLop.UI.TourUI
         private void dtgTour_CurrentCellChanged(object sender, EventArgs e)
         {
             TourModel t = bdsTourModel.Current as TourModel;
-            txtTourName.Text = t.TourName;
             txtTourId.Text = t.TourId;
-            cbTourTypeIdTour.SelectedValue = t.TourTypeId;
+            txtTourTypeId.Text = t.TourTypeId;
+            cbTourTypeName.SelectedValue = t.TourTypeId;
+            txtTourName.Text = t.TourName;
+            txtTourFeature.Text = t.TourFeature;
             txtTourDep.Text = t.TourDep;
             txtTourDes.Text = t.TourDes;
-            txtTourFeature.Text = t.TourFeature;
             txtTourPriceId.Text = t.TourPriceId.ToString();
-            txtTourPriceTour.Text = String.Format("{0:0,0.0}", t.TourPrice);
+            txtTourPriceTour.Text = String.Format("{0:0,0}", t.TourPrice);
         }
 
-        bool checkTextBoxForTour()
+        private bool checkTextBoxForTour()
         {
-            if (String.IsNullOrEmpty(txtTourId.Text)) { 
+            if (String.IsNullOrEmpty(txtTourId.Text))
+            {
                 MessageBox.Show("Vui lòng nhập mã tour");
                 txtTourId.Focus();
-                return false;
-            }
-            else if (String.IsNullOrEmpty(txtTourTypeTour.Text)){
-                MessageBox.Show("Vui lòng nhập hình thức tour");
-                txtTourTypeTour.Focus();
                 return false;
             }
             else if (String.IsNullOrEmpty(txtTourName.Text))
             {
                 MessageBox.Show("Vui lòng nhập tên tour");
                 txtTourName.Focus();
+                return false;
+            }
+            else if (String.IsNullOrEmpty(txtTourFeature.Text))
+            {
+                MessageBox.Show("Vui lòng nhập đặc điểm tour");
+                txtTourFeature.Focus();
                 return false;
             }
             else if (String.IsNullOrEmpty(txtTourDep.Text))
@@ -91,25 +93,14 @@ namespace PhanLop.UI.TourUI
                 txtTourDes.Focus();
                 return false;
             }
-            else if (String.IsNullOrEmpty(txtTourPriceIdTour.Text))
-            {
-                MessageBox.Show("Vui lòng chọn giá tour");
-                return false;
-            }
-            else if (String.IsNullOrEmpty(txtTourPriceTour.Text))
-            {
-                MessageBox.Show("Vui lòng chọn giá tour");
-                return false;
-            }
 
             return true;
-                
         }
 
-        bool checkLbTourDetail()
+        private bool checkLbTourDetail()
         {
-            if(lbTourDetail.Items.Count > 0)
-            return true;
+            if (lbTourDetail.Items.Count > 0)
+                return true;
             return false;
         }
 
@@ -117,62 +108,64 @@ namespace PhanLop.UI.TourUI
         {
 
             //Valid form
+
             //check lbTourDetail
-            if(checkTextBoxForTour() && checkLbTourDetail())
+            if (checkTextBoxForTour() && checkLbTourDetail())
             {
                 //Create Tour
                 Tour tour = new Tour();
-                tour.TourId = txtTourId.Text.ToString();
-                tour.TourName = txtTourName.Text.ToString();
-                tour.TourFeature = txtTourFeature.Text.ToString();
-                tour.TourDep = txtTourDep.Text.ToString();
-                tour.TourDes = txtTourDes.Text.ToString();
-                tour.TourTypeId = cbTourTypeIdTour.SelectedValue.ToString();
+                tour.TourId = txtTourId.Text;
+                tour.TourName = txtTourName.Text;
+                tour.TourFeature = txtTourFeature.Text;
+                tour.TourDep = txtTourDep.Text;
+                tour.TourDes = txtTourDes.Text;
+                tour.TourTypeId = txtTourTypeId.Text;
                 tour.TourPriceId = Int32.Parse(txtTourPriceIdTour.Text.ToString());
 
                 tourServices.Insert(tour);
 
                 //Create Tour Detail
-                for(int i=0;i< lbTourDetail.Items.Count; i++ )
+                for(int i = 0;i < lbTourDetail.Items.Count; i++)
                 {
                     TourDetail tourDetail = new TourDetail();
-                    tourDetail.TourId = txtTourId.Text.ToString();
+                    tourDetail.TourId = txtTourId.Text;
                     tourDetail.LocationId = lbTourDetail.Items[0].ToString();
                     tourDetail.OrderNumber = (byte)(i + 1);
+
                     tourDetailServices.Insert(tourDetail);
                 }
 
-                //tourServices.Complete();
                 MessageBox.Show("Tạo tour thành công");
+
+                bdsTourModel.DataSource = tourServices.getModel();
+
+                // set the datagridview selects the last row
+                int totalRows = dtgTour.RowCount;
+                int lastIndex = totalRows - 1;
+                dtgTour.Rows[lastIndex].Selected = true;
             }
             else
             {
                 MessageBox.Show("Lỗi");
 
             }
+        }
+        
+        private void dtgTourPrice_CurrentCellChanged(object sender, EventArgs e)
+        {
+            TourPrice tourPrice = bdsTourPrice.Current as TourPrice;
+            txtTourPriceId.Text = tourPrice.TourPriceId.ToString();
+            txtTourPriceValue.Text = tourPrice.Price.ToString();
 
-            //dtgTour.ClearSelection();
-            bdsTourModel.DataSource = tourServices.getModel();
-
+            txtTourPriceIdTour.Text = tourPrice.TourPriceId.ToString();
+            txtTourPriceTour.Text = String.Format("{0:0,0}", tourPrice.Price.ToString());
         }
 
-
-        private void dtgTourPrice_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dtgLocation_CurrentCellChanged(object sender, EventArgs e)
         {
-            int priceId = Int32.Parse(dtgTourPrice.CurrentRow.Cells[0].Value.ToString());
-            double price = Double.Parse(dtgTourPrice.CurrentRow.Cells[1].Value.ToString());
-
-            txtTourPriceIdTour.Text = priceId.ToString();
-            txtTourPriceTour.Text = price.ToString();
-
-            txtTourPriceId.Text = priceId.ToString();
-            txtTourPriceValue.Text = price.ToString();
-        }
-
-        private void dtgLocation_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            txtLocaionId.Text = dtgLocation.CurrentRow.Cells[1].Value.ToString();
-            txtLocationName.Text = dtgLocation.CurrentRow.Cells[2].Value.ToString();
+            Location location = bdsLocation.Current as Location;
+            txtLocaionId.Text = location.LocationId;
+            txtLocationName.Text = location.LocationName;
         }
 
         private void btnInsertLocationOrderNumber_Click(object sender, EventArgs e)
@@ -181,6 +174,7 @@ namespace PhanLop.UI.TourUI
             {
                 foreach (DataGridViewRow row in dtgLocation.SelectedRows)
                 {
+                    // add location name
                     lbTourDetail.Items.Add(row.Cells[1].Value.ToString());
                 }
             }
@@ -207,40 +201,25 @@ namespace PhanLop.UI.TourUI
             }
         }
 
-        private void cbTourTypeIdTour_SelectedValueChanged(object sender, EventArgs e)
-        {
-            
-            if(cbTourTypeIdTour.SelectedValue != null)
-            {
-                string id = cbTourTypeIdTour.SelectedValue.ToString();
-                if (id != null)
-                {
-                    TourType tourType = tourTypeServices.GetById(id);
-                    txtTourTypeTour.Text = tourType.TourTypeName;
-                }
-            }
-            
-        }
-
-        private void cbTourShow_SelectedValueChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void cbTourShow_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if(cbTourShow.SelectedIndex.ToString() != null ) {
+            if(cbTourShow.SelectedIndex.ToString() != null )
+            {
                 int index = cbTourShow.SelectedIndex;
-                MessageBox.Show(cbTourShow.Items[index].ToString());
-                bdsTourModel.DataSource = tourServices.getModel().Take(Int32.Parse(cbTourShow.Items[index].ToString()));
+                //MessageBox.Show(cbTourShow.Items[index].ToString());
+                int rows = Int32.Parse(cbTourShow.Items[index].ToString());
+                bdsTourModel.DataSource = tourServices.getModel().Take(rows);
             }
-                
-            
-            //int limit = cbTourShow.SelectedValue;
-            //{
-            //    bdsTourModel.DataSource = tourServices.getModel().Take(limit);
-            //    MessageBox.Show("5 value");
-            //}
         }
+
+        private void cbTourTypeName_SelectedValueChanged(object sender, EventArgs e)
+        {
+            if (cbTourTypeName.SelectedValue != null)
+            {
+                string tourTypeId = cbTourTypeName.SelectedValue.ToString();
+                txtTourTypeId.Text = tourTypeId;
+            }
+        }
+
     }
 }

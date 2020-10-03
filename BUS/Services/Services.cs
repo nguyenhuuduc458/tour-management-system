@@ -21,10 +21,8 @@ namespace BUS.Services
             this.repository = new Repository<T>();
         }
 
-
         public void Delete(T entity)
         {
-            //throw new NotImplementedException();
             repository.Delete(entity);
         }
 
@@ -40,7 +38,6 @@ namespace BUS.Services
 
         public IEnumerable<T> GetAll()
         {
-            //throw new NotImplementedException();
             return repository.GetAll().ToList();
         }
 

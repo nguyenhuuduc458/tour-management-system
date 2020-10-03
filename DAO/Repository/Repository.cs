@@ -13,11 +13,12 @@ namespace DAO.Repository
     public class Repository<T> : IRepository<T> where T : class
     {
         protected DbContext Context;
+
         public Repository()
         {
-            //Context = context;
             Context = new TourManagementEntities();
         }
+
         public void Delete(T entity)
         {
             Context.Set<T>().Remove(entity);
@@ -28,8 +29,6 @@ namespace DAO.Repository
         {
             Context.Set<T>().RemoveRange(entities);
             Complete();
-
-
         }
 
         public IEnumerable<T> Find(Expression<Func<T, bool>> predicate)
@@ -42,11 +41,6 @@ namespace DAO.Repository
             return Context.Set<T>();
         }
 
-        public T GetById(Expression<Func<T, bool>> predicate)
-        {
-            return Context.Set<T>().Where(predicate).FirstOrDefault();
-        }
-
         public T GetById(int id)
         {
             return Context.Set<T>().Find(id);
@@ -56,7 +50,6 @@ namespace DAO.Repository
         {
             Context.Set<T>().Add(entity);
             Complete();
-
         }
 
         public void InsertRange(IEnumerable<T> entities)
@@ -73,6 +66,7 @@ namespace DAO.Repository
             Complete();
 
         }
+
         public int Complete()
         {
             return Context.SaveChanges();
