@@ -9,6 +9,9 @@ namespace DTO.Models
 {
     public class TourModel
     {
+        [Display(Name ="Số thứ tự")]
+        public int Id { get; set; }
+
         [Display(Name ="Mã tour")]
         public string TourId { get; set; }
 
@@ -21,10 +24,10 @@ namespace DTO.Models
         [Display(Name = "Tên tour")]
         public string TourName { get; set; }
 
-        [Display(Name ="Đặc tính")]
+        [Display(Name ="Đặc điểm")]
         public string TourFeature { get; set; }
 
-        [Display(Name ="Điểm khởi hành")]
+        [Display(Name ="Khởi hành")]
         public string TourDep { get; set; }
 
         [Display(Name ="Điểm đến")]

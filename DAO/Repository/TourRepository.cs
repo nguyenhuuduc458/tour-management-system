@@ -27,6 +27,7 @@ namespace DAO.Repository
                          //on t.TourTypeId equals tt.TourTypeId
                          select new TourModel
                          {
+                             Id = t.Id,
                              TourId = t.TourId,
                              TourTypeId = t.TourTypeId,
                              TourName = t.TourName,
