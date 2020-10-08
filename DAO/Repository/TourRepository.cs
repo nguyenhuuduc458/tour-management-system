@@ -1,0 +1,44 @@
+﻿using DAO.Interface;
+using DTO;
+using DTO.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DAO.Repository
+{
+    public class TourRepository : Repository<Tour>
+    {
+        public TourRepository() : base() { }
+
+        public TourManagementEntities context
+        {
+            get { return Context as TourManagementEntities; }
+        }
+
+        public IEnumerable<TourModel> getModel()
+        {
+            var result = from t in context.Tours
+                         join tp in context.TourPrices
+                         on t.TourPriceId equals tp.TourPriceId
+                         //join tt in context.TourTypes
+                         //on t.TourTypeId equals tt.TourTypeId
+                         select new TourModel
+                         {
+                             Id = t.Id,
+                             TourId = t.TourId,
+                             TourTypeId = t.TourTypeId,
+                             TourName = t.TourName,
+                             TourFeature = t.TourFeature,
+                             TourDep = t.TourDep,
+                             TourDes = t.TourDes,
+                             TourPriceId = t.TourPriceId,
+                             TourPrice = tp.Price
+                         };
+            return result.ToList();
+        } 
+        
+    }
+}
