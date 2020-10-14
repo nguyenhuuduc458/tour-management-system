@@ -63,6 +63,16 @@
           <Property Name="LocationId" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="LocationName" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
         <EntityType Name="Tour">
           <Key>
             <PropertyRef Name="Id" />
@@ -81,8 +91,8 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="TourId" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="LocationId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TourId" Type="int" Nullable="false" />
+          <Property Name="LocationId" Type="int" Nullable="false" />
           <Property Name="OrderNumber" Type="tinyint" Nullable="false" />
         </EntityType>
         <EntityType Name="TourGuide">
@@ -152,12 +162,30 @@ warning 6035: The relationship 'FK_GITDetail_GITId' has columns that are not par
         <!--Errors Found During Generation:
 warning 6035: The relationship 'FK_Tour_TourType' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
         <Association Name="FK_Tour_TourType" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_TourDetail_Location' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_TourDetail_Location" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_TourDetail_Tour' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_TourDetail_Tour" />-->
+        <Association Name="FK_TourDetail_Location">
+          <End Role="Location" Type="Self.Location" Multiplicity="1" />
+          <End Role="TourDetail" Type="Self.TourDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Location">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourDetail">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDetail_Tour">
+          <End Role="Tour" Type="Self.Tour" Multiplicity="1" />
+          <End Role="TourDetail" Type="Self.TourDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourDetail">
+              <PropertyRef Name="TourId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <!--Errors Found During Generation:
 warning 6035: The relationship 'FK_TourGuideWithGIT_GIT' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
         <Association Name="FK_TourGuideWithGIT_GIT" />-->
@@ -171,6 +199,7 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <EntitySet Name="GITDetail" EntityType="Self.GITDetail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GroupInclusiveTour" EntityType="Self.GroupInclusiveTour" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Location" EntityType="Self.Location" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tour" EntityType="Self.Tour" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TourDetail" EntityType="Self.TourDetail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TourGuide" EntityType="Self.TourGuide" Schema="dbo" store:Type="Tables" />
@@ -180,6 +209,14 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <AssociationSet Name="FK_Tour_TourPrice" Association="Self.FK_Tour_TourPrice">
             <End Role="TourPrice" EntitySet="TourPrice" />
             <End Role="Tour" EntitySet="Tour" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDetail_Location" Association="Self.FK_TourDetail_Location">
+            <End Role="Location" EntitySet="Location" />
+            <End Role="TourDetail" EntitySet="TourDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDetail_Tour" Association="Self.FK_TourDetail_Tour">
+            <End Role="Tour" EntitySet="Tour" />
+            <End Role="TourDetail" EntitySet="TourDetail" />
           </AssociationSet>
         </EntityContainer>
       </Schema>
@@ -244,6 +281,17 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="LocationId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="LocationName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TourDetails" Relationship="Self.FK_TourDetail_Location" FromRole="Location" ToRole="TourDetail" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
         </EntityType>
         <EntityType Name="Tour">
           <Key>
@@ -258,15 +306,18 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="TourTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="TourPriceId" Type="Int32" />
           <NavigationProperty Name="TourPrice" Relationship="Self.FK_Tour_TourPrice" FromRole="Tour" ToRole="TourPrice" />
+          <NavigationProperty Name="TourDetails" Relationship="Self.FK_TourDetail_Tour" FromRole="Tour" ToRole="TourDetail" />
         </EntityType>
         <EntityType Name="TourDetail">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TourId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="LocationId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TourId" Type="Int32" Nullable="false" />
+          <Property Name="LocationId" Type="Int32" Nullable="false" />
           <Property Name="OrderNumber" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="Location" Relationship="Self.FK_TourDetail_Location" FromRole="TourDetail" ToRole="Location" />
+          <NavigationProperty Name="Tour" Relationship="Self.FK_TourDetail_Tour" FromRole="TourDetail" ToRole="Tour" />
         </EntityType>
         <EntityType Name="TourGuide">
           <Key>
@@ -306,6 +357,18 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="TourTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="TourTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
         </EntityType>
+        <Association Name="FK_TourDetail_Location">
+          <End Role="Location" Type="Self.Location" Multiplicity="1" />
+          <End Role="TourDetail" Type="Self.TourDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Location">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourDetail">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Tour_TourPrice">
           <End Role="TourPrice" Type="Self.TourPrice" Multiplicity="0..1" />
           <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
@@ -318,6 +381,18 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TourDetail_Tour">
+          <End Role="Tour" Type="Self.Tour" Multiplicity="1" />
+          <End Role="TourDetail" Type="Self.TourDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourDetail">
+              <PropertyRef Name="TourId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="TourManagementEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Customers" EntityType="Self.Customer" />
           <EntitySet Name="Expenses" EntityType="Self.Expense" />
@@ -325,15 +400,24 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <EntitySet Name="GITDetails" EntityType="Self.GITDetail" />
           <EntitySet Name="GroupInclusiveTours" EntityType="Self.GroupInclusiveTour" />
           <EntitySet Name="Locations" EntityType="Self.Location" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
           <EntitySet Name="Tours" EntityType="Self.Tour" />
           <EntitySet Name="TourDetails" EntityType="Self.TourDetail" />
           <EntitySet Name="TourGuides" EntityType="Self.TourGuide" />
           <EntitySet Name="TourGuideWithGITs" EntityType="Self.TourGuideWithGIT" />
           <EntitySet Name="TourPrices" EntityType="Self.TourPrice" />
           <EntitySet Name="TourTypes" EntityType="Self.TourType" />
+          <AssociationSet Name="FK_TourDetail_Location" Association="Self.FK_TourDetail_Location">
+            <End Role="Location" EntitySet="Locations" />
+            <End Role="TourDetail" EntitySet="TourDetails" />
+          </AssociationSet>
           <AssociationSet Name="FK_Tour_TourPrice" Association="Self.FK_Tour_TourPrice">
             <End Role="TourPrice" EntitySet="TourPrices" />
             <End Role="Tour" EntitySet="Tours" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDetail_Tour" Association="Self.FK_TourDetail_Tour">
+            <End Role="Tour" EntitySet="Tours" />
+            <End Role="TourDetail" EntitySet="TourDetails" />
           </AssociationSet>
         </EntityContainer>
       </Schema>
@@ -403,6 +487,17 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="LocationId" ColumnName="LocationId" />
                 <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="TourManagementModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -31,6 +31,7 @@ namespace DTO
         public virtual DbSet<GITDetail> GITDetails { get; set; }
         public virtual DbSet<GroupInclusiveTour> GroupInclusiveTours { get; set; }
         public virtual DbSet<Location> Locations { get; set; }
+        public virtual DbSet<sysdiagram> sysdiagrams { get; set; }
         public virtual DbSet<Tour> Tours { get; set; }
         public virtual DbSet<TourDetail> TourDetails { get; set; }
         public virtual DbSet<TourGuide> TourGuides { get; set; }
