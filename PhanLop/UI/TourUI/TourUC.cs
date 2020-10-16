@@ -47,6 +47,7 @@ namespace PhanLop.UI.TourUI
         private void TourUC_Load(object sender, EventArgs e)
         {
             loadData();
+            tabControl.SelectedTab = tabPrice;
         }
 
         //===============TOUR==================
@@ -62,7 +63,7 @@ namespace PhanLop.UI.TourUI
             txtTourDep.Text = t.TourDep;
             txtTourDes.Text = t.TourDes;
             txtTourPriceId.Text = t.TourPriceId.ToString();
-            txtTourPriceTour.Text = String.Format("{0:0,0}", t.TourPrice);
+            txtTourPriceTour.Text = formatMoney(t.TourPrice);
         }
 
         private void btnClearTour_Click(object sender, EventArgs e)
@@ -147,7 +148,7 @@ namespace PhanLop.UI.TourUI
                     //MessageBox.Show(item.);
                     //MessageBox.Show(lbTourDetail.GetItemValue(item));
                     MessageBox.Show(lbTourDetail.Items[i].ToString());
-                    tourDetail.TourId = Int32.Parse(lbTourDetail.Items[i].ToString());
+                    tourDetail.TourId = lbTourDetail.Items[i].ToString();
 
                     //tourDetail.LocationId = Int32.Parse(lbTourDetail.Item[0]);
                     //tourDetail.OrderNumber = (byte)(i + 1);
@@ -178,14 +179,13 @@ namespace PhanLop.UI.TourUI
             //Map to TourForm
 
             txtTourPriceIdTour.Text = tourPrice.TourPriceId.ToString();
-            txtTourPriceTour.Text = String.Format("{0:0,0}", tourPrice.Price.ToString());
+            txtTourPriceTour.Text = formatMoney(tourPrice.Price);
 
             //Map to TourPriceForm
             txtTourPriceId.Text = tourPrice.TourPriceId.ToString();
-            txtTourPriceValue.Text = tourPrice.Price.ToString();
+            txtTourPriceValue.Text = formatMoney(tourPrice.Price);
             dtpBeginDateTourPrice.Value = tourPrice.StartDate;
             dtpEndDateTourPrice.Value = tourPrice.EndDate;
-
         }
 
         private void dtgLocation_CurrentCellChanged(object sender, EventArgs e)
@@ -320,6 +320,7 @@ namespace PhanLop.UI.TourUI
             txtTourPriceTour.Text = "";
             txtTourPriceTour.Focus();
         }
+
         //====================LOCATION====================
 
         private bool checkTextBoxForLocation()
@@ -394,6 +395,10 @@ namespace PhanLop.UI.TourUI
             txtLocationId.Focus();
         }
 
+        private string formatMoney(double money)
+        {
+            return String.Format("{0:0,0}", money);
+        }
         
     }
 }

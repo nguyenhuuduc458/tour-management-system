@@ -14,12 +14,6 @@ namespace DTO
     
     public partial class Tour
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Tour()
-        {
-            this.TourDetails = new HashSet<TourDetail>();
-        }
-    
         public int Id { get; set; }
         public string TourId { get; set; }
         public string TourName { get; set; }
@@ -30,7 +24,5 @@ namespace DTO
         public Nullable<int> TourPriceId { get; set; }
     
         public virtual TourPrice TourPrice { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TourDetail> TourDetails { get; set; }
     }
 }

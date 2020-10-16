@@ -20,5 +20,7 @@ namespace DTO
         public string LastName { get; set; }
         public string Gender { get; set; }
         public System.DateTime Birthday { get; set; }
+        public string ICNumber { get; set; }
+        public string PhoneNumber { get; set; }
     }
 }

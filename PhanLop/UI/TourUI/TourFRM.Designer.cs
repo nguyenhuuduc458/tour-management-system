@@ -33,7 +33,7 @@
             this.bunifuDragControl1 = new Bunifu.Framework.UI.BunifuDragControl(this.components);
             this.contentPanel = new System.Windows.Forms.Panel();
             this.btnTourList = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.btnTourType = new Bunifu.Framework.UI.BunifuThinButton2();
+            this.btnTourTypeList = new Bunifu.Framework.UI.BunifuThinButton2();
             this.topPanel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -182,36 +182,37 @@
             this.btnTourList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnTourList.Click += new System.EventHandler(this.btnTourList_Click);
             // 
-            // btnTourType
+            // btnTourTypeList
             // 
-            this.btnTourType.ActiveBorderThickness = 1;
-            this.btnTourType.ActiveCornerRadius = 5;
-            this.btnTourType.ActiveFillColor = System.Drawing.Color.White;
-            this.btnTourType.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            this.btnTourType.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            this.btnTourType.BackColor = System.Drawing.SystemColors.Control;
-            this.btnTourType.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnTourType.BackgroundImage")));
-            this.btnTourType.ButtonText = "Danh sách loại tour";
-            this.btnTourType.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnTourType.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTourType.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnTourType.IdleBorderThickness = 1;
-            this.btnTourType.IdleCornerRadius = 5;
-            this.btnTourType.IdleFillColor = System.Drawing.Color.White;
-            this.btnTourType.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnTourType.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnTourType.Location = new System.Drawing.Point(176, 56);
-            this.btnTourType.Name = "btnTourType";
-            this.btnTourType.Size = new System.Drawing.Size(157, 46);
-            this.btnTourType.TabIndex = 4;
-            this.btnTourType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnTourTypeList.ActiveBorderThickness = 1;
+            this.btnTourTypeList.ActiveCornerRadius = 5;
+            this.btnTourTypeList.ActiveFillColor = System.Drawing.Color.White;
+            this.btnTourTypeList.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            this.btnTourTypeList.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            this.btnTourTypeList.BackColor = System.Drawing.SystemColors.Control;
+            this.btnTourTypeList.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnTourTypeList.BackgroundImage")));
+            this.btnTourTypeList.ButtonText = "Danh sách loại tour";
+            this.btnTourTypeList.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTourTypeList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTourTypeList.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnTourTypeList.IdleBorderThickness = 1;
+            this.btnTourTypeList.IdleCornerRadius = 5;
+            this.btnTourTypeList.IdleFillColor = System.Drawing.Color.White;
+            this.btnTourTypeList.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnTourTypeList.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnTourTypeList.Location = new System.Drawing.Point(176, 56);
+            this.btnTourTypeList.Name = "btnTourTypeList";
+            this.btnTourTypeList.Size = new System.Drawing.Size(157, 46);
+            this.btnTourTypeList.TabIndex = 4;
+            this.btnTourTypeList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnTourTypeList.Click += new System.EventHandler(this.btnTourTypeList_Click);
             // 
             // TourFRM
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1320, 738);
-            this.Controls.Add(this.btnTourType);
+            this.Controls.Add(this.btnTourTypeList);
             this.Controls.Add(this.btnTourList);
             this.Controls.Add(this.contentPanel);
             this.Controls.Add(this.topPanel);
@@ -236,6 +237,6 @@
         private Bunifu.Framework.UI.BunifuFlatButton btnClose;
         private Bunifu.Framework.UI.BunifuFlatButton btnMinimize;
         private Bunifu.Framework.UI.BunifuThinButton2 btnTourList;
-        private Bunifu.Framework.UI.BunifuThinButton2 btnTourType;
+        private Bunifu.Framework.UI.BunifuThinButton2 btnTourTypeList;
     }
 }
