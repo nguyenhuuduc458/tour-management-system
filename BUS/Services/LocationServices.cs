@@ -30,5 +30,19 @@ namespace BUS.Services
             }
             return instance;
         }
+
+        public Location getLocation(string id)
+        {
+            Expression<Func<Location, bool>> predicate = m => m.LocationId.Equals(id);
+            var location = locationRepository.Find(predicate).FirstOrDefault();
+            return location == null ? null : (Location)location;
+        }
+
+        public bool isLocationIdExist(string id)
+        {
+            Expression<Func<Location, bool>> predicate = m => m.LocationId.Equals(id);
+            var location = locationRepository.Find(predicate);
+            return location.FirstOrDefault() == null ? false : true;
+        }
     }
 }

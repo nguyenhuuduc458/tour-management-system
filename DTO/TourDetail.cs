@@ -15,8 +15,11 @@ namespace DTO
     public partial class TourDetail
     {
         public int Id { get; set; }
-        public string TourId { get; set; }
-        public string LocationId { get; set; }
+        public int TourId { get; set; }
+        public int LocationId { get; set; }
         public byte OrderNumber { get; set; }
+    
+        public virtual Location Location { get; set; }
+        public virtual Tour Tour { get; set; }
     }
 }
