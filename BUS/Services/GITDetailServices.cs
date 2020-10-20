@@ -13,21 +13,21 @@ using BUS.Services;
 
 namespace BUS.Services
 { 
-    public class GITDetaijlServicesServices : Services<GITDetail>, IGITDetailServices
+    public class GITDetailServices : Services<GITDetail>, IGITDetailServices
     {
-        private static GITDetaijlServicesServices instance;
-        private GITDetailRepository GITDetaijlServicesRepository;
+        private static GITDetailServices instance;
+        private GITDetailRepository GITDetailServicesRepository;
 
-        private GITDetaijlServicesServices() : base()
+        private GITDetailServices() : base()
         {
-            GITDetaijlServicesRepository = new GITDetailRepository();
+            GITDetailServicesRepository = new GITDetailRepository();
         }
 
-        public static GITDetaijlServicesServices getInstance()
+        public static GITDetailServices getInstance()
         {
             if(instance == null)
             {
-                instance = new GITDetaijlServicesServices();
+                instance = new GITDetailServices();
             }
             return instance;
         }
