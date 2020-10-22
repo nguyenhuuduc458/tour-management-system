@@ -62,7 +62,7 @@
     <Compile Include="Interface\IUnitOfWork.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\GroupInclusiveTourRepository.cs" />
-    <Compile Include="Repository\GITDetail.cs" />
+    <Compile Include="Repository\GITDetailRepository.cs" />
     <Compile Include="Repository\ExpenseTypeRepository.cs" />
     <Compile Include="Repository\ExpenseRepository.cs" />
     <Compile Include="Repository\TourGuideWithGITRepository.cs" />

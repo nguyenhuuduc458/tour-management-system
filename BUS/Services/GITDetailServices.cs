@@ -16,11 +16,11 @@ namespace BUS.Services
     public class GITDetailServices : Services<GITDetail>, IGITDetailServices
     {
         private static GITDetailServices instance;
-        private GITDetailRepository GITDetailServicesRepository;
+        private GITDetailRepository gITDetailRepository;
 
         private GITDetailServices() : base()
         {
-            GITDetailServicesRepository = new GITDetailRepository();
+            gITDetailRepository = new GITDetailRepository();
         }
 
         public static GITDetailServices getInstance()
@@ -30,6 +30,10 @@ namespace BUS.Services
                 instance = new GITDetailServices();
             }
             return instance;
+        }
+        public IEnumerable<GITDetail> getCustomerIDfromGITID(string gitID)
+        {
+            return gITDetailRepository.getCustomerIDfromGITID(gitID);
         }
     }
 }
