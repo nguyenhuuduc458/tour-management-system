@@ -122,7 +122,7 @@
             this.btnInsertLocation = new Bunifu.Framework.UI.BunifuThinButton2();
             this.lblLocationName = new System.Windows.Forms.Label();
             this.lblLocationId = new System.Windows.Forms.Label();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.grpTourDetailList = new System.Windows.Forms.GroupBox();
             this.lbTourDetail = new System.Windows.Forms.ListBox();
             this.grpLocationList = new System.Windows.Forms.GroupBox();
             this.searchLocationName = new System.Windows.Forms.Panel();
@@ -151,7 +151,7 @@
             this.tabLocation.SuspendLayout();
             this.grpLocationListInfo.SuspendLayout();
             this.buttonPanelLocation.SuspendLayout();
-            this.groupBox1.SuspendLayout();
+            this.grpTourDetailList.SuspendLayout();
             this.grpLocationList.SuspendLayout();
             this.searchLocationName.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgLocation)).BeginInit();
@@ -1151,7 +1151,7 @@
             this.tabLocation.Controls.Add(this.btnDeleteLocationOrderNumber);
             this.tabLocation.Controls.Add(this.btnInsertLocationOrderNumber);
             this.tabLocation.Controls.Add(this.grpLocationListInfo);
-            this.tabLocation.Controls.Add(this.groupBox1);
+            this.tabLocation.Controls.Add(this.grpTourDetailList);
             this.tabLocation.Controls.Add(this.grpLocationList);
             this.tabLocation.HorizontalScrollbarBarColor = true;
             this.tabLocation.HorizontalScrollbarHighlightOnWheel = false;
@@ -1426,17 +1426,17 @@
             this.lblLocationId.Text = "Mã địa điểm";
             this.lblLocationId.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // groupBox1
+            // grpTourDetailList
             // 
-            this.groupBox1.BackColor = System.Drawing.Color.Transparent;
-            this.groupBox1.Controls.Add(this.lbTourDetail);
-            this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(1089, 18);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(213, 162);
-            this.groupBox1.TabIndex = 5;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Thứ tự tham quan trong tour";
+            this.grpTourDetailList.BackColor = System.Drawing.Color.Transparent;
+            this.grpTourDetailList.Controls.Add(this.lbTourDetail);
+            this.grpTourDetailList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpTourDetailList.Location = new System.Drawing.Point(1089, 18);
+            this.grpTourDetailList.Name = "grpTourDetailList";
+            this.grpTourDetailList.Size = new System.Drawing.Size(213, 162);
+            this.grpTourDetailList.TabIndex = 5;
+            this.grpTourDetailList.TabStop = false;
+            this.grpTourDetailList.Text = "Thứ tự tham quan trong tour";
             // 
             // lbTourDetail
             // 
@@ -1616,7 +1616,7 @@
             this.grpLocationListInfo.ResumeLayout(false);
             this.grpLocationListInfo.PerformLayout();
             this.buttonPanelLocation.ResumeLayout(false);
-            this.groupBox1.ResumeLayout(false);
+            this.grpTourDetailList.ResumeLayout(false);
             this.grpLocationList.ResumeLayout(false);
             this.searchLocationName.ResumeLayout(false);
             this.searchLocationName.PerformLayout();
@@ -1671,7 +1671,7 @@
         private Bunifu.Framework.UI.BunifuThinButton2 btnClearTourPrice;
         private System.Windows.Forms.GroupBox grpLocationList;
         private System.Windows.Forms.DataGridView dtgLocation;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox grpTourDetailList;
         private System.Windows.Forms.ListBox lbTourDetail;
         private System.Windows.Forms.GroupBox grpLocationListInfo;
         private System.Windows.Forms.Label lblLocationName;
