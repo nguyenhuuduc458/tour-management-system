@@ -2,6 +2,7 @@
 using BUS.Services;
 using DTO;
 using PhanLop.UI.CustomerUI;
+using PhanLop.UI.ExpenseUI;
 using PhanLop.UI.GroupInclusiveTourUI;
 using PhanLop.UI.TourGuideUI;
 using PhanLop.UI.TourUI;
@@ -21,13 +22,13 @@ namespace PhanLop
         [STAThread]
         static void Main()
         {
+            //Application.EnableVisualStyles();
+            //Application.SetCompatibleTextRenderingDefault(false);
+            //Application.Run(new ExpenseFRM());
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new GroupInclusiveTourFRM());
-
-            //Application.EnableVisualStyles();
-            //Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new CustomerFRM());
 
             //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);

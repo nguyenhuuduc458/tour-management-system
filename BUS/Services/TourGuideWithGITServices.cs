@@ -30,5 +30,10 @@ namespace BUS.Services
             }
             return instance;
         }
+
+        public List<TourGuideWithGIT> getByTourGuideId(String id)
+        {
+            return tourGuideWithGITRepository.getByTourGuideId(id);
+        }
     }
 }

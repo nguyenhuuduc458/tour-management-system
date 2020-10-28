@@ -22,6 +22,7 @@ namespace DAO.Repository
 
         public void Delete(T entity)
         {
+            Context.Set<T>().Attach(entity);
             Context.Set<T>().Remove(entity);
             Complete();
         }

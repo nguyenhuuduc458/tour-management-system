@@ -89,7 +89,11 @@
             this.showCustomerPanel = new System.Windows.Forms.Panel();
             this.lblShowCustomer = new System.Windows.Forms.Label();
             this.cbShowCustomer = new MetroFramework.Controls.MetroComboBox();
+//<<<<<<< HEAD
+//            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+//=======
             this.dtgCustomersGIT = new System.Windows.Forms.DataGridView();
+//>>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
             this.idDataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.customerIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.noteDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -778,6 +782,7 @@
             // idDataGridViewTextBoxColumn1
             // 
             this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn1.FillWeight = 94.7977F;
             this.idDataGridViewTextBoxColumn1.HeaderText = "Số thứ tự";
             this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
             this.idDataGridViewTextBoxColumn1.ReadOnly = true;
@@ -785,6 +790,7 @@
             // customerIdDataGridViewTextBoxColumn
             // 
             this.customerIdDataGridViewTextBoxColumn.DataPropertyName = "CustomerId";
+            this.customerIdDataGridViewTextBoxColumn.FillWeight = 102.0669F;
             this.customerIdDataGridViewTextBoxColumn.HeaderText = "Mã khách";
             this.customerIdDataGridViewTextBoxColumn.Name = "customerIdDataGridViewTextBoxColumn";
             this.customerIdDataGridViewTextBoxColumn.ReadOnly = true;
@@ -792,6 +798,7 @@
             // iCNumberDataGridViewTextBoxColumn
             // 
             this.iCNumberDataGridViewTextBoxColumn.DataPropertyName = "ICNumber";
+            this.iCNumberDataGridViewTextBoxColumn.FillWeight = 102.6014F;
             this.iCNumberDataGridViewTextBoxColumn.HeaderText = "Số CMND";
             this.iCNumberDataGridViewTextBoxColumn.Name = "iCNumberDataGridViewTextBoxColumn";
             this.iCNumberDataGridViewTextBoxColumn.ReadOnly = true;
@@ -799,6 +806,7 @@
             // firstNameDataGridViewTextBoxColumn
             // 
             this.firstNameDataGridViewTextBoxColumn.DataPropertyName = "FirstName";
+            this.firstNameDataGridViewTextBoxColumn.FillWeight = 56.42144F;
             this.firstNameDataGridViewTextBoxColumn.HeaderText = "Họ";
             this.firstNameDataGridViewTextBoxColumn.Name = "firstNameDataGridViewTextBoxColumn";
             this.firstNameDataGridViewTextBoxColumn.ReadOnly = true;
@@ -806,6 +814,7 @@
             // lastNameDataGridViewTextBoxColumn
             // 
             this.lastNameDataGridViewTextBoxColumn.DataPropertyName = "LastName";
+            this.lastNameDataGridViewTextBoxColumn.FillWeight = 68.26377F;
             this.lastNameDataGridViewTextBoxColumn.HeaderText = "Tên";
             this.lastNameDataGridViewTextBoxColumn.Name = "lastNameDataGridViewTextBoxColumn";
             this.lastNameDataGridViewTextBoxColumn.ReadOnly = true;
@@ -813,6 +822,7 @@
             // genderDataGridViewTextBoxColumn
             // 
             this.genderDataGridViewTextBoxColumn.DataPropertyName = "Gender";
+            this.genderDataGridViewTextBoxColumn.FillWeight = 109.1673F;
             this.genderDataGridViewTextBoxColumn.HeaderText = "Giới tính";
             this.genderDataGridViewTextBoxColumn.Name = "genderDataGridViewTextBoxColumn";
             this.genderDataGridViewTextBoxColumn.ReadOnly = true;
@@ -820,6 +830,7 @@
             // birthdayDataGridViewTextBoxColumn
             // 
             this.birthdayDataGridViewTextBoxColumn.DataPropertyName = "Birthday";
+            this.birthdayDataGridViewTextBoxColumn.FillWeight = 119.6994F;
             this.birthdayDataGridViewTextBoxColumn.HeaderText = "Ngày sinh";
             this.birthdayDataGridViewTextBoxColumn.Name = "birthdayDataGridViewTextBoxColumn";
             this.birthdayDataGridViewTextBoxColumn.ReadOnly = true;
@@ -827,6 +838,7 @@
             // phoneNumberDataGridViewTextBoxColumn
             // 
             this.phoneNumberDataGridViewTextBoxColumn.DataPropertyName = "PhoneNumber";
+            this.phoneNumberDataGridViewTextBoxColumn.FillWeight = 146.9821F;
             this.phoneNumberDataGridViewTextBoxColumn.HeaderText = "Số điện thoại";
             this.phoneNumberDataGridViewTextBoxColumn.Name = "phoneNumberDataGridViewTextBoxColumn";
             this.phoneNumberDataGridViewTextBoxColumn.ReadOnly = true;

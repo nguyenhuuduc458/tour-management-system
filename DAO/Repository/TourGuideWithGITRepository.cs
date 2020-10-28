@@ -15,5 +15,13 @@ namespace DAO.Repository
         {
             get { return Context as TourManagementEntities; }
         }
+
+        public List<TourGuideWithGIT> getByTourGuideId(String id)
+        {
+            var result = from t in context.TourGuideWithGITs
+                         where t.TourGuideId.Equals(id)
+                         select t;
+            return result.ToList();
+        }
     }
 }

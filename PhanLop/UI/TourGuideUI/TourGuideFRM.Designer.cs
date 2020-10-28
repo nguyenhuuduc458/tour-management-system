@@ -53,6 +53,7 @@
             this.btnClear = new Bunifu.Framework.UI.BunifuThinButton2();
             this.lblTourGuideList = new System.Windows.Forms.Label();
             this.dtgTourGuide = new System.Windows.Forms.DataGridView();
+            this.bdsTourGuide = new System.Windows.Forms.BindingSource(this.components);
             this.lblTourGuideInfo = new System.Windows.Forms.Label();
             this.cardTourGuideInfo = new Bunifu.Framework.UI.BunifuCards();
             this.txtICNumber = new System.Windows.Forms.TextBox();
@@ -71,8 +72,20 @@
             this.lblTourGuideId = new System.Windows.Forms.Label();
             this.lblTourGuideWithGITList = new System.Windows.Forms.Label();
             this.dtgTourGuideWithGIT = new System.Windows.Forms.DataGridView();
+            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dutyDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourGuideIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bdsTourGuideWithGIT = new System.Windows.Forms.BindingSource(this.components);
             this.lblGITList = new System.Windows.Forms.Label();
             this.dtgGroupInclusiveTour = new System.Windows.Forms.DataGridView();
+            this.idDataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gITIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gITNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.endDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bdsGroupInclusiveTour = new System.Windows.Forms.BindingSource(this.components);
             this.searchGITPanel = new System.Windows.Forms.Panel();
             this.lblSearchGIT = new System.Windows.Forms.Label();
             this.txtSearchGIT = new Bunifu.Framework.UI.BunifuMetroTextbox();
@@ -87,18 +100,9 @@
             this.cbShowTourGuideWithGIT = new MetroFramework.Controls.MetroComboBox();
             this.btnInsertTGWithGIT = new Bunifu.Framework.UI.BunifuThinButton2();
             this.btnDeleteTGWithGIT = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.idDataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gITIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gITNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.endDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsGroupInclusiveTour = new System.Windows.Forms.BindingSource(this.components);
-            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dutyDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourGuideIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsTourGuideWithGIT = new System.Windows.Forms.BindingSource(this.components);
+            this.btnSaveTGWithGIT = new Bunifu.Framework.UI.BunifuThinButton2();
+            this.grpDutyList = new System.Windows.Forms.GroupBox();
+            this.lbDuty = new System.Windows.Forms.ListBox();
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tourGuideIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.iCNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -107,22 +111,22 @@
             this.genderDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.birthdayDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.phoneNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsTourGuide = new System.Windows.Forms.BindingSource(this.components);
             this.topPanel.SuspendLayout();
             this.showPanel.SuspendLayout();
             this.searchPanel.SuspendLayout();
             this.buttonPanelTour.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgTourGuide)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsTourGuide)).BeginInit();
             this.cardTourGuideInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgTourGuideWithGIT)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsTourGuideWithGIT)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtgGroupInclusiveTour)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsGroupInclusiveTour)).BeginInit();
             this.searchGITPanel.SuspendLayout();
             this.showGITPanel.SuspendLayout();
             this.searchTGWithGITPanel.SuspendLayout();
             this.showTGWithGITPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsGroupInclusiveTour)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsTourGuideWithGIT)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsTourGuide)).BeginInit();
+            this.grpDutyList.SuspendLayout();
             this.SuspendLayout();
             // 
             // bunifuElipse1
@@ -139,8 +143,9 @@
             this.topPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.topPanel.ForeColor = System.Drawing.SystemColors.ControlText;
             this.topPanel.Location = new System.Drawing.Point(0, 0);
+            this.topPanel.Margin = new System.Windows.Forms.Padding(4);
             this.topPanel.Name = "topPanel";
-            this.topPanel.Size = new System.Drawing.Size(1245, 50);
+            this.topPanel.Size = new System.Drawing.Size(1660, 62);
             this.topPanel.TabIndex = 0;
             // 
             // btnMinimize
@@ -166,13 +171,14 @@
             this.btnMinimize.IconVisible = true;
             this.btnMinimize.IconZoom = 90D;
             this.btnMinimize.IsTab = false;
-            this.btnMinimize.Location = new System.Drawing.Point(1177, 12);
+            this.btnMinimize.Location = new System.Drawing.Point(1569, 15);
+            this.btnMinimize.Margin = new System.Windows.Forms.Padding(5);
             this.btnMinimize.Name = "btnMinimize";
             this.btnMinimize.Normalcolor = System.Drawing.Color.Transparent;
             this.btnMinimize.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
             this.btnMinimize.OnHoverTextColor = System.Drawing.Color.DimGray;
             this.btnMinimize.selected = false;
-            this.btnMinimize.Size = new System.Drawing.Size(25, 25);
+            this.btnMinimize.Size = new System.Drawing.Size(33, 31);
             this.btnMinimize.TabIndex = 3;
             this.btnMinimize.Text = "-";
             this.btnMinimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -203,13 +209,14 @@
             this.btnClose.IconVisible = true;
             this.btnClose.IconZoom = 90D;
             this.btnClose.IsTab = false;
-            this.btnClose.Location = new System.Drawing.Point(1208, 12);
+            this.btnClose.Location = new System.Drawing.Point(1611, 15);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(5);
             this.btnClose.Name = "btnClose";
             this.btnClose.Normalcolor = System.Drawing.Color.Transparent;
             this.btnClose.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.btnClose.OnHoverTextColor = System.Drawing.Color.White;
             this.btnClose.selected = false;
-            this.btnClose.Size = new System.Drawing.Size(25, 25);
+            this.btnClose.Size = new System.Drawing.Size(33, 31);
             this.btnClose.TabIndex = 0;
             this.btnClose.Text = "X";
             this.btnClose.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -223,9 +230,10 @@
             this.lblFRM.BackColor = System.Drawing.Color.Transparent;
             this.lblFRM.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFRM.ForeColor = System.Drawing.Color.DimGray;
-            this.lblFRM.Location = new System.Drawing.Point(12, 18);
+            this.lblFRM.Location = new System.Drawing.Point(16, 22);
+            this.lblFRM.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblFRM.Name = "lblFRM";
-            this.lblFRM.Size = new System.Drawing.Size(201, 16);
+            this.lblFRM.Size = new System.Drawing.Size(252, 20);
             this.lblFRM.TabIndex = 2;
             this.lblFRM.Text = "HƯỚNG DẪN VIÊN DU LỊCH";
             this.lblFRM.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -241,9 +249,10 @@
             // 
             this.showPanel.Controls.Add(this.lblShow);
             this.showPanel.Controls.Add(this.cbShow);
-            this.showPanel.Location = new System.Drawing.Point(1103, 385);
+            this.showPanel.Location = new System.Drawing.Point(1471, 474);
+            this.showPanel.Margin = new System.Windows.Forms.Padding(4);
             this.showPanel.Name = "showPanel";
-            this.showPanel.Size = new System.Drawing.Size(135, 37);
+            this.showPanel.Size = new System.Drawing.Size(180, 46);
             this.showPanel.TabIndex = 17;
             // 
             // lblShow
@@ -252,9 +261,10 @@
             this.lblShow.BackColor = System.Drawing.Color.Transparent;
             this.lblShow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblShow.ForeColor = System.Drawing.Color.Black;
-            this.lblShow.Location = new System.Drawing.Point(7, 11);
+            this.lblShow.Location = new System.Drawing.Point(9, 14);
+            this.lblShow.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblShow.Name = "lblShow";
-            this.lblShow.Size = new System.Drawing.Size(51, 13);
+            this.lblShow.Size = new System.Drawing.Size(64, 17);
             this.lblShow.TabIndex = 24;
             this.lblShow.Text = "Hiển thị";
             this.lblShow.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -262,7 +272,7 @@
             // cbShow
             // 
             this.cbShow.FormattingEnabled = true;
-            this.cbShow.ItemHeight = 23;
+            this.cbShow.ItemHeight = 24;
             this.cbShow.Items.AddRange(new object[] {
             "5",
             "10",
@@ -274,9 +284,10 @@
             "40",
             "45",
             "50"});
-            this.cbShow.Location = new System.Drawing.Point(66, 3);
+            this.cbShow.Location = new System.Drawing.Point(88, 4);
+            this.cbShow.Margin = new System.Windows.Forms.Padding(4);
             this.cbShow.Name = "cbShow";
-            this.cbShow.Size = new System.Drawing.Size(61, 29);
+            this.cbShow.Size = new System.Drawing.Size(80, 30);
             this.cbShow.TabIndex = 25;
             this.cbShow.UseSelectable = true;
             // 
@@ -284,9 +295,10 @@
             // 
             this.searchPanel.Controls.Add(this.lblSearchTour);
             this.searchPanel.Controls.Add(this.txtSearch);
-            this.searchPanel.Location = new System.Drawing.Point(407, 385);
+            this.searchPanel.Location = new System.Drawing.Point(543, 474);
+            this.searchPanel.Margin = new System.Windows.Forms.Padding(4);
             this.searchPanel.Name = "searchPanel";
-            this.searchPanel.Size = new System.Drawing.Size(232, 37);
+            this.searchPanel.Size = new System.Drawing.Size(309, 46);
             this.searchPanel.TabIndex = 16;
             // 
             // lblSearchTour
@@ -295,9 +307,10 @@
             this.lblSearchTour.BackColor = System.Drawing.Color.Transparent;
             this.lblSearchTour.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblSearchTour.ForeColor = System.Drawing.Color.Black;
-            this.lblSearchTour.Location = new System.Drawing.Point(10, 11);
+            this.lblSearchTour.Location = new System.Drawing.Point(13, 14);
+            this.lblSearchTour.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSearchTour.Name = "lblSearchTour";
-            this.lblSearchTour.Size = new System.Drawing.Size(57, 13);
+            this.lblSearchTour.Size = new System.Drawing.Size(72, 17);
             this.lblSearchTour.TabIndex = 20;
             this.lblSearchTour.Text = "Tìm kiếm";
             this.lblSearchTour.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -314,13 +327,14 @@
             this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearch.ForeColor = System.Drawing.Color.Black;
             this.txtSearch.isPassword = false;
-            this.txtSearch.Location = new System.Drawing.Point(72, 5);
-            this.txtSearch.Margin = new System.Windows.Forms.Padding(4);
+            this.txtSearch.Location = new System.Drawing.Point(96, 6);
+            this.txtSearch.Margin = new System.Windows.Forms.Padding(5);
             this.txtSearch.MaxLength = 32767;
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(148, 24);
+            this.txtSearch.Size = new System.Drawing.Size(197, 30);
             this.txtSearch.TabIndex = 19;
             this.txtSearch.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.txtSearch.OnValueChanged += new System.EventHandler(this.txtSearch_OnValueChanged);
             // 
             // buttonPanelTour
             // 
@@ -328,9 +342,10 @@
             this.buttonPanelTour.Controls.Add(this.btnDelete);
             this.buttonPanelTour.Controls.Add(this.btnUpdate);
             this.buttonPanelTour.Controls.Add(this.btnClear);
-            this.buttonPanelTour.Location = new System.Drawing.Point(8, 292);
+            this.buttonPanelTour.Location = new System.Drawing.Point(11, 359);
+            this.buttonPanelTour.Margin = new System.Windows.Forms.Padding(4);
             this.buttonPanelTour.Name = "buttonPanelTour";
-            this.buttonPanelTour.Size = new System.Drawing.Size(393, 50);
+            this.buttonPanelTour.Size = new System.Drawing.Size(524, 62);
             this.buttonPanelTour.TabIndex = 15;
             // 
             // btnInsert
@@ -351,10 +366,10 @@
             this.btnInsert.IdleFillColor = System.Drawing.Color.White;
             this.btnInsert.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsert.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnInsert.Location = new System.Drawing.Point(6, 3);
-            this.btnInsert.Margin = new System.Windows.Forms.Padding(4);
+            this.btnInsert.Location = new System.Drawing.Point(8, 4);
+            this.btnInsert.Margin = new System.Windows.Forms.Padding(5);
             this.btnInsert.Name = "btnInsert";
-            this.btnInsert.Size = new System.Drawing.Size(87, 46);
+            this.btnInsert.Size = new System.Drawing.Size(116, 57);
             this.btnInsert.TabIndex = 4;
             this.btnInsert.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnInsert.Click += new System.EventHandler(this.btnInsert_Click);
@@ -382,14 +397,14 @@
             this.btnDelete.IconVisible = true;
             this.btnDelete.IconZoom = 90D;
             this.btnDelete.IsTab = false;
-            this.btnDelete.Location = new System.Drawing.Point(301, 8);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(4);
+            this.btnDelete.Location = new System.Drawing.Point(401, 10);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(5);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Normalcolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.btnDelete.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(80)))), ((int)(((byte)(92)))));
             this.btnDelete.OnHoverTextColor = System.Drawing.Color.White;
             this.btnDelete.selected = false;
-            this.btnDelete.Size = new System.Drawing.Size(87, 36);
+            this.btnDelete.Size = new System.Drawing.Size(116, 44);
             this.btnDelete.TabIndex = 7;
             this.btnDelete.Text = "Xóa";
             this.btnDelete.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -414,10 +429,10 @@
             this.btnUpdate.IdleFillColor = System.Drawing.Color.White;
             this.btnUpdate.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnUpdate.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnUpdate.Location = new System.Drawing.Point(99, 3);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4);
+            this.btnUpdate.Location = new System.Drawing.Point(132, 4);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(5);
             this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(103, 46);
+            this.btnUpdate.Size = new System.Drawing.Size(137, 57);
             this.btnUpdate.TabIndex = 5;
             this.btnUpdate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
@@ -440,10 +455,10 @@
             this.btnClear.IdleFillColor = System.Drawing.Color.White;
             this.btnClear.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnClear.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnClear.Location = new System.Drawing.Point(208, 3);
-            this.btnClear.Margin = new System.Windows.Forms.Padding(4);
+            this.btnClear.Location = new System.Drawing.Point(277, 4);
+            this.btnClear.Margin = new System.Windows.Forms.Padding(5);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(87, 46);
+            this.btnClear.Size = new System.Drawing.Size(116, 57);
             this.btnClear.TabIndex = 6;
             this.btnClear.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
@@ -452,9 +467,10 @@
             // 
             this.lblTourGuideList.AutoSize = true;
             this.lblTourGuideList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblTourGuideList.Location = new System.Drawing.Point(414, 53);
+            this.lblTourGuideList.Location = new System.Drawing.Point(552, 65);
+            this.lblTourGuideList.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTourGuideList.Name = "lblTourGuideList";
-            this.lblTourGuideList.Size = new System.Drawing.Size(202, 13);
+            this.lblTourGuideList.Size = new System.Drawing.Size(255, 17);
             this.lblTourGuideList.TabIndex = 14;
             this.lblTourGuideList.Text = "Danh sách hướng dẫn viên du lịch";
             this.lblTourGuideList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -498,7 +514,8 @@
             dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dtgTourGuide.DefaultCellStyle = dataGridViewCellStyle8;
             this.dtgTourGuide.EnableHeadersVisualStyles = false;
-            this.dtgTourGuide.Location = new System.Drawing.Point(417, 69);
+            this.dtgTourGuide.Location = new System.Drawing.Point(556, 85);
+            this.dtgTourGuide.Margin = new System.Windows.Forms.Padding(4);
             this.dtgTourGuide.Name = "dtgTourGuide";
             this.dtgTourGuide.ReadOnly = true;
             dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -513,17 +530,22 @@
             this.dtgTourGuide.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgTourGuide.RowTemplate.Height = 25;
             this.dtgTourGuide.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgTourGuide.Size = new System.Drawing.Size(812, 310);
+            this.dtgTourGuide.Size = new System.Drawing.Size(1083, 382);
             this.dtgTourGuide.TabIndex = 13;
             this.dtgTourGuide.CurrentCellChanged += new System.EventHandler(this.dtgTourGuide_CurrentCellChanged);
+            // 
+            // bdsTourGuide
+            // 
+            this.bdsTourGuide.DataSource = typeof(DTO.TourGuide);
             // 
             // lblTourGuideInfo
             // 
             this.lblTourGuideInfo.AutoSize = true;
             this.lblTourGuideInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblTourGuideInfo.Location = new System.Drawing.Point(12, 53);
+            this.lblTourGuideInfo.Location = new System.Drawing.Point(16, 65);
+            this.lblTourGuideInfo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTourGuideInfo.Name = "lblTourGuideInfo";
-            this.lblTourGuideInfo.Size = new System.Drawing.Size(153, 13);
+            this.lblTourGuideInfo.Size = new System.Drawing.Size(194, 17);
             this.lblTourGuideInfo.TabIndex = 12;
             this.lblTourGuideInfo.Text = "Thông tin hướng dẫn viên";
             this.lblTourGuideInfo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -549,19 +571,21 @@
             this.cardTourGuideInfo.Controls.Add(this.lblGender);
             this.cardTourGuideInfo.Controls.Add(this.lblTourGuideId);
             this.cardTourGuideInfo.LeftSahddow = false;
-            this.cardTourGuideInfo.Location = new System.Drawing.Point(15, 69);
+            this.cardTourGuideInfo.Location = new System.Drawing.Point(20, 85);
+            this.cardTourGuideInfo.Margin = new System.Windows.Forms.Padding(4);
             this.cardTourGuideInfo.Name = "cardTourGuideInfo";
             this.cardTourGuideInfo.RightSahddow = true;
             this.cardTourGuideInfo.ShadowDepth = 20;
-            this.cardTourGuideInfo.Size = new System.Drawing.Size(382, 221);
+            this.cardTourGuideInfo.Size = new System.Drawing.Size(509, 272);
             this.cardTourGuideInfo.TabIndex = 11;
             // 
             // txtICNumber
             // 
             this.txtICNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtICNumber.Location = new System.Drawing.Point(201, 31);
+            this.txtICNumber.Location = new System.Drawing.Point(268, 38);
+            this.txtICNumber.Margin = new System.Windows.Forms.Padding(4);
             this.txtICNumber.Name = "txtICNumber";
-            this.txtICNumber.Size = new System.Drawing.Size(146, 24);
+            this.txtICNumber.Size = new System.Drawing.Size(193, 29);
             this.txtICNumber.TabIndex = 41;
             // 
             // lblICNumber
@@ -570,9 +594,10 @@
             this.lblICNumber.BackColor = System.Drawing.Color.Transparent;
             this.lblICNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblICNumber.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblICNumber.Location = new System.Drawing.Point(198, 15);
+            this.lblICNumber.Location = new System.Drawing.Point(264, 18);
+            this.lblICNumber.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblICNumber.Name = "lblICNumber";
-            this.lblICNumber.Size = new System.Drawing.Size(62, 13);
+            this.lblICNumber.Size = new System.Drawing.Size(76, 17);
             this.lblICNumber.TabIndex = 40;
             this.lblICNumber.Text = "Số CMND";
             this.lblICNumber.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -583,9 +608,10 @@
             this.dtpBirthday.CustomFormat = "dd-MM-yyyy";
             this.dtpBirthday.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpBirthday.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpBirthday.Location = new System.Drawing.Point(201, 130);
+            this.dtpBirthday.Location = new System.Drawing.Point(268, 160);
+            this.dtpBirthday.Margin = new System.Windows.Forms.Padding(4);
             this.dtpBirthday.Name = "dtpBirthday";
-            this.dtpBirthday.Size = new System.Drawing.Size(146, 24);
+            this.dtpBirthday.Size = new System.Drawing.Size(193, 29);
             this.dtpBirthday.TabIndex = 39;
             // 
             // lblBirthday
@@ -594,9 +620,10 @@
             this.lblBirthday.BackColor = System.Drawing.Color.Transparent;
             this.lblBirthday.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblBirthday.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblBirthday.Location = new System.Drawing.Point(198, 113);
+            this.lblBirthday.Location = new System.Drawing.Point(264, 139);
+            this.lblBirthday.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBirthday.Name = "lblBirthday";
-            this.lblBirthday.Size = new System.Drawing.Size(63, 13);
+            this.lblBirthday.Size = new System.Drawing.Size(80, 17);
             this.lblBirthday.TabIndex = 38;
             this.lblBirthday.Text = "Ngày sinh";
             this.lblBirthday.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -609,18 +636,20 @@
             this.cbGender.Items.AddRange(new object[] {
             "Nam",
             "Nữ"});
-            this.cbGender.Location = new System.Drawing.Point(32, 129);
+            this.cbGender.Location = new System.Drawing.Point(43, 159);
+            this.cbGender.Margin = new System.Windows.Forms.Padding(4);
             this.cbGender.Name = "cbGender";
-            this.cbGender.Size = new System.Drawing.Size(146, 26);
+            this.cbGender.Size = new System.Drawing.Size(193, 32);
             this.cbGender.TabIndex = 37;
             this.cbGender.ValueMember = "TourTypeId";
             // 
             // txtLastName
             // 
             this.txtLastName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLastName.Location = new System.Drawing.Point(201, 80);
+            this.txtLastName.Location = new System.Drawing.Point(268, 98);
+            this.txtLastName.Margin = new System.Windows.Forms.Padding(4);
             this.txtLastName.Name = "txtLastName";
-            this.txtLastName.Size = new System.Drawing.Size(146, 24);
+            this.txtLastName.Size = new System.Drawing.Size(193, 29);
             this.txtLastName.TabIndex = 36;
             // 
             // lblLastName
@@ -629,9 +658,10 @@
             this.lblLastName.BackColor = System.Drawing.Color.Transparent;
             this.lblLastName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblLastName.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblLastName.Location = new System.Drawing.Point(198, 64);
+            this.lblLastName.Location = new System.Drawing.Point(264, 79);
+            this.lblLastName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblLastName.Name = "lblLastName";
-            this.lblLastName.Size = new System.Drawing.Size(29, 13);
+            this.lblLastName.Size = new System.Drawing.Size(36, 17);
             this.lblLastName.TabIndex = 35;
             this.lblLastName.Text = "Tên";
             this.lblLastName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -639,25 +669,29 @@
             // txtFirstName
             // 
             this.txtFirstName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFirstName.Location = new System.Drawing.Point(32, 80);
+            this.txtFirstName.Location = new System.Drawing.Point(43, 98);
+            this.txtFirstName.Margin = new System.Windows.Forms.Padding(4);
             this.txtFirstName.Name = "txtFirstName";
-            this.txtFirstName.Size = new System.Drawing.Size(146, 24);
+            this.txtFirstName.Size = new System.Drawing.Size(193, 29);
             this.txtFirstName.TabIndex = 34;
             // 
             // txtPhoneNumber
             // 
             this.txtPhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPhoneNumber.Location = new System.Drawing.Point(32, 178);
+            this.txtPhoneNumber.Location = new System.Drawing.Point(43, 219);
+            this.txtPhoneNumber.Margin = new System.Windows.Forms.Padding(4);
             this.txtPhoneNumber.Name = "txtPhoneNumber";
-            this.txtPhoneNumber.Size = new System.Drawing.Size(146, 24);
+            this.txtPhoneNumber.Size = new System.Drawing.Size(193, 29);
             this.txtPhoneNumber.TabIndex = 29;
             // 
             // txtTourGuideId
             // 
+            this.txtTourGuideId.Enabled = false;
             this.txtTourGuideId.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTourGuideId.Location = new System.Drawing.Point(32, 31);
+            this.txtTourGuideId.Location = new System.Drawing.Point(43, 38);
+            this.txtTourGuideId.Margin = new System.Windows.Forms.Padding(4);
             this.txtTourGuideId.Name = "txtTourGuideId";
-            this.txtTourGuideId.Size = new System.Drawing.Size(146, 24);
+            this.txtTourGuideId.Size = new System.Drawing.Size(193, 29);
             this.txtTourGuideId.TabIndex = 26;
             // 
             // lblFirstName
@@ -666,9 +700,10 @@
             this.lblFirstName.BackColor = System.Drawing.Color.Transparent;
             this.lblFirstName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblFirstName.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblFirstName.Location = new System.Drawing.Point(29, 64);
+            this.lblFirstName.Location = new System.Drawing.Point(39, 79);
+            this.lblFirstName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblFirstName.Name = "lblFirstName";
-            this.lblFirstName.Size = new System.Drawing.Size(23, 13);
+            this.lblFirstName.Size = new System.Drawing.Size(28, 17);
             this.lblFirstName.TabIndex = 21;
             this.lblFirstName.Text = "Họ";
             this.lblFirstName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -679,9 +714,10 @@
             this.lblPhoneNumber.BackColor = System.Drawing.Color.Transparent;
             this.lblPhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblPhoneNumber.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblPhoneNumber.Location = new System.Drawing.Point(29, 162);
+            this.lblPhoneNumber.Location = new System.Drawing.Point(39, 199);
+            this.lblPhoneNumber.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblPhoneNumber.Name = "lblPhoneNumber";
-            this.lblPhoneNumber.Size = new System.Drawing.Size(83, 13);
+            this.lblPhoneNumber.Size = new System.Drawing.Size(104, 17);
             this.lblPhoneNumber.TabIndex = 6;
             this.lblPhoneNumber.Text = "Số điện thoại";
             this.lblPhoneNumber.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -692,9 +728,10 @@
             this.lblGender.BackColor = System.Drawing.Color.Transparent;
             this.lblGender.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblGender.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblGender.Location = new System.Drawing.Point(29, 113);
+            this.lblGender.Location = new System.Drawing.Point(39, 139);
+            this.lblGender.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblGender.Name = "lblGender";
-            this.lblGender.Size = new System.Drawing.Size(56, 13);
+            this.lblGender.Size = new System.Drawing.Size(69, 17);
             this.lblGender.TabIndex = 4;
             this.lblGender.Text = "Giới tính";
             this.lblGender.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -705,9 +742,10 @@
             this.lblTourGuideId.BackColor = System.Drawing.Color.Transparent;
             this.lblTourGuideId.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTourGuideId.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblTourGuideId.Location = new System.Drawing.Point(29, 15);
+            this.lblTourGuideId.Location = new System.Drawing.Point(39, 18);
+            this.lblTourGuideId.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTourGuideId.Name = "lblTourGuideId";
-            this.lblTourGuideId.Size = new System.Drawing.Size(116, 13);
+            this.lblTourGuideId.Size = new System.Drawing.Size(146, 17);
             this.lblTourGuideId.TabIndex = 2;
             this.lblTourGuideId.Text = "Mã hướng dẫn viên";
             this.lblTourGuideId.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -716,9 +754,10 @@
             // 
             this.lblTourGuideWithGITList.AutoSize = true;
             this.lblTourGuideWithGITList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblTourGuideWithGITList.Location = new System.Drawing.Point(735, 443);
+            this.lblTourGuideWithGITList.Location = new System.Drawing.Point(1149, 545);
+            this.lblTourGuideWithGITList.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTourGuideWithGITList.Name = "lblTourGuideWithGITList";
-            this.lblTourGuideWithGITList.Size = new System.Drawing.Size(333, 13);
+            this.lblTourGuideWithGITList.Size = new System.Drawing.Size(418, 17);
             this.lblTourGuideWithGITList.TabIndex = 22;
             this.lblTourGuideWithGITList.Text = "Danh sách các đoàn khách do hướng dẫn viên phụ trách";
             this.lblTourGuideWithGITList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -758,7 +797,8 @@
             dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dtgTourGuideWithGIT.DefaultCellStyle = dataGridViewCellStyle5;
             this.dtgTourGuideWithGIT.EnableHeadersVisualStyles = false;
-            this.dtgTourGuideWithGIT.Location = new System.Drawing.Point(738, 459);
+            this.dtgTourGuideWithGIT.Location = new System.Drawing.Point(1153, 565);
+            this.dtgTourGuideWithGIT.Margin = new System.Windows.Forms.Padding(4);
             this.dtgTourGuideWithGIT.Name = "dtgTourGuideWithGIT";
             this.dtgTourGuideWithGIT.ReadOnly = true;
             dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -773,16 +813,51 @@
             this.dtgTourGuideWithGIT.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgTourGuideWithGIT.RowTemplate.Height = 25;
             this.dtgTourGuideWithGIT.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgTourGuideWithGIT.Size = new System.Drawing.Size(491, 212);
+            this.dtgTourGuideWithGIT.Size = new System.Drawing.Size(485, 261);
             this.dtgTourGuideWithGIT.TabIndex = 21;
+            // 
+            // idDataGridViewTextBoxColumn1
+            // 
+            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn1.HeaderText = "Số thứ tự";
+            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
+            this.idDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn1.Visible = false;
+            // 
+            // gITIdDataGridViewTextBoxColumn
+            // 
+            this.gITIdDataGridViewTextBoxColumn.DataPropertyName = "GITId";
+            this.gITIdDataGridViewTextBoxColumn.HeaderText = "Mã đoàn";
+            this.gITIdDataGridViewTextBoxColumn.Name = "gITIdDataGridViewTextBoxColumn";
+            this.gITIdDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // dutyDataGridViewTextBoxColumn
+            // 
+            this.dutyDataGridViewTextBoxColumn.DataPropertyName = "Duty";
+            this.dutyDataGridViewTextBoxColumn.HeaderText = "Nhiệm vụ";
+            this.dutyDataGridViewTextBoxColumn.Name = "dutyDataGridViewTextBoxColumn";
+            this.dutyDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // tourGuideIdDataGridViewTextBoxColumn1
+            // 
+            this.tourGuideIdDataGridViewTextBoxColumn1.DataPropertyName = "TourGuideId";
+            this.tourGuideIdDataGridViewTextBoxColumn1.HeaderText = "TourGuideId";
+            this.tourGuideIdDataGridViewTextBoxColumn1.Name = "tourGuideIdDataGridViewTextBoxColumn1";
+            this.tourGuideIdDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.tourGuideIdDataGridViewTextBoxColumn1.Visible = false;
+            // 
+            // bdsTourGuideWithGIT
+            // 
+            this.bdsTourGuideWithGIT.DataSource = typeof(DTO.TourGuideWithGIT);
             // 
             // lblGITList
             // 
             this.lblGITList.AutoSize = true;
             this.lblGITList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblGITList.Location = new System.Drawing.Point(12, 443);
+            this.lblGITList.Location = new System.Drawing.Point(16, 545);
+            this.lblGITList.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblGITList.Name = "lblGITList";
-            this.lblGITList.Size = new System.Drawing.Size(165, 13);
+            this.lblGITList.Size = new System.Drawing.Size(204, 17);
             this.lblGITList.TabIndex = 24;
             this.lblGITList.Text = "Danh sách các đoàn khách";
             this.lblGITList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -793,7 +868,7 @@
             this.dtgGroupInclusiveTour.AllowUserToDeleteRows = false;
             this.dtgGroupInclusiveTour.AllowUserToResizeRows = false;
             this.dtgGroupInclusiveTour.AutoGenerateColumns = false;
-            this.dtgGroupInclusiveTour.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dtgGroupInclusiveTour.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.ColumnHeader;
             this.dtgGroupInclusiveTour.BackgroundColor = System.Drawing.Color.White;
             this.dtgGroupInclusiveTour.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgGroupInclusiveTour.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
@@ -824,7 +899,8 @@
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dtgGroupInclusiveTour.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtgGroupInclusiveTour.EnableHeadersVisualStyles = false;
-            this.dtgGroupInclusiveTour.Location = new System.Drawing.Point(15, 459);
+            this.dtgGroupInclusiveTour.Location = new System.Drawing.Point(20, 565);
+            this.dtgGroupInclusiveTour.Margin = new System.Windows.Forms.Padding(4);
             this.dtgGroupInclusiveTour.Name = "dtgGroupInclusiveTour";
             this.dtgGroupInclusiveTour.ReadOnly = true;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -839,16 +915,69 @@
             this.dtgGroupInclusiveTour.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgGroupInclusiveTour.RowTemplate.Height = 25;
             this.dtgGroupInclusiveTour.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgGroupInclusiveTour.Size = new System.Drawing.Size(561, 212);
+            this.dtgGroupInclusiveTour.Size = new System.Drawing.Size(641, 261);
             this.dtgGroupInclusiveTour.TabIndex = 23;
+            // 
+            // idDataGridViewTextBoxColumn2
+            // 
+            this.idDataGridViewTextBoxColumn2.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn2.HeaderText = "Số thứ tự";
+            this.idDataGridViewTextBoxColumn2.Name = "idDataGridViewTextBoxColumn2";
+            this.idDataGridViewTextBoxColumn2.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn2.Width = 101;
+            // 
+            // gITIdDataGridViewTextBoxColumn1
+            // 
+            this.gITIdDataGridViewTextBoxColumn1.DataPropertyName = "GITId";
+            this.gITIdDataGridViewTextBoxColumn1.HeaderText = "Mã đoàn";
+            this.gITIdDataGridViewTextBoxColumn1.Name = "gITIdDataGridViewTextBoxColumn1";
+            this.gITIdDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.gITIdDataGridViewTextBoxColumn1.Width = 97;
+            // 
+            // tourIdDataGridViewTextBoxColumn
+            // 
+            this.tourIdDataGridViewTextBoxColumn.DataPropertyName = "TourId";
+            this.tourIdDataGridViewTextBoxColumn.HeaderText = "Mã tour";
+            this.tourIdDataGridViewTextBoxColumn.Name = "tourIdDataGridViewTextBoxColumn";
+            this.tourIdDataGridViewTextBoxColumn.ReadOnly = true;
+            this.tourIdDataGridViewTextBoxColumn.Width = 90;
+            // 
+            // gITNameDataGridViewTextBoxColumn
+            // 
+            this.gITNameDataGridViewTextBoxColumn.DataPropertyName = "GITName";
+            this.gITNameDataGridViewTextBoxColumn.HeaderText = "Tên đoàn";
+            this.gITNameDataGridViewTextBoxColumn.Name = "gITNameDataGridViewTextBoxColumn";
+            this.gITNameDataGridViewTextBoxColumn.ReadOnly = true;
+            this.gITNameDataGridViewTextBoxColumn.Width = 104;
+            // 
+            // startDateDataGridViewTextBoxColumn
+            // 
+            this.startDateDataGridViewTextBoxColumn.DataPropertyName = "StartDate";
+            this.startDateDataGridViewTextBoxColumn.HeaderText = "Ngày BĐ";
+            this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
+            this.startDateDataGridViewTextBoxColumn.ReadOnly = true;
+            this.startDateDataGridViewTextBoxColumn.Width = 98;
+            // 
+            // endDateDataGridViewTextBoxColumn
+            // 
+            this.endDateDataGridViewTextBoxColumn.DataPropertyName = "EndDate";
+            this.endDateDataGridViewTextBoxColumn.HeaderText = "Ngày KT";
+            this.endDateDataGridViewTextBoxColumn.Name = "endDateDataGridViewTextBoxColumn";
+            this.endDateDataGridViewTextBoxColumn.ReadOnly = true;
+            this.endDateDataGridViewTextBoxColumn.Width = 97;
+            // 
+            // bdsGroupInclusiveTour
+            // 
+            this.bdsGroupInclusiveTour.DataSource = typeof(DTO.GroupInclusiveTour);
             // 
             // searchGITPanel
             // 
             this.searchGITPanel.Controls.Add(this.lblSearchGIT);
             this.searchGITPanel.Controls.Add(this.txtSearchGIT);
-            this.searchGITPanel.Location = new System.Drawing.Point(2, 677);
+            this.searchGITPanel.Location = new System.Drawing.Point(3, 833);
+            this.searchGITPanel.Margin = new System.Windows.Forms.Padding(4);
             this.searchGITPanel.Name = "searchGITPanel";
-            this.searchGITPanel.Size = new System.Drawing.Size(232, 37);
+            this.searchGITPanel.Size = new System.Drawing.Size(309, 46);
             this.searchGITPanel.TabIndex = 25;
             // 
             // lblSearchGIT
@@ -857,9 +986,10 @@
             this.lblSearchGIT.BackColor = System.Drawing.Color.Transparent;
             this.lblSearchGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblSearchGIT.ForeColor = System.Drawing.Color.Black;
-            this.lblSearchGIT.Location = new System.Drawing.Point(10, 11);
+            this.lblSearchGIT.Location = new System.Drawing.Point(13, 14);
+            this.lblSearchGIT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSearchGIT.Name = "lblSearchGIT";
-            this.lblSearchGIT.Size = new System.Drawing.Size(57, 13);
+            this.lblSearchGIT.Size = new System.Drawing.Size(72, 17);
             this.lblSearchGIT.TabIndex = 20;
             this.lblSearchGIT.Text = "Tìm kiếm";
             this.lblSearchGIT.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -876,11 +1006,11 @@
             this.txtSearchGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearchGIT.ForeColor = System.Drawing.Color.Black;
             this.txtSearchGIT.isPassword = false;
-            this.txtSearchGIT.Location = new System.Drawing.Point(72, 5);
-            this.txtSearchGIT.Margin = new System.Windows.Forms.Padding(4);
+            this.txtSearchGIT.Location = new System.Drawing.Point(96, 6);
+            this.txtSearchGIT.Margin = new System.Windows.Forms.Padding(5);
             this.txtSearchGIT.MaxLength = 32767;
             this.txtSearchGIT.Name = "txtSearchGIT";
-            this.txtSearchGIT.Size = new System.Drawing.Size(148, 24);
+            this.txtSearchGIT.Size = new System.Drawing.Size(197, 30);
             this.txtSearchGIT.TabIndex = 19;
             this.txtSearchGIT.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             // 
@@ -888,9 +1018,10 @@
             // 
             this.showGITPanel.Controls.Add(this.lblShowGIT);
             this.showGITPanel.Controls.Add(this.cbShowGIT);
-            this.showGITPanel.Location = new System.Drawing.Point(449, 677);
+            this.showGITPanel.Location = new System.Drawing.Point(492, 833);
+            this.showGITPanel.Margin = new System.Windows.Forms.Padding(4);
             this.showGITPanel.Name = "showGITPanel";
-            this.showGITPanel.Size = new System.Drawing.Size(135, 37);
+            this.showGITPanel.Size = new System.Drawing.Size(180, 46);
             this.showGITPanel.TabIndex = 26;
             // 
             // lblShowGIT
@@ -899,9 +1030,10 @@
             this.lblShowGIT.BackColor = System.Drawing.Color.Transparent;
             this.lblShowGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblShowGIT.ForeColor = System.Drawing.Color.Black;
-            this.lblShowGIT.Location = new System.Drawing.Point(7, 11);
+            this.lblShowGIT.Location = new System.Drawing.Point(9, 14);
+            this.lblShowGIT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblShowGIT.Name = "lblShowGIT";
-            this.lblShowGIT.Size = new System.Drawing.Size(51, 13);
+            this.lblShowGIT.Size = new System.Drawing.Size(64, 17);
             this.lblShowGIT.TabIndex = 24;
             this.lblShowGIT.Text = "Hiển thị";
             this.lblShowGIT.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -909,7 +1041,7 @@
             // cbShowGIT
             // 
             this.cbShowGIT.FormattingEnabled = true;
-            this.cbShowGIT.ItemHeight = 23;
+            this.cbShowGIT.ItemHeight = 24;
             this.cbShowGIT.Items.AddRange(new object[] {
             "5",
             "10",
@@ -921,9 +1053,10 @@
             "40",
             "45",
             "50"});
-            this.cbShowGIT.Location = new System.Drawing.Point(66, 3);
+            this.cbShowGIT.Location = new System.Drawing.Point(88, 4);
+            this.cbShowGIT.Margin = new System.Windows.Forms.Padding(4);
             this.cbShowGIT.Name = "cbShowGIT";
-            this.cbShowGIT.Size = new System.Drawing.Size(61, 29);
+            this.cbShowGIT.Size = new System.Drawing.Size(80, 30);
             this.cbShowGIT.TabIndex = 25;
             this.cbShowGIT.UseSelectable = true;
             // 
@@ -931,9 +1064,10 @@
             // 
             this.searchTGWithGITPanel.Controls.Add(this.lblSearchTourGuideWithGIT);
             this.searchTGWithGITPanel.Controls.Add(this.txtSearchTourGuideWithGIT);
-            this.searchTGWithGITPanel.Location = new System.Drawing.Point(725, 677);
+            this.searchTGWithGITPanel.Location = new System.Drawing.Point(1137, 833);
+            this.searchTGWithGITPanel.Margin = new System.Windows.Forms.Padding(4);
             this.searchTGWithGITPanel.Name = "searchTGWithGITPanel";
-            this.searchTGWithGITPanel.Size = new System.Drawing.Size(232, 37);
+            this.searchTGWithGITPanel.Size = new System.Drawing.Size(309, 46);
             this.searchTGWithGITPanel.TabIndex = 21;
             // 
             // lblSearchTourGuideWithGIT
@@ -942,9 +1076,10 @@
             this.lblSearchTourGuideWithGIT.BackColor = System.Drawing.Color.Transparent;
             this.lblSearchTourGuideWithGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblSearchTourGuideWithGIT.ForeColor = System.Drawing.Color.Black;
-            this.lblSearchTourGuideWithGIT.Location = new System.Drawing.Point(10, 11);
+            this.lblSearchTourGuideWithGIT.Location = new System.Drawing.Point(13, 14);
+            this.lblSearchTourGuideWithGIT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSearchTourGuideWithGIT.Name = "lblSearchTourGuideWithGIT";
-            this.lblSearchTourGuideWithGIT.Size = new System.Drawing.Size(57, 13);
+            this.lblSearchTourGuideWithGIT.Size = new System.Drawing.Size(72, 17);
             this.lblSearchTourGuideWithGIT.TabIndex = 20;
             this.lblSearchTourGuideWithGIT.Text = "Tìm kiếm";
             this.lblSearchTourGuideWithGIT.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -961,11 +1096,11 @@
             this.txtSearchTourGuideWithGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearchTourGuideWithGIT.ForeColor = System.Drawing.Color.Black;
             this.txtSearchTourGuideWithGIT.isPassword = false;
-            this.txtSearchTourGuideWithGIT.Location = new System.Drawing.Point(72, 5);
-            this.txtSearchTourGuideWithGIT.Margin = new System.Windows.Forms.Padding(4);
+            this.txtSearchTourGuideWithGIT.Location = new System.Drawing.Point(96, 6);
+            this.txtSearchTourGuideWithGIT.Margin = new System.Windows.Forms.Padding(5);
             this.txtSearchTourGuideWithGIT.MaxLength = 32767;
             this.txtSearchTourGuideWithGIT.Name = "txtSearchTourGuideWithGIT";
-            this.txtSearchTourGuideWithGIT.Size = new System.Drawing.Size(148, 24);
+            this.txtSearchTourGuideWithGIT.Size = new System.Drawing.Size(197, 30);
             this.txtSearchTourGuideWithGIT.TabIndex = 19;
             this.txtSearchTourGuideWithGIT.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             // 
@@ -973,9 +1108,10 @@
             // 
             this.showTGWithGITPanel.Controls.Add(this.lblShowTourGuideWithGIT);
             this.showTGWithGITPanel.Controls.Add(this.cbShowTourGuideWithGIT);
-            this.showTGWithGITPanel.Location = new System.Drawing.Point(1103, 677);
+            this.showTGWithGITPanel.Location = new System.Drawing.Point(1471, 833);
+            this.showTGWithGITPanel.Margin = new System.Windows.Forms.Padding(4);
             this.showTGWithGITPanel.Name = "showTGWithGITPanel";
-            this.showTGWithGITPanel.Size = new System.Drawing.Size(135, 37);
+            this.showTGWithGITPanel.Size = new System.Drawing.Size(180, 46);
             this.showTGWithGITPanel.TabIndex = 26;
             // 
             // lblShowTourGuideWithGIT
@@ -984,9 +1120,10 @@
             this.lblShowTourGuideWithGIT.BackColor = System.Drawing.Color.Transparent;
             this.lblShowTourGuideWithGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblShowTourGuideWithGIT.ForeColor = System.Drawing.Color.Black;
-            this.lblShowTourGuideWithGIT.Location = new System.Drawing.Point(7, 11);
+            this.lblShowTourGuideWithGIT.Location = new System.Drawing.Point(9, 14);
+            this.lblShowTourGuideWithGIT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblShowTourGuideWithGIT.Name = "lblShowTourGuideWithGIT";
-            this.lblShowTourGuideWithGIT.Size = new System.Drawing.Size(51, 13);
+            this.lblShowTourGuideWithGIT.Size = new System.Drawing.Size(64, 17);
             this.lblShowTourGuideWithGIT.TabIndex = 24;
             this.lblShowTourGuideWithGIT.Text = "Hiển thị";
             this.lblShowTourGuideWithGIT.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -994,7 +1131,7 @@
             // cbShowTourGuideWithGIT
             // 
             this.cbShowTourGuideWithGIT.FormattingEnabled = true;
-            this.cbShowTourGuideWithGIT.ItemHeight = 23;
+            this.cbShowTourGuideWithGIT.ItemHeight = 24;
             this.cbShowTourGuideWithGIT.Items.AddRange(new object[] {
             "5",
             "10",
@@ -1006,9 +1143,10 @@
             "40",
             "45",
             "50"});
-            this.cbShowTourGuideWithGIT.Location = new System.Drawing.Point(66, 3);
+            this.cbShowTourGuideWithGIT.Location = new System.Drawing.Point(88, 4);
+            this.cbShowTourGuideWithGIT.Margin = new System.Windows.Forms.Padding(4);
             this.cbShowTourGuideWithGIT.Name = "cbShowTourGuideWithGIT";
-            this.cbShowTourGuideWithGIT.Size = new System.Drawing.Size(61, 29);
+            this.cbShowTourGuideWithGIT.Size = new System.Drawing.Size(80, 30);
             this.cbShowTourGuideWithGIT.TabIndex = 25;
             this.cbShowTourGuideWithGIT.UseSelectable = true;
             // 
@@ -1030,12 +1168,13 @@
             this.btnInsertTGWithGIT.IdleFillColor = System.Drawing.Color.White;
             this.btnInsertTGWithGIT.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsertTGWithGIT.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnInsertTGWithGIT.Location = new System.Drawing.Point(583, 518);
-            this.btnInsertTGWithGIT.Margin = new System.Windows.Forms.Padding(4);
+            this.btnInsertTGWithGIT.Location = new System.Drawing.Point(963, 610);
+            this.btnInsertTGWithGIT.Margin = new System.Windows.Forms.Padding(5);
             this.btnInsertTGWithGIT.Name = "btnInsertTGWithGIT";
-            this.btnInsertTGWithGIT.Size = new System.Drawing.Size(148, 46);
+            this.btnInsertTGWithGIT.Size = new System.Drawing.Size(181, 57);
             this.btnInsertTGWithGIT.TabIndex = 8;
             this.btnInsertTGWithGIT.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnInsertTGWithGIT.Click += new System.EventHandler(this.btnInsertTGWithGIT_Click);
             // 
             // btnDeleteTGWithGIT
             // 
@@ -1055,91 +1194,69 @@
             this.btnDeleteTGWithGIT.IdleFillColor = System.Drawing.Color.White;
             this.btnDeleteTGWithGIT.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnDeleteTGWithGIT.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnDeleteTGWithGIT.Location = new System.Drawing.Point(583, 572);
-            this.btnDeleteTGWithGIT.Margin = new System.Windows.Forms.Padding(4);
+            this.btnDeleteTGWithGIT.Location = new System.Drawing.Point(963, 677);
+            this.btnDeleteTGWithGIT.Margin = new System.Windows.Forms.Padding(5);
             this.btnDeleteTGWithGIT.Name = "btnDeleteTGWithGIT";
-            this.btnDeleteTGWithGIT.Size = new System.Drawing.Size(148, 46);
+            this.btnDeleteTGWithGIT.Size = new System.Drawing.Size(181, 57);
             this.btnDeleteTGWithGIT.TabIndex = 27;
             this.btnDeleteTGWithGIT.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnDeleteTGWithGIT.Click += new System.EventHandler(this.btnDeleteTGWithGIT_Click);
             // 
-            // idDataGridViewTextBoxColumn2
+            // btnSaveTGWithGIT
             // 
-            this.idDataGridViewTextBoxColumn2.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn2.HeaderText = "Số thứ tự";
-            this.idDataGridViewTextBoxColumn2.Name = "idDataGridViewTextBoxColumn2";
-            this.idDataGridViewTextBoxColumn2.ReadOnly = true;
+            this.btnSaveTGWithGIT.ActiveBorderThickness = 1;
+            this.btnSaveTGWithGIT.ActiveCornerRadius = 5;
+            this.btnSaveTGWithGIT.ActiveFillColor = System.Drawing.Color.White;
+            this.btnSaveTGWithGIT.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            this.btnSaveTGWithGIT.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            this.btnSaveTGWithGIT.BackColor = System.Drawing.SystemColors.Control;
+            this.btnSaveTGWithGIT.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnSaveTGWithGIT.BackgroundImage")));
+            this.btnSaveTGWithGIT.ButtonText = "Lưu lại";
+            this.btnSaveTGWithGIT.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSaveTGWithGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSaveTGWithGIT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnSaveTGWithGIT.IdleBorderThickness = 1;
+            this.btnSaveTGWithGIT.IdleCornerRadius = 5;
+            this.btnSaveTGWithGIT.IdleFillColor = System.Drawing.Color.White;
+            this.btnSaveTGWithGIT.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnSaveTGWithGIT.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnSaveTGWithGIT.Location = new System.Drawing.Point(963, 743);
+            this.btnSaveTGWithGIT.Margin = new System.Windows.Forms.Padding(5);
+            this.btnSaveTGWithGIT.Name = "btnSaveTGWithGIT";
+            this.btnSaveTGWithGIT.Size = new System.Drawing.Size(181, 57);
+            this.btnSaveTGWithGIT.TabIndex = 28;
+            this.btnSaveTGWithGIT.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnSaveTGWithGIT.Click += new System.EventHandler(this.btnSaveTGWithGIT_Click);
             // 
-            // gITIdDataGridViewTextBoxColumn1
+            // grpDutyList
             // 
-            this.gITIdDataGridViewTextBoxColumn1.DataPropertyName = "GITId";
-            this.gITIdDataGridViewTextBoxColumn1.HeaderText = "Mã đoàn";
-            this.gITIdDataGridViewTextBoxColumn1.Name = "gITIdDataGridViewTextBoxColumn1";
-            this.gITIdDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.grpDutyList.BackColor = System.Drawing.Color.Transparent;
+            this.grpDutyList.Controls.Add(this.lbDuty);
+            this.grpDutyList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpDutyList.Location = new System.Drawing.Point(669, 545);
+            this.grpDutyList.Margin = new System.Windows.Forms.Padding(4);
+            this.grpDutyList.Name = "grpDutyList";
+            this.grpDutyList.Padding = new System.Windows.Forms.Padding(4);
+            this.grpDutyList.Size = new System.Drawing.Size(284, 281);
+            this.grpDutyList.TabIndex = 29;
+            this.grpDutyList.TabStop = false;
+            this.grpDutyList.Text = "Thứ tự tham quan trong tour";
             // 
-            // tourIdDataGridViewTextBoxColumn
+            // lbDuty
             // 
-            this.tourIdDataGridViewTextBoxColumn.DataPropertyName = "TourId";
-            this.tourIdDataGridViewTextBoxColumn.HeaderText = "Mã tour";
-            this.tourIdDataGridViewTextBoxColumn.Name = "tourIdDataGridViewTextBoxColumn";
-            this.tourIdDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // gITNameDataGridViewTextBoxColumn
-            // 
-            this.gITNameDataGridViewTextBoxColumn.DataPropertyName = "GITName";
-            this.gITNameDataGridViewTextBoxColumn.HeaderText = "Tên đoàn";
-            this.gITNameDataGridViewTextBoxColumn.Name = "gITNameDataGridViewTextBoxColumn";
-            this.gITNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // startDateDataGridViewTextBoxColumn
-            // 
-            this.startDateDataGridViewTextBoxColumn.DataPropertyName = "StartDate";
-            this.startDateDataGridViewTextBoxColumn.HeaderText = "Ngày BĐ";
-            this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
-            this.startDateDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // endDateDataGridViewTextBoxColumn
-            // 
-            this.endDateDataGridViewTextBoxColumn.DataPropertyName = "EndDate";
-            this.endDateDataGridViewTextBoxColumn.HeaderText = "Ngày KT";
-            this.endDateDataGridViewTextBoxColumn.Name = "endDateDataGridViewTextBoxColumn";
-            this.endDateDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // bdsGroupInclusiveTour
-            // 
-            this.bdsGroupInclusiveTour.DataSource = typeof(DTO.GroupInclusiveTour);
-            // 
-            // idDataGridViewTextBoxColumn1
-            // 
-            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn1.HeaderText = "Số thứ tự";
-            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
-            this.idDataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
-            // gITIdDataGridViewTextBoxColumn
-            // 
-            this.gITIdDataGridViewTextBoxColumn.DataPropertyName = "GITId";
-            this.gITIdDataGridViewTextBoxColumn.HeaderText = "Mã đoàn khách";
-            this.gITIdDataGridViewTextBoxColumn.Name = "gITIdDataGridViewTextBoxColumn";
-            this.gITIdDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // dutyDataGridViewTextBoxColumn
-            // 
-            this.dutyDataGridViewTextBoxColumn.DataPropertyName = "Duty";
-            this.dutyDataGridViewTextBoxColumn.HeaderText = "Nhiệm vụ của HDV";
-            this.dutyDataGridViewTextBoxColumn.Name = "dutyDataGridViewTextBoxColumn";
-            this.dutyDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // tourGuideIdDataGridViewTextBoxColumn1
-            // 
-            this.tourGuideIdDataGridViewTextBoxColumn1.DataPropertyName = "TourGuideId";
-            this.tourGuideIdDataGridViewTextBoxColumn1.HeaderText = "TourGuideId";
-            this.tourGuideIdDataGridViewTextBoxColumn1.Name = "tourGuideIdDataGridViewTextBoxColumn1";
-            this.tourGuideIdDataGridViewTextBoxColumn1.ReadOnly = true;
-            this.tourGuideIdDataGridViewTextBoxColumn1.Visible = false;
-            // 
-            // bdsTourGuideWithGIT
-            // 
-            this.bdsTourGuideWithGIT.DataSource = typeof(DTO.TourGuideWithGIT);
+            this.lbDuty.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lbDuty.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbDuty.FormattingEnabled = true;
+            this.lbDuty.ItemHeight = 25;
+            this.lbDuty.Items.AddRange(new object[] {
+            "Dẫn đi tham quan",
+            "Điều khiển xe",
+            "Quản lý đoàn"});
+            this.lbDuty.Location = new System.Drawing.Point(4, 20);
+            this.lbDuty.Margin = new System.Windows.Forms.Padding(4);
+            this.lbDuty.Name = "lbDuty";
+            this.lbDuty.Size = new System.Drawing.Size(276, 257);
+            this.lbDuty.TabIndex = 0;
             // 
             // idDataGridViewTextBoxColumn
             // 
@@ -1197,15 +1314,13 @@
             this.phoneNumberDataGridViewTextBoxColumn.Name = "phoneNumberDataGridViewTextBoxColumn";
             this.phoneNumberDataGridViewTextBoxColumn.ReadOnly = true;
             // 
-            // bdsTourGuide
-            // 
-            this.bdsTourGuide.DataSource = typeof(DTO.TourGuide);
-            // 
             // TourGuideFRM
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1245, 740);
+            this.ClientSize = new System.Drawing.Size(1660, 911);
+            this.Controls.Add(this.grpDutyList);
+            this.Controls.Add(this.btnSaveTGWithGIT);
             this.Controls.Add(this.btnDeleteTGWithGIT);
             this.Controls.Add(this.btnInsertTGWithGIT);
             this.Controls.Add(this.showTGWithGITPanel);
@@ -1225,6 +1340,7 @@
             this.Controls.Add(this.cardTourGuideInfo);
             this.Controls.Add(this.topPanel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "TourGuideFRM";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "TourGuideFRM";
@@ -1237,10 +1353,13 @@
             this.searchPanel.PerformLayout();
             this.buttonPanelTour.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dtgTourGuide)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsTourGuide)).EndInit();
             this.cardTourGuideInfo.ResumeLayout(false);
             this.cardTourGuideInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgTourGuideWithGIT)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsTourGuideWithGIT)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtgGroupInclusiveTour)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsGroupInclusiveTour)).EndInit();
             this.searchGITPanel.ResumeLayout(false);
             this.searchGITPanel.PerformLayout();
             this.showGITPanel.ResumeLayout(false);
@@ -1249,9 +1368,7 @@
             this.searchTGWithGITPanel.PerformLayout();
             this.showTGWithGITPanel.ResumeLayout(false);
             this.showTGWithGITPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsGroupInclusiveTour)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsTourGuideWithGIT)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bdsTourGuide)).EndInit();
+            this.grpDutyList.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1294,14 +1411,6 @@
         private System.Windows.Forms.DateTimePicker dtpBirthday;
         private System.Windows.Forms.TextBox txtICNumber;
         private System.Windows.Forms.Label lblICNumber;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourGuideIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn iCNumberDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn firstNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn lastNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn genderDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn birthdayDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn phoneNumberDataGridViewTextBoxColumn;
         private System.Windows.Forms.BindingSource bdsTourGuide;
         private System.Windows.Forms.Label lblTourGuideWithGITList;
         private System.Windows.Forms.DataGridView dtgTourGuideWithGIT;
@@ -1318,10 +1427,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn startDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn endDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.BindingSource bdsGroupInclusiveTour;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dutyDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourGuideIdDataGridViewTextBoxColumn1;
         private System.Windows.Forms.Panel showGITPanel;
         private System.Windows.Forms.Label lblShowGIT;
         private MetroFramework.Controls.MetroComboBox cbShowGIT;
@@ -1333,5 +1438,20 @@
         private System.Windows.Forms.Panel searchTGWithGITPanel;
         private System.Windows.Forms.Label lblSearchTourGuideWithGIT;
         private Bunifu.Framework.UI.BunifuMetroTextbox txtSearchTourGuideWithGIT;
+        private Bunifu.Framework.UI.BunifuThinButton2 btnSaveTGWithGIT;
+        private System.Windows.Forms.GroupBox grpDutyList;
+        private System.Windows.Forms.ListBox lbDuty;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dutyDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourGuideIdDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourGuideIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn iCNumberDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn firstNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn lastNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn genderDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn birthdayDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn phoneNumberDataGridViewTextBoxColumn;
     }
 }
