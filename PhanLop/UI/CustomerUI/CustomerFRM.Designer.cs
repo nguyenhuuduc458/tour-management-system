@@ -25,9 +25,9 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CustomerFRM));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.bunifuElipse1 = new Bunifu.Framework.UI.BunifuElipse(this.components);
             this.topPanel = new System.Windows.Forms.Panel();
             this.btnMinimize = new Bunifu.Framework.UI.BunifuFlatButton();
@@ -39,7 +39,7 @@
             this.cbShowTourGuide = new MetroFramework.Controls.MetroComboBox();
             this.searchPanel = new System.Windows.Forms.Panel();
             this.lblSearchTourGuide = new System.Windows.Forms.Label();
-            this.txtSearchTourGuide = new Bunifu.Framework.UI.BunifuMetroTextbox();
+            this.txtSearchCustomer = new Bunifu.Framework.UI.BunifuMetroTextbox();
             this.buttonPanelTour = new System.Windows.Forms.Panel();
             this.btnInsert = new Bunifu.Framework.UI.BunifuThinButton2();
             this.btnDelete = new Bunifu.Framework.UI.BunifuFlatButton();
@@ -239,7 +239,7 @@
             // searchPanel
             // 
             this.searchPanel.Controls.Add(this.lblSearchTourGuide);
-            this.searchPanel.Controls.Add(this.txtSearchTourGuide);
+            this.searchPanel.Controls.Add(this.txtSearchCustomer);
             this.searchPanel.Location = new System.Drawing.Point(407, 385);
             this.searchPanel.Name = "searchPanel";
             this.searchPanel.Size = new System.Drawing.Size(232, 37);
@@ -258,25 +258,26 @@
             this.lblSearchTourGuide.Text = "Tìm kiếm";
             this.lblSearchTourGuide.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // txtSearchTourGuide
+            // txtSearchCustomer
             // 
-            this.txtSearchTourGuide.BackColor = System.Drawing.Color.White;
-            this.txtSearchTourGuide.BorderColorFocused = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.txtSearchTourGuide.BorderColorIdle = System.Drawing.Color.Black;
-            this.txtSearchTourGuide.BorderColorMouseHover = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.txtSearchTourGuide.BorderThickness = 1;
-            this.txtSearchTourGuide.characterCasing = System.Windows.Forms.CharacterCasing.Normal;
-            this.txtSearchTourGuide.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtSearchTourGuide.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchTourGuide.ForeColor = System.Drawing.Color.Black;
-            this.txtSearchTourGuide.isPassword = false;
-            this.txtSearchTourGuide.Location = new System.Drawing.Point(72, 5);
-            this.txtSearchTourGuide.Margin = new System.Windows.Forms.Padding(4);
-            this.txtSearchTourGuide.MaxLength = 32767;
-            this.txtSearchTourGuide.Name = "txtSearchTourGuide";
-            this.txtSearchTourGuide.Size = new System.Drawing.Size(148, 24);
-            this.txtSearchTourGuide.TabIndex = 19;
-            this.txtSearchTourGuide.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.txtSearchCustomer.BackColor = System.Drawing.Color.White;
+            this.txtSearchCustomer.BorderColorFocused = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.txtSearchCustomer.BorderColorIdle = System.Drawing.Color.Black;
+            this.txtSearchCustomer.BorderColorMouseHover = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.txtSearchCustomer.BorderThickness = 1;
+            this.txtSearchCustomer.characterCasing = System.Windows.Forms.CharacterCasing.Normal;
+            this.txtSearchCustomer.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtSearchCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchCustomer.ForeColor = System.Drawing.Color.Black;
+            this.txtSearchCustomer.isPassword = false;
+            this.txtSearchCustomer.Location = new System.Drawing.Point(72, 5);
+            this.txtSearchCustomer.Margin = new System.Windows.Forms.Padding(4);
+            this.txtSearchCustomer.MaxLength = 32767;
+            this.txtSearchCustomer.Name = "txtSearchCustomer";
+            this.txtSearchCustomer.Size = new System.Drawing.Size(148, 24);
+            this.txtSearchCustomer.TabIndex = 19;
+            this.txtSearchCustomer.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.txtSearchCustomer.OnValueChanged += new System.EventHandler(this.txtSearchCustomer_OnValueChanged);
             // 
             // buttonPanelTour
             // 
@@ -426,15 +427,15 @@
             this.dtgCustomer.BackgroundColor = System.Drawing.Color.White;
             this.dtgCustomer.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgCustomer.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgCustomer.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgCustomer.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dtgCustomer.ColumnHeadersHeight = 35;
             this.dtgCustomer.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.idDataGridViewTextBoxColumn,
@@ -446,26 +447,26 @@
             this.birthdayDataGridViewTextBoxColumn,
             this.phoneNumberDataGridViewTextBoxColumn});
             this.dtgCustomer.DataSource = this.bdsCustomer;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgCustomer.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgCustomer.DefaultCellStyle = dataGridViewCellStyle5;
             this.dtgCustomer.EnableHeadersVisualStyles = false;
             this.dtgCustomer.Location = new System.Drawing.Point(417, 69);
             this.dtgCustomer.Name = "dtgCustomer";
             this.dtgCustomer.ReadOnly = true;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgCustomer.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgCustomer.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dtgCustomer.RowHeadersVisible = false;
             this.dtgCustomer.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgCustomer.RowTemplate.Height = 25;
@@ -658,6 +659,7 @@
             // 
             // txtCustomerId
             // 
+            this.txtCustomerId.Enabled = false;
             this.txtCustomerId.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCustomerId.Location = new System.Drawing.Point(32, 31);
             this.txtCustomerId.Name = "txtCustomerId";
@@ -776,7 +778,7 @@
         private MetroFramework.Controls.MetroComboBox cbShowTourGuide;
         private System.Windows.Forms.Panel searchPanel;
         private System.Windows.Forms.Label lblSearchTourGuide;
-        private Bunifu.Framework.UI.BunifuMetroTextbox txtSearchTourGuide;
+        private Bunifu.Framework.UI.BunifuMetroTextbox txtSearchCustomer;
         private System.Windows.Forms.Panel buttonPanelTour;
         private Bunifu.Framework.UI.BunifuThinButton2 btnInsert;
         private Bunifu.Framework.UI.BunifuFlatButton btnDelete;

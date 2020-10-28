@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -29,13 +30,16 @@ namespace PhanLop.UI.CustomerUI
         private void dtgCustomer_CurrentCellChanged(object sender, EventArgs e)
         {
             Customer customer = bdsCustomer.Current as Customer;
-            txtCustomerId.Text = customer.CustomerId;
-            txtFirstName.Text = customer.FirstName;
-            txtLastName.Text = customer.LastName;
-            txtICNumber.Text = customer.ICNumber;
-            txtPhoneNumber.Text = customer.PhoneNumber;
-            cbGender.SelectedItem = customer.Gender;
-            dtpBirthday.Value = customer.Birthday;
+            if (customer != null)
+            {
+                txtCustomerId.Text = customer.CustomerId;
+                txtFirstName.Text = customer.FirstName;
+                txtLastName.Text = customer.LastName;
+                txtICNumber.Text = customer.ICNumber;
+                txtPhoneNumber.Text = customer.PhoneNumber;
+                cbGender.SelectedItem = customer.Gender;
+                dtpBirthday.Value = customer.Birthday;
+            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -50,20 +54,20 @@ namespace PhanLop.UI.CustomerUI
 
         private void btnInsert_Click(object sender, EventArgs e)
         {
-            if (customerServices.isCustomerIdExist(txtCustomerId.Text))
+           if (customerServices.isICNumberExist(txtICNumber.Text))
             {
-                MessageBox.Show("Mã khách đã tồn tại.");
+                MessageBox.Show("Số CMND đã tồn tại.");
             }
             else
             {
                 Customer customer = new Customer();
-                customer.CustomerId = txtCustomerId.Text;
                 customer.Birthday = dtpBirthday.Value;
                 customer.FirstName = txtFirstName.Text;
                 customer.LastName = txtLastName.Text;
                 customer.Gender = cbGender.SelectedItem.ToString();
                 customer.PhoneNumber = txtPhoneNumber.Text;
                 customer.ICNumber = txtICNumber.Text;
+                customer.CustomerId = GenerateCustomerID(customer);
                 customerServices.Insert(customer);
                 bdsCustomer.DataSource = customerServices.GetAll();
                 MessageBox.Show("Thêm khách du lịch thành công.");
@@ -72,37 +76,37 @@ namespace PhanLop.UI.CustomerUI
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            //Check ICNumber is exist in database
-            if (customerServices.isCustomerIdExist(txtCustomerId.Text))
+            Customer customer = bdsCustomer.Current as Customer;
+            if (customer.CustomerId.Equals(txtCustomerId.Text))
             {
-                Customer customer = bdsCustomer.Current as Customer;
-                if (customer.CustomerId.Equals(txtCustomerId.Text))
+                //customer.CustomerId = txtCustomerId.Text;
+                customer.Birthday = dtpBirthday.Value;
+                customer.FirstName = txtFirstName.Text;
+                customer.LastName = txtLastName.Text;
+                customer.Gender = cbGender.SelectedItem.ToString();
+                customer.PhoneNumber = txtPhoneNumber.Text;
+                if (!customer.ICNumber.Equals(txtICNumber))
                 {
-                    //customer.CustomerId = txtCustomerId.Text;
-                    customer.Birthday = dtpBirthday.Value;
-                    customer.FirstName = txtFirstName.Text;
-                    customer.LastName = txtLastName.Text;
-                    customer.Gender = cbGender.SelectedItem.ToString();
-                    customer.PhoneNumber = txtPhoneNumber.Text;
-                    customer.ICNumber = txtICNumber.Text;
-                    customerServices.Update(customer);
-                    MessageBox.Show("Sửa thông tin khách du lịch thành công.");
-                    dtgCustomer.Refresh();
+                    if (customerServices.isICNumberExist(txtICNumber.Text))
+                    {
+                        MessageBox.Show("Số CMND đã tồn tại ở khách khác.");
+                        return;
+                    }
                 }
-                else
-                {
-                    MessageBox.Show("Sai mã khách du lịch so với hàng được chọn.");
-                }
+                customer.ICNumber = txtICNumber.Text;
+                customer.CustomerId = GenerateCustomerID(customer);
+                customerServices.Update(customer);
+                MessageBox.Show("Sửa thông tin khách du lịch thành công.");
+                //dtgCustomer.Refresh();
             }
             else
             {
-                MessageBox.Show("Mã khách du lịch không tồn tại.");
+                MessageBox.Show("Sai mã khách du lịch so với hàng được chọn.");
             }
         }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
-            txtCustomerId.Text = "";
             txtFirstName.Text = "";
             txtLastName.Text = "";
             txtICNumber.Text = "";
@@ -119,6 +123,25 @@ namespace PhanLop.UI.CustomerUI
                 bdsCustomer.DataSource = customerServices.GetAll();
                 MessageBox.Show("Xóa khách du lịch thành công.");
             }
+        }
+        public string GenerateCustomerID(Customer customer)
+        {
+            string result = "";
+            result = "CUS_" + convertToUnSign3(customer.FirstName).ToLower() + convertToUnSign3(customer.LastName).ToLower()
+                     + "_" + customer.Birthday.Day.ToString("D2") + customer.Birthday.Month.ToString("D2") + customer.Birthday.Year.ToString("D2")
+                     + "_" + customer.ICNumber;
+            return result;
+        }
+        public string convertToUnSign3(string s)
+        {
+            Regex regex = new Regex("\\p{IsCombiningDiacriticalMarks}+");
+            string temp = s.Normalize(NormalizationForm.FormD);
+            return regex.Replace(temp, String.Empty).Replace('\u0111', 'd').Replace('\u0110', 'D');
+        }
+
+        private void txtSearchCustomer_OnValueChanged(object sender, EventArgs e)
+        {
+            bdsCustomer.DataSource = customerServices.searchByName(txtSearchCustomer.Text);
         }
     }
 }

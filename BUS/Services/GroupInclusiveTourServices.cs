@@ -35,5 +35,9 @@ namespace BUS.Services
         {
             return groupInclusiveTourRepository.isGITIDExist(gitID);
         }
+        public IEnumerable<GroupInclusiveTour> SearchByName(string name)
+        {
+            return groupInclusiveTourRepository.SearchByName(name);
+        }
     }
 }

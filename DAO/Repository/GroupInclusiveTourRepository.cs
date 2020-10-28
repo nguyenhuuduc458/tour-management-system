@@ -25,5 +25,12 @@ namespace DAO.Repository
             if (result.Count() == 0) return false;
             return true;
         }
+        public IEnumerable<GroupInclusiveTour> SearchByName(string name)
+        {
+            var result = from git in context.GroupInclusiveTours
+                         where git.GITName.Contains(name)
+                         select git;
+            return result.ToList();
+        }
     }
 }

@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -37,13 +38,16 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         private void dtgGIT_CurrentCellChanged(object sender, EventArgs e)
         {
             GroupInclusiveTour groupInclusiveTour = bdsGIT.Current as GroupInclusiveTour;
-            txtGITId.Text = groupInclusiveTour.GITId;
-            txtGITName.Text = groupInclusiveTour.GITName;
-            txtTourId.Text = groupInclusiveTour.TourId;
-            dtpStartDate.Value = groupInclusiveTour.StartDate;
-            dtpEndDate.Value = groupInclusiveTour.EndDate;
-            //Load customers from GITID
-            dtgCustomersGIT.DataSource = gITDetailServices.getCustomerIDfromGITID(groupInclusiveTour.GITId);
+            if (groupInclusiveTour != null)
+            {
+                txtGITId.Text = groupInclusiveTour.GITId;
+                txtGITName.Text = groupInclusiveTour.GITName;
+                txtTourId.Text = groupInclusiveTour.TourId;
+                dtpStartDate.Value = groupInclusiveTour.StartDate;
+                dtpEndDate.Value = groupInclusiveTour.EndDate;
+                //Load customers from GITID
+                dtgCustomersGIT.DataSource = gITDetailServices.getCustomerIDfromGITID(groupInclusiveTour.GITId);
+            }
 
         }
 
@@ -59,25 +63,24 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
         private void btnInsert_Click(object sender, EventArgs e)
         {
-            if (groupInclusiveTourServices.isGITIDExist(txtGITId.Text))
-            {
-                MessageBox.Show("Mã đoàn khách đã tồn tại.");
-            }
-            else if (!tourServices.isTourIdExist(txtTourId.Text))
+            if (!tourServices.isTourIdExist(txtTourId.Text))
             {
                 MessageBox.Show("Mã tour không tồn tại, vui lòng kiểm tra lại.");
             }
             else
             {
                 GroupInclusiveTour addGIT = new GroupInclusiveTour();
-                addGIT.GITId = txtGITId.Text;
                 addGIT.TourId = txtTourId.Text;
                 addGIT.GITName = txtGITName.Text;
                 addGIT.StartDate = dtpStartDate.Value;
                 addGIT.EndDate = dtpEndDate.Value;
-
+                addGIT.GITId = GenerateGITID(addGIT);
+                if (groupInclusiveTourServices.isGITIDExist(addGIT.GITId))
+                {
+                    MessageBox.Show("Đoàn khách du lịch đã tồn tại, vui lòng kiểm tra lại hoặc đổi tên đoàn mới.");
+                    return;
+                }
                 groupInclusiveTourServices.Insert(addGIT);
-
                 bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
                 MessageBox.Show("Thêm đoàn thành công");
             }
@@ -105,6 +108,12 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                         updateGIT.TourId = txtTourId.Text;
                         updateGIT.StartDate = dtpStartDate.Value;
                         updateGIT.EndDate = dtpEndDate.Value;
+                        updateGIT.GITId = GenerateGITID(updateGIT);
+                        if (groupInclusiveTourServices.isGITIDExist(updateGIT.GITId))
+                        {
+                            MessageBox.Show("Đoàn khách du lịch đã tồn tại, vui lòng kiểm tra lại hoặc đổi tên đoàn mới.");
+                            return;
+                        }
                         groupInclusiveTourServices.Update(updateGIT);
                         bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
                         MessageBox.Show("Sửa đoàn khách thành công.");
@@ -119,7 +128,6 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
         private void btnClear_Click(object sender, EventArgs e)
         {
-            txtGITId.Text = "";
             txtGITName.Text = "";
             txtTourId.Text = "";
             dtpStartDate.Value = DateTimePicker.MinimumDateTime;
@@ -146,6 +154,24 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                 bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
                 MessageBox.Show("Xóa đoàn khách thành công.");
             }
+        }
+        public string GenerateGITID(GroupInclusiveTour git)
+        {
+            string result = "";
+            result = "GIT_" + convertToUnSign3(git.GITName).ToLower() + "_" + git.StartDate.Day.ToString("D2") + git.StartDate.Month.ToString("D2")+ git.StartDate.Year.ToString("D2")
+                    + git.EndDate.Day.ToString("D2") + git.EndDate.Month.ToString("D2")+ git.EndDate.Year.ToString("D2");
+            return result;
+        }
+        public string convertToUnSign3(string s)
+        {
+            Regex regex = new Regex("\\p{IsCombiningDiacriticalMarks}+");
+            string temp = s.Normalize(NormalizationForm.FormD);
+            return regex.Replace(temp, String.Empty).Replace('\u0111', 'd').Replace('\u0110', 'D');
+        }
+
+        private void txtSearchGIT_OnValueChanged(object sender, EventArgs e)
+        {
+            bdsGIT.DataSource = groupInclusiveTourServices.SearchByName(txtSearchGIT.Text);
         }
     }
 }

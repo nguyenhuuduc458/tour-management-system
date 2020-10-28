@@ -49,5 +49,11 @@ namespace BUS.Services
             var customer = customerRepository.Find(predicate);
             return customer.FirstOrDefault() == null ? false : true;
         }
+        public bool isICNumberExist(string icNumber)
+        {
+            Expression<Func<Customer, bool>> predicate = m => m.ICNumber.Equals(icNumber);
+            var customer = customerRepository.Find(predicate);
+            return customer.FirstOrDefault() == null ? false : true;
+        }
     }
 }
