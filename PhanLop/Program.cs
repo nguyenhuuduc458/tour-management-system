@@ -22,25 +22,17 @@ namespace PhanLop
         [STAThread]
         static void Main()
         {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new ExpenseFRM());
-
             //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new GroupInclusiveTourFRM());
+            //Application.Run(new ExpenseFRM());
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-<<<<<<< HEAD
-            Application.Run(new TourGuideFRM());
-=======
-            Application.Run(new CustomerFRM());
+            Application.Run(new GroupInclusiveTourFRM());
 
             //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new TourGuideFRM());
->>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
 
             //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);

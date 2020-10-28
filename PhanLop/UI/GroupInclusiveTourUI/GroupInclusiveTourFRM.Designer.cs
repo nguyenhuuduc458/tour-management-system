@@ -89,11 +89,11 @@
             this.showCustomerPanel = new System.Windows.Forms.Panel();
             this.lblShowCustomer = new System.Windows.Forms.Label();
             this.cbShowCustomer = new MetroFramework.Controls.MetroComboBox();
-<<<<<<< HEAD
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-=======
+//<<<<<<< HEAD
+//            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+//=======
             this.dtgCustomersGIT = new System.Windows.Forms.DataGridView();
->>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
+//>>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
             this.idDataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.customerIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.noteDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -930,18 +930,6 @@
             this.cbShowCustomer.TabIndex = 25;
             this.cbShowCustomer.UseSelectable = true;
             // 
-<<<<<<< HEAD
-            // dataGridView1
-            // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.AllowUserToDeleteRows = false;
-            this.dataGridView1.AllowUserToResizeRows = false;
-            this.dataGridView1.AutoGenerateColumns = false;
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
-            this.dataGridView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-=======
             // dtgCustomersGIT
             // 
             this.dtgCustomersGIT.AllowUserToAddRows = false;
@@ -952,7 +940,6 @@
             this.dtgCustomersGIT.BackgroundColor = System.Drawing.Color.White;
             this.dtgCustomersGIT.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgCustomersGIT.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
->>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
@@ -961,24 +948,14 @@
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-<<<<<<< HEAD
-            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            this.dataGridView1.ColumnHeadersHeight = 35;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-=======
             this.dtgCustomersGIT.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dtgCustomersGIT.ColumnHeadersHeight = 35;
             this.dtgCustomersGIT.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
->>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
             this.idDataGridViewTextBoxColumn2,
             this.customerIdDataGridViewTextBoxColumn1,
             this.noteDataGridViewTextBoxColumn,
             this.gITIdDataGridViewTextBoxColumn1});
-<<<<<<< HEAD
-            this.dataGridView1.DataSource = this.gITDetailBindingSource;
-=======
             this.dtgCustomersGIT.DataSource = this.gITDetailBindingSource;
->>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
@@ -986,19 +963,11 @@
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-<<<<<<< HEAD
-            this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
-            this.dataGridView1.EnableHeadersVisualStyles = false;
-            this.dataGridView1.Location = new System.Drawing.Point(875, 454);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.ReadOnly = true;
-=======
             this.dtgCustomersGIT.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtgCustomersGIT.EnableHeadersVisualStyles = false;
             this.dtgCustomersGIT.Location = new System.Drawing.Point(875, 454);
             this.dtgCustomersGIT.Name = "dtgCustomersGIT";
             this.dtgCustomersGIT.ReadOnly = true;
->>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
@@ -1006,15 +975,6 @@
             dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-<<<<<<< HEAD
-            this.dataGridView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            this.dataGridView1.RowHeadersVisible = false;
-            this.dataGridView1.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.dataGridView1.RowTemplate.Height = 25;
-            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(413, 208);
-            this.dataGridView1.TabIndex = 22;
-=======
             this.dtgCustomersGIT.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dtgCustomersGIT.RowHeadersVisible = false;
             this.dtgCustomersGIT.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
@@ -1022,7 +982,6 @@
             this.dtgCustomersGIT.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtgCustomersGIT.Size = new System.Drawing.Size(413, 208);
             this.dtgCustomersGIT.TabIndex = 22;
->>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
             // 
             // idDataGridViewTextBoxColumn2
             // 
