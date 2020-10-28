@@ -95,6 +95,8 @@
           <Property Name="LastName" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Gender" Type="varchar" MaxLength="6" Nullable="false" />
           <Property Name="Birthday" Type="date" Nullable="false" />
+          <Property Name="ICNumber" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="PhoneNumber" Type="char" MaxLength="10" Nullable="false" />
         </EntityType>
         <EntityType Name="TourGuideWithGIT">
           <Key>
@@ -278,6 +280,8 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Gender" Type="String" MaxLength="6" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="Birthday" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ICNumber" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
         </EntityType>
         <EntityType Name="TourGuideWithGIT">
           <Key>
@@ -439,6 +443,8 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Gender" ColumnName="Gender" />
                 <ScalarProperty Name="Birthday" ColumnName="Birthday" />
+                <ScalarProperty Name="ICNumber" ColumnName="ICNumber" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

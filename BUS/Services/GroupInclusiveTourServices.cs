@@ -31,5 +31,9 @@ namespace BUS.Services
             }
             return instance;
         }
+        public bool isGITIDExist(string gitID)
+        {
+            return groupInclusiveTourRepository.isGITIDExist(gitID);
+        }
     }
 }

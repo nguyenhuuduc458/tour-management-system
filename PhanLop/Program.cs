@@ -1,6 +1,10 @@
 
 using BUS.Services;
 using DTO;
+using PhanLop.UI.CustomerUI;
+using PhanLop.UI.ExpenseUI;
+using PhanLop.UI.GroupInclusiveTourUI;
+using PhanLop.UI.TourGuideUI;
 using PhanLop.UI.TourUI;
 using System;
 using System.Collections.Generic;
@@ -20,9 +24,35 @@ namespace PhanLop
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new TourFRM());
+            Application.Run(new ExpenseFRM());
+
+            //Application.EnableVisualStyles();
+            //Application.SetCompatibleTextRenderingDefault(false);
+            //Application.Run(new GroupInclusiveTourFRM());
+
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+<<<<<<< HEAD
+            Application.Run(new TourGuideFRM());
+=======
+            Application.Run(new CustomerFRM());
+
+            //Application.EnableVisualStyles();
+            //Application.SetCompatibleTextRenderingDefault(false);
+            //Application.Run(new TourGuideFRM());
+>>>>>>> 097564a8d1a8d14b912e1955b6b3657a9938573f
+
+            //Application.EnableVisualStyles();
+            //Application.SetCompatibleTextRenderingDefault(false);
+            //Application.Run(new CustomerFRM());
+            //Application.EnableVisualStyles();
+
+            //Application.SetCompatibleTextRenderingDefault(false);
+            //Application.Run(new TourFRM());
+
             //CustomerServices service = CustomerServices.getInstance();
             //IEnumerable<Customer> test = service.GetAll();
+
             //Customer hien = service.GetById(1);
             //Console.WriteLine(hien.FirstName);
             ////Console.WriteLine(test.ToList().ToString()); 

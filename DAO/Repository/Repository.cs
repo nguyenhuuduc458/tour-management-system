@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Linq.Expressions;
 using System.Data.Entity;
 using DTO;
+using System.Data.Entity.Migrations;
 
 namespace DAO.Repository
 {
@@ -21,6 +22,7 @@ namespace DAO.Repository
 
         public void Delete(T entity)
         {
+            Context.Set<T>().Attach(entity);
             Context.Set<T>().Remove(entity);
             Complete();
         }
@@ -61,8 +63,8 @@ namespace DAO.Repository
 
         public void Update(T entity)
         {
-            Context.Set<T>().Attach(entity);
-            Context.Entry(entity).State = EntityState.Modified;
+            Context.Set<T>().AddOrUpdate(entity);
+            //Context.Entry(entity).State = S EntityState.Modified;
             Complete();
 
         }

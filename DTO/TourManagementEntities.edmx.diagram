@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="2a201cd5e45b4b989093008f5e04e99e" Name="Diagram1" ZoomLevel="55">
+      <Diagram DiagramId="fd92ee083bc74c3997a14e70a99019ce" Name="Diagram1">
         <EntityTypeShape EntityType="TourManagementModel.Customer" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
         <EntityTypeShape EntityType="TourManagementModel.Expense" Width="1.5" PointX="2.75" PointY="4.75" IsExpanded="true" />
         <EntityTypeShape EntityType="TourManagementModel.ExpenseType" Width="1.5" PointX="4.75" PointY="4.75" IsExpanded="true" />
