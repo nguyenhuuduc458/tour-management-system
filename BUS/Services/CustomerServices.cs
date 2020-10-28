@@ -43,5 +43,11 @@ namespace BUS.Services
             //throw new NotImplementedException();
             return customerRepository.searchByName(request);
         }
+        public bool isCustomerIdExist(string id)
+        {
+            Expression<Func<Customer, bool>> predicate = m => m.CustomerId.Equals(id);
+            var customer = customerRepository.Find(predicate);
+            return customer.FirstOrDefault() == null ? false : true;
+        }
     }
 }

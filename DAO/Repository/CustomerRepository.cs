@@ -22,6 +22,20 @@ namespace DAO.Repository
                             select n;
             return customers.ToList();
         }
+        //public IEnumerable<Customer> getCustomerFromGITID(string gitID)
+        //{
+        //    var result = from c in context.Customers
+        //                 join g in (from tmp in context.GITDetails
+        //                            where tmp.GITId == gitID
+        //                            select tmp)
+        //                 on c.CustomerId equals g.CustomerId
+        //                 select new Customer
+        //                 {
+        //                     CustomerId = c.CustomerId,
+
+        //                 };
+        //    return result.ToList();
+        //}
         public IEnumerable<Customer> searchByName(String request)
         {
             var customers = from n in context.Customers

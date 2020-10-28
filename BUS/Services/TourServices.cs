@@ -36,6 +36,11 @@ namespace BUS.Services
         {
             return tourRepository.getModel();
         }
-
+        public bool isTourIdExist(string id)
+        {
+            Expression<Func<Tour, bool>> predicate = m => m.TourId.Equals(id);
+            var result = tourRepository.Find(predicate);
+            return result.FirstOrDefault() == null ? false : true;
+        }
     }
 }

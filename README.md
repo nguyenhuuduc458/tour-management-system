@@ -9,11 +9,11 @@
 - Have a basic knowledge of the `C# programming language`
 - Familiar with `Visual Studio IDE`
 - Higher design with the `Bunifu library`
-- proficient in using `SQL server`
+- Proficient in using `SQL server`
 
 ### Clone
 
-- Clone this repo to your local machine using  `https://github.com/nguyenhuuduc458/PhanLop.git`
+- Clone this repository to your local machine using  `https://gitlab.com/nguyenhuuduc458/PhanLop.git`
 
 ### Team 
 > Nguyễn Hữu Đức 
