@@ -7,25 +7,30 @@ using System.Threading.Tasks;
 using System.Linq.Expressions;
 using System.Data.Entity;
 using DTO;
+using System.Data.Entity.Migrations;
 
 namespace DAO.Repository
 {
     public class Repository<T> : IRepository<T> where T : class
     {
         protected DbContext Context;
+
         public Repository()
         {
-            //Context = context;
             Context = new TourManagementEntities();
         }
+
         public void Delete(T entity)
         {
+            Context.Set<T>().Attach(entity);
             Context.Set<T>().Remove(entity);
+            Complete();
         }
 
         public void DeleteRange(IEnumerable<T> entities)
         {
             Context.Set<T>().RemoveRange(entities);
+            Complete();
         }
 
         public IEnumerable<T> Find(Expression<Func<T, bool>> predicate)
@@ -37,6 +42,7 @@ namespace DAO.Repository
         {
             return Context.Set<T>();
         }
+
         public T GetById(int id)
         {
             return Context.Set<T>().Find(id);
@@ -45,17 +51,32 @@ namespace DAO.Repository
         public void Insert(T entity)
         {
             Context.Set<T>().Add(entity);
+            Complete();
         }
 
         public void InsertRange(IEnumerable<T> entities)
         {
             Context.Set<T>().AddRange(entities);
+            Complete();
+
         }
 
         public void Update(T entity)
         {
-            Context.Set<T>().Attach(entity);
-            Context.Entry(entity).State = EntityState.Modified;
+            Context.Set<T>().AddOrUpdate(entity);
+            //Context.Entry(entity).State = S EntityState.Modified;
+            Complete();
+
+        }
+
+        public int Complete()
+        {
+            return Context.SaveChanges();
+        }
+
+        public void Dispose()
+        {
+            Context.Dispose();
         }
     }
 }

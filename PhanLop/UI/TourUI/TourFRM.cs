@@ -12,9 +12,25 @@ namespace PhanLop.UI.TourUI
 {
     public partial class TourFRM : Form
     {
+        
         public TourFRM()
         {
             InitializeComponent();
+        }
+
+        private void TourFRM_Load(object sender, EventArgs e)
+        {
+            btnTourList_Click(sender, e);
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void btnMinimize_Click(object sender, EventArgs e)
+        {
+            WindowState = FormWindowState.Minimized;
         }
 
         private void btnTourList_Click(object sender, EventArgs e)
@@ -23,9 +39,10 @@ namespace PhanLop.UI.TourUI
             contentPanel.Controls.Add(new TourUC());
         }
 
-        private void TourFRM_Load(object sender, EventArgs e)
+        private void btnTourTypeList_Click(object sender, EventArgs e)
         {
-            btnTourList_Click(sender, e);
+            contentPanel.Controls.Clear();
+            contentPanel.Controls.Add(new TourTypeUC());
         }
     }
 }

@@ -20,8 +20,9 @@ namespace DTO
         public string TourFeature { get; set; }
         public string TourDep { get; set; }
         public string TourDes { get; set; }
-        public System.DateTime StartDate { get; set; }
-        public System.DateTime EndDate { get; set; }
         public string TourTypeId { get; set; }
+        public Nullable<int> TourPriceId { get; set; }
+    
+        public virtual TourPrice TourPrice { get; set; }
     }
 }

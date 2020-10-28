@@ -6,24 +6,23 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Linq.Expressions;
 using DAO.Repository;
+using DAO.Interface;
 
 namespace BUS.Services
 {
 
-    public class Services<T>
+    public class Services<T> : IServices<T>
         where T : class
     {
-        private Repository<T> repository;
+        private IRepository<T> repository;
 
         public Services()
         {
             this.repository = new Repository<T>();
         }
 
-
         public void Delete(T entity)
         {
-            //throw new NotImplementedException();
             repository.Delete(entity);
         }
 
@@ -39,8 +38,7 @@ namespace BUS.Services
 
         public IEnumerable<T> GetAll()
         {
-            //throw new NotImplementedException();
-            return repository.GetAll();
+            return repository.GetAll().ToList();
         }
 
         public T GetById(int id)

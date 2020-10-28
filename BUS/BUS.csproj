@@ -43,9 +43,31 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Interface\IGroupInclusiveTourServices.cs" />
+    <Compile Include="Interface\IGITDetailServices.cs" />
+    <Compile Include="Interface\IExpenseTypeServices.cs" />
+    <Compile Include="Interface\IExpenseServices.cs" />
+    <Compile Include="Interface\ILocationServices.cs" />
+    <Compile Include="Interface\ITourGuideWithGITServices.cs" />
+    <Compile Include="Interface\ITourGuideServices.cs" />
+    <Compile Include="Interface\ITourDetailServices.cs" />
+    <Compile Include="Interface\ITourPriceServices.cs" />
+    <Compile Include="Interface\ITourTypeServices.cs" />
+    <Compile Include="Interface\ITourServices.cs" />
     <Compile Include="Interface\ICustomerServices.cs" />
     <Compile Include="Interface\IServices.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\GroupInclusiveTourServices.cs" />
+    <Compile Include="Services\GITDetailServices.cs" />
+    <Compile Include="Services\ExpenseTypeServices.cs" />
+    <Compile Include="Services\ExpenseServices.cs" />
+    <Compile Include="Services\TourGuideWithGITServices.cs" />
+    <Compile Include="Services\TourGuideServices.cs" />
+    <Compile Include="Services\TourDetailServices.cs" />
+    <Compile Include="Services\TourPriceServices.cs" />
+    <Compile Include="Services\LocationServices.cs" />
+    <Compile Include="Services\TourTypeServices.cs" />
+    <Compile Include="Services\TourServices.cs" />
     <Compile Include="Services\CustomerServices.cs" />
     <Compile Include="Services\Services.cs" />
   </ItemGroup>

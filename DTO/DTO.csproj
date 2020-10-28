@@ -52,85 +52,87 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Customer.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="Expense.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="ExpenseType.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="GITDetail.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="GroupInclusiveTour.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="Location.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\TourModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tour.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="TourDetail.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="TourGuide.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="TourGuideWithGIT.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
-    <Compile Include="TourManagement.Context.cs">
+    <Compile Include="TourManagementEntities.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>TourManagement.Context.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="TourManagement.cs">
+    <Compile Include="TourManagementEntities.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
-    <Compile Include="TourManagement.Designer.cs">
+    <Compile Include="TourManagementEntities.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>TourManagement.edmx</DependentUpon>
+      <DependentUpon>TourManagementEntities.edmx</DependentUpon>
     </Compile>
     <Compile Include="TourPrice.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="TourType.cs">
-      <DependentUpon>TourManagement.tt</DependentUpon>
+      <DependentUpon>TourManagementEntities.tt</DependentUpon>
     </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <EntityDeploy Include="TourManagement.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>TourManagement.Designer.cs</LastGenOutput>
-    </EntityDeploy>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.Config" />
     <None Include="packages.config" />
-    <None Include="TourManagement.edmx.diagram">
-      <DependentUpon>TourManagement.edmx</DependentUpon>
+    <None Include="Properties\DataSources\Tour.datasource" />
+    <None Include="Properties\DataSources\TourPrice.datasource" />
+    <None Include="Properties\DataSources\TourType.datasource" />
+    <EntityDeploy Include="TourManagementEntities.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>TourManagementEntities.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="TourManagementEntities.edmx.diagram">
+      <DependentUpon>TourManagementEntities.edmx</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="TourManagement.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>TourManagement.edmx</DependentUpon>
-      <LastGenOutput>TourManagement.Context.cs</LastGenOutput>
-    </Content>
-    <Content Include="TourManagement.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>TourManagement.edmx</DependentUpon>
-      <LastGenOutput>TourManagement.cs</LastGenOutput>
-    </Content>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+    <Content Include="TourManagementEntities.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>TourManagementEntities.edmx</DependentUpon>
+      <LastGenOutput>TourManagementEntities.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="TourManagementEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>TourManagementEntities.edmx</DependentUpon>
+      <LastGenOutput>TourManagementEntities.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

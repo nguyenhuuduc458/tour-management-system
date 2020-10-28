@@ -8,6 +8,7 @@ using DTO;
 using System.Linq.Expressions;
 //using DAO.UnitOfWork;
 using DAO.Repository;
+using DAO.Interface;
 
 namespace BUS.Services
 {
