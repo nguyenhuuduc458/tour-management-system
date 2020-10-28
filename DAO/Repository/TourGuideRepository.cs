@@ -16,5 +16,6 @@ namespace DAO.Repository
         {
             get { return Context as TourManagementEntities; }
         }
+
     }
 }

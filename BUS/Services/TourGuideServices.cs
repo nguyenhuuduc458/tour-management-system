@@ -30,5 +30,18 @@ namespace BUS.Services
             }
             return instance;
         }
+
+        public bool isICNumberExists(String icNumber)
+        {
+            Expression<Func<TourGuide, bool>> predicate = m => m.ICNumber.Equals(icNumber);
+            var tourGuide = TourGuideRepository.Find(predicate);
+            return tourGuide.FirstOrDefault() == null ? false : true;
+        }
+
+        public List<TourGuide> search(String request)
+        {
+            return TourGuideRepository.GetAll().Where(x => (x.TourGuideId.Contains(request) || x.LastName.Contains(request) || x.FirstName.Contains(request))).ToList();
+        }
+
     }
 }
