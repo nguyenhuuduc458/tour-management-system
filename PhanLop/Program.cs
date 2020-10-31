@@ -1,16 +1,12 @@
-
-using BUS.Services;
-using DTO;
-using PhanLop.UI.CustomerUI;
+﻿using PhanLop.UI.CustomerUI;
 using PhanLop.UI.ExpenseUI;
 using PhanLop.UI.GroupInclusiveTourUI;
 using PhanLop.UI.TourGuideUI;
 using PhanLop.UI.TourUI;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Globalization;
 using System.Windows.Forms;
+using Utils;
 
 namespace PhanLop
 {
@@ -22,23 +18,34 @@ namespace PhanLop
         [STAThread]
         static void Main()
         {
+            //string text = "123.000.000,0";
+            //text = text.Trim();
+            //Console.WriteLine(text);
+            //bool check = InputChecker.isMoney(text);
+            //Console.WriteLine(check);
+
+            //string money = "123456789,12";
+            //CultureInfo culture = new CultureInfo("vi-VN");
+            //double value = Convert.ToDouble(money, culture);
+            //Console.WriteLine(value);
+
             //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new ExpenseFRM());
 
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new GroupInclusiveTourFRM());
+            //Application.EnableVisualStyles();
+            //Application.SetCompatibleTextRenderingDefault(false);
+            //Application.Run(new GroupInclusiveTourFRM());
 
             //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new TourGuideFRM());
 
-            //Application.EnableVisualStyles();
-            //Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new CustomerFRM());
-            //Application.EnableVisualStyles();
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new CustomerFRM());
 
+            //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new TourFRM());
 

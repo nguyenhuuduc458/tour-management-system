@@ -120,13 +120,24 @@
   <metadata name="bunifuElipse1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnReturn.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAIcAAAAuCAYAAAAC9AosAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEySURBVHhe7dsxSkNBGEVhN2Bp5Q7cgY2VIFmApZAFiK1p
+        RDdgo4WFVnYWQkobG2uJKCKiRJQQlBQyKCIB5ZfxPRKRnBXM+eA2M+1huplKKYVzk2YcDmccDmccDmcc
+        DmccDjeKo33aj6XVm5heOHcFLzewf9wbx3F00o/G2m2cXbyFypYbaG51Y/vwsYpjvnkdl/cf9bVKl96/
+        YrbRqeLIz4n0V27CODSRcQgZh5BxCBmHkHEIGYeQcQgZh5BxCBmHkHEIGYeQcQgZh5BxCBmHkHEIGYeQ
+        cQgZh5BxCBmHkHEIGYeQcQgZh5BxCI3imFu+iqfnYX2s0n0Ov2Nmsf5lv7n3EOu7vfpKpTtoD2Jl466K
+        I6+10/19SpzLYbwMXsdxOPd/xuFwxuFwxuFwxuFgKX4AID4wuR/rFhUAAAAASUVORK5CYII=
+</value>
+  </data>
   <metadata name="bdsCustomer.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>301, 17</value>
   </metadata>
   <metadata name="bunifuDragControl1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>141, 17</value>
   </metadata>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="btnInsert.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAFcAAAAuCAYAAABd5YVlAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8

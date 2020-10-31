@@ -180,6 +180,7 @@
     <None Include="Properties\DataSources\DTO.GITDetail.datasource" />
     <None Include="Properties\DataSources\DTO.GroupInclusiveTour.datasource" />
     <None Include="Properties\DataSources\DTO.Location.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.TourDetailModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.TourModel.datasource" />
     <None Include="Properties\DataSources\DTO.Tour.datasource" />
     <None Include="Properties\DataSources\DTO.TourDetail.datasource" />
@@ -208,6 +209,10 @@
     <ProjectReference Include="..\DTO\DTO.csproj">
       <Project>{720d693c-6a10-464d-ba7e-bf83fdfa1304}</Project>
       <Name>DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Utils\Utils.csproj">
+      <Project>{432893a8-df7f-44e5-b47f-98b728af686a}</Project>
+      <Name>Utils</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

@@ -66,7 +66,6 @@ namespace DAO.Repository
             Context.Set<T>().AddOrUpdate(entity);
             //Context.Entry(entity).State = S EntityState.Modified;
             Complete();
-
         }
 
         public int Complete()

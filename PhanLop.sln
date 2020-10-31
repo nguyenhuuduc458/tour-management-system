@@ -9,7 +9,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAO", "DAO\DAO.csproj", "{A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BUS", "BUS\BUS.csproj", "{4B8676DE-6B04-49D0-A695-4D0AF5BE5B97}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhanLop", "..\PhanLop\PhanLop\PhanLop.csproj", "{ABDD4A69-B191-4A63-83F5-02238E5D06A8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhanLop", "PhanLop\PhanLop.csproj", "{ABDD4A69-B191-4A63-83F5-02238E5D06A8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utils", "Utils\Utils.csproj", "{432893A8-DF7F-44E5-B47F-98B728AF686A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +35,10 @@ Global
 		{ABDD4A69-B191-4A63-83F5-02238E5D06A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ABDD4A69-B191-4A63-83F5-02238E5D06A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ABDD4A69-B191-4A63-83F5-02238E5D06A8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{432893A8-DF7F-44E5-B47F-98B728AF686A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{432893A8-DF7F-44E5-B47F-98B728AF686A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{432893A8-DF7F-44E5-B47F-98B728AF686A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{432893A8-DF7F-44E5-B47F-98B728AF686A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
