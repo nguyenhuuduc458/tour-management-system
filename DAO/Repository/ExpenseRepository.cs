@@ -16,5 +16,12 @@ namespace DAO.Repository
         {
             get { return Context as TourManagementEntities; }
         }
+        public IEnumerable<Expense> GetByGITId(string gitId)
+        {
+            var result = from e in context.Expenses
+                         where e.GITId == gitId
+                         select e;
+            return result.ToList();
+        }
     }
 }

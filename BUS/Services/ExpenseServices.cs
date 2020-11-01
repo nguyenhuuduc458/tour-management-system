@@ -31,5 +31,9 @@ namespace BUS.Services
             }
             return instance;
         }
+        public IEnumerable<Expense> GetByGITId(string gitId)
+        {
+            return expenseRepository.GetByGITId(gitId);
+        }
     }
 }

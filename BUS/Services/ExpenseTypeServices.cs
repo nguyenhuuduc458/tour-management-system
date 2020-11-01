@@ -31,5 +31,9 @@ namespace BUS.Services
             }
             return instance;
         }
+        public string GetIdFromName(string id)
+        {
+            return expenseTypeRepository.GetIdFromName(id);
+        }
     }
 }

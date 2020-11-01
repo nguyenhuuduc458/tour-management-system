@@ -17,7 +17,11 @@ namespace PhanLop.UI.ExpenseUI
     public partial class ExpenseUC : UserControl
     {
         //Services
-        
+        GroupInclusiveTourServices groupInclusiveTourServices = GroupInclusiveTourServices.getInstance();
+        ExpenseServices expenseServices = ExpenseServices.getInstance();
+        ExpenseTypeServices expenseTypeServices = ExpenseTypeServices.getInstance();
+        GroupInclusiveTour groupInclusiveTour = new GroupInclusiveTour();
+        private static CultureInfo culture = new CultureInfo("vi-VN");
         public ExpenseUC()
         {
             InitializeComponent();
@@ -25,12 +29,13 @@ namespace PhanLop.UI.ExpenseUI
 
         public void loadData()
         {
-            
+            bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
         }
 
         private void ExpenseUC_Load(object sender, EventArgs e)
         {
-
+            bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
+            cbExpenseTypeName.DataSource = expenseTypeServices.GetAll();
         }
 
         //private bool checktextboxfortour()
@@ -75,12 +80,6 @@ namespace PhanLop.UI.ExpenseUI
         //        return true;
         //    return false;
         //}
-
-        private string formatMoney(double money)
-        {
-            return String.Format("{0:0,0}", money);
-        }
-
         private void dtgExpenseList_CurrentCellChanged(object sender, EventArgs e)
         {
 
@@ -88,9 +87,22 @@ namespace PhanLop.UI.ExpenseUI
 
         private void btnInsertExpense_Click(object sender, EventArgs e)
         {
-
+            Expense expense = new Expense();
+            //Console.WriteLine(cbExpenseTypeName.SelectedValue.ToString());
+            expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
+            expense.Value = moneyStringToNumber(txtExpenseValue.Text);
+            expense.GITId = groupInclusiveTour.GITId;
+            expenseServices.Insert(expense);
+            MessageBox.Show("Thêm chi phí theo đoàn khách thành công.");
         }
-
+        private string formatMoney(double money)
+        {
+            return String.Format("{0:0,0}", money);
+        }
+        private double moneyStringToNumber(string money)
+        {
+            return Convert.ToDouble(money, culture);
+        }
         private void btnUpdateExpense_Click(object sender, EventArgs e)
         {
 
@@ -118,7 +130,8 @@ namespace PhanLop.UI.ExpenseUI
 
         private void dtgGITList_CurrentCellChanged(object sender, EventArgs e)
         {
-
+            groupInclusiveTour = bdsGIT.Current as GroupInclusiveTour;
+            bdsExpense.DataSource = expenseServices.GetByGITId(groupInclusiveTour.GITId);
         }
 
         private void cbShowGIT_SelectedIndexChanged(object sender, EventArgs e)
