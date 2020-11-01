@@ -1,38 +1,64 @@
-# Traveling app
-> Subject: building software according to model classification model
+# Tour Management System
 
-> Description: The app includes some main functions such as booking a tour, choosing a place to visit, etc
+A WinForms desktop app for running a travel company. Staff manage tours, tour types, locations, prices over time, group departures, tour guides, customers and trip expenses. It is built with C# on .NET Framework 4.5.2 using a 3-layer architecture and Entity Framework.
 
-### Prerequisites
+## Features
 
-- Basic knowledge of `3-tier` architecture
-- Have a basic knowledge of the `C# programming language`
-- Familiar with `Visual Studio IDE`
-- Higher design with the `Bunifu library`
-- Proficient in using `SQL server`
+- **Tours**: add, update and search tours by name or ID. Each tour has a tour type and an ordered list of locations to visit.
+- **Tour prices**: keep a price history for every tour, with start and end dates.
+- **Group inclusive tours (GIT)**: create departure groups for a tour, add customers, and assign tour guides.
+- **Customers**: manage customer records.
+- **Tour guides**: manage guides and the groups they lead.
+- **Expenses**: record expenses for each group by expense type.
+- Input validation, and Vietnamese-insensitive search.
 
-### Clone
+More work, such as statistics and business-rule fixes, is on the `feature/*` and `hotfix/*` branches.
 
-- Clone this repository to your local machine using  `https://gitlab.com/nguyenhuuduc458/PhanLop.git`
+## Architecture
 
-### Team 
-> Nguyễn Hữu Đức 
+```
+PhanLop/   Presentation layer: WinForms forms and user controls (UI/TourUI, UI/GroupInclusiveTourUI, ...)
+BUS/       Business layer: one service per entity, behind interfaces
+DAO/       Data access layer: generic repository, one repository per entity, Unit of Work
+DTO/       Entity Framework 6 model (database first) and view models
+Utils/     Helpers: input checks, Vietnamese accent removal for search
+```
 
-> Mạc Vĩ Hào
+The layers depend on each other in one direction: **UI → BUS → DAO (Repository + Unit of Work) → SQL Server**.
 
-> Phạm Minh Hiển
+Entities: `Tour`, `TourType`, `TourDetail`, `TourPrice`, `Location`, `GroupInclusiveTour`, `GITDetail`, `Customer`, `TourGuide`, `TourGuideWithGIT`, `Expense`, `ExpenseType`.
 
-### Git Flow
-- Step 1: Checkout developer branch: `git checkout develop`
-- Step 2: Create your feature branch: `git checkout -b feature/{feature_name}`
-- Step 3: After you finish your task checkout to develop and merge your feature branch option --no-ff when you want to keep history of branch : `git merge --no--ff {branch_name}`
-- Step 4: Remove your old branch: `git branch -d {branch_name}`
-- Step 5: Commit branch to git: `git commit -m "somthing"`
-- Step 5: Push branch: `git push origin develope`
+## Tech stack
 
-### License
+- C#, .NET Framework 4.5.2
+- WinForms with the Bunifu UI library
+- Entity Framework 6 (database first)
+- SQL Server
 
-[![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://badges.mit-license.org)
+## Getting started
 
-- **[MIT license](http://opensource.org/licenses/mit-license.php)**
-- Copyright 2015 © <a href="http://fvcproductions.com" target="_blank">FVCproductions</a>.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/nguyenhuuduc458/tour-management-system.git
+   ```
+2. Create a `TourManagement` database in SQL Server that matches the model in `DTO/`.
+3. Open `PhanLop.sln` in Visual Studio, then update the `TourManagementEntities` connection string in `PhanLop/App.config` and `DTO/App.Config`.
+4. Restore NuGet packages, set `PhanLop` as the startup project, and run it.
+
+## Git flow
+
+1. Start from the develop branch: `git checkout develop`
+2. Create a feature branch: `git checkout -b feature/{feature_name}`
+3. When the feature is done, merge it into develop with `git merge --no-ff feature/{feature_name}` to keep the branch history.
+4. Delete the old branch: `git branch -d feature/{feature_name}`
+5. Push: `git push origin develop`
+
+## Team
+
+- Nguyễn Hữu Đức
+- Mạc Vĩ Hào
+- Phạm Minh Hiển
+
+## License
+
+[MIT](LICENSE) © 2020 Nguyễn Hữu Đức
