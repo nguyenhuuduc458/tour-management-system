@@ -1,5 +1,6 @@
 ﻿using DAO.Interface;
 using DTO;
+using DTO.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,6 +31,23 @@ namespace DAO.Repository
             var result = from git in context.GroupInclusiveTours
                          where git.GITName.Contains(name)
                          select git;
+            return result.ToList();
+        }
+        public IEnumerable<GITModel> getModel()
+        {
+            var result = from git in context.GroupInclusiveTours
+                         join t in context.Tours
+                         on git.TourId equals t.Id
+                         select new GITModel
+                         {
+                             TourName = t.TourName,
+                             Id = git.Id,
+                             GITId = git.GITId,
+                             GITName = git.GITName,
+                             TourId = git.TourId,
+                             EndDate = git.EndDate,
+                             StartDate = git.StartDate
+                         };
             return result.ToList();
         }
     }

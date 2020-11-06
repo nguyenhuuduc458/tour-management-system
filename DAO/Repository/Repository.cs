@@ -13,7 +13,7 @@ namespace DAO.Repository
 {
     public class Repository<T> : IRepository<T> where T : class
     {
-        protected DbContext Context;
+        protected static DbContext Context;
 
         public Repository()
         {
@@ -63,8 +63,8 @@ namespace DAO.Repository
 
         public void Update(T entity)
         {
+            //Context.Entry(entity).State = EntityState.Modified;
             Context.Set<T>().AddOrUpdate(entity);
-            //Context.Entry(entity).State = S EntityState.Modified;
             Complete();
         }
 

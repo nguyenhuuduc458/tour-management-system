@@ -16,7 +16,10 @@ namespace DTO
     {
         public int ExpenseId { get; set; }
         public double Value { get; set; }
-        public string ExpenseTypeId { get; set; }
-        public string GITId { get; set; }
+        public int ExpenseTypeId { get; set; }
+        public int GITId { get; set; }
+    
+        public virtual ExpenseType ExpenseType { get; set; }
+        public virtual GroupInclusiveTour GroupInclusiveTour { get; set; }
     }
 }

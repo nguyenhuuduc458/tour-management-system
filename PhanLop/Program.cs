@@ -3,6 +3,7 @@ using PhanLop.UI.ExpenseUI;
 using PhanLop.UI.GroupInclusiveTourUI;
 using PhanLop.UI.TourGuideUI;
 using PhanLop.UI.TourUI;
+
 using System;
 using System.Globalization;
 using System.Windows.Forms;
@@ -41,13 +42,13 @@ namespace PhanLop
             //Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new TourGuideFRM());
 
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new CustomerFRM());
-
             //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new TourFRM());
+            //Application.Run(new CustomerFRM());
+
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new TourFRM());
 
             //CustomerServices service = CustomerServices.getInstance();
             //IEnumerable<Customer> test = service.GetAll();

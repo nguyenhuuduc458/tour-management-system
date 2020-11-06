@@ -15,8 +15,11 @@ namespace DTO
     public partial class TourGuideWithGIT
     {
         public int Id { get; set; }
-        public string TourGuideId { get; set; }
-        public string GITId { get; set; }
+        public int TourGuideId { get; set; }
+        public int GITId { get; set; }
         public string Duty { get; set; }
+    
+        public virtual GroupInclusiveTour GroupInclusiveTour { get; set; }
+        public virtual TourGuide TourGuide { get; set; }
     }
 }

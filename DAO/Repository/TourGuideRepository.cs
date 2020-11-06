@@ -17,5 +17,12 @@ namespace DAO.Repository
             get { return Context as TourManagementEntities; }
         }
 
+        //public bool isICNumberExists(string icNumber)
+        //{
+        //    if (context.TourGuides.Where(t => t.ICNumber.Equals(icNumber)) == null)
+        //        return false;
+        //    return true;
+        //}
+
     }
 }

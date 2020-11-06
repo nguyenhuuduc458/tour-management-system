@@ -16,7 +16,7 @@ namespace DTO.Models
         public string TourId { get; set; }
 
         [Display(Name = "Mã loại tour")]
-        public string TourTypeId { get; set; }
+        public int TourTypeId { get; set; }
 
         [Display(Name = "Mã giá tour")]
         public int? TourPriceId { get; set; }

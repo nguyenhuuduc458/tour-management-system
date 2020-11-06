@@ -18,6 +18,7 @@ namespace PhanLop.UI.ExpenseUI
     public partial class ExpenseTypeUC : UserControl
     {
         //Services
+        ExpenseTypeServices expenseTypeServices = ExpenseTypeServices.getInstance();
         
 
         public ExpenseTypeUC()
@@ -27,49 +28,13 @@ namespace PhanLop.UI.ExpenseUI
 
         public void loadData()
         {
-            
+            bdsExpenseType.DataSource = expenseTypeServices.GetAll();
         }
 
         private void ExpenseTypeUC_Load(object sender, EventArgs e)
         {
-
+            loadData();
         }
-
-        //private bool checkTextBoxForTour()
-        //{
-        //    if (String.IsNullOrEmpty(txtTourTypeId.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập mã tour");
-        //        txtTourTypeId.Focus();
-        //        return false;
-        //    }
-        //    else if (String.IsNullOrEmpty(txtTourName.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập tên tour");
-        //        txtTourName.Focus();
-        //        return false;
-        //    }
-        //    else if (String.IsNullOrEmpty(txtTourFeature.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập đặc điểm tour");
-        //        txtTourFeature.Focus();
-        //        return false;
-        //    }
-        //    else if (String.IsNullOrEmpty(txtTourDep.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập điểm khởi hành");
-        //        txtTourDep.Focus();
-        //        return false;
-        //    }
-        //    else if (String.IsNullOrEmpty(txtTourDes.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập điểm đến");
-        //        txtTourDes.Focus();
-        //        return false;
-        //    }
-
-        //    return true;
-        //}
 
         private void cbTourShow_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -78,22 +43,50 @@ namespace PhanLop.UI.ExpenseUI
 
         private void btnInsertExpenseType_Click(object sender, EventArgs e)
         {
+            ExpenseType et = new ExpenseType();
+            et.ExpenseTypeId = txtExpenseTypeId.Text;
+            et.ExpenseTypeName = txtExpenseTypeName.Text;
+            expenseTypeServices.Insert(et);
+            MessageBox.Show("Thêm loại chi phí thành công");
 
+            bdsExpenseType.DataSource = expenseTypeServices.GetAll();
+            dtgExpenseType.Refresh();
         }
 
         private void btnUpdateExpenseType_Click(object sender, EventArgs e)
         {
+            ExpenseType et = bdsExpenseType.Current as ExpenseType;
+            et.ExpenseTypeId = txtExpenseTypeId.Text;
+            et.ExpenseTypeName = txtExpenseTypeName.Text;
+            expenseTypeServices.Update(et);
+            MessageBox.Show("Sửa thành công");
 
+            bdsExpenseType.DataSource = expenseTypeServices.GetAll();
+            dtgExpenseType.Refresh();
         }
 
         private void btnClearExpenseType_Click(object sender, EventArgs e)
         {
+            txtExpenseTypeName.Text = "";
+            txtExpenseTypeId.Text = "";
+            txtExpenseTypeId.Focus();
 
         }
 
         private void dtgExpenseType_CurrentCellChanged(object sender, EventArgs e)
         {
+            ExpenseType et = bdsExpenseType.Current as ExpenseType;
+            if(et != null)
+            {
+                txtExpenseTypeId.Text = et.ExpenseTypeId;
+                txtExpenseTypeName.Text = et.ExpenseTypeName;
+            }
+        }
 
+        private void txtSearchExpenseType_OnValueChanged(object sender, EventArgs e)
+        {
+            bdsExpenseType.DataSource= expenseTypeServices.searchName(txtSearchExpenseType.Text);
+            dtgExpenseType.Refresh();
         }
     }
 }

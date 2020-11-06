@@ -15,8 +15,11 @@ namespace DTO
     public partial class GITDetail
     {
         public int Id { get; set; }
-        public string CustomerId { get; set; }
-        public string GITId { get; set; }
+        public int CustomerId { get; set; }
+        public int GITId { get; set; }
         public string Note { get; set; }
+    
+        public virtual Customer Customer { get; set; }
+        public virtual GroupInclusiveTour GroupInclusiveTour { get; set; }
     }
 }

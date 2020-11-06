@@ -9,15 +9,25 @@
 
 //namespace DAO.UnitOfWork
 //{
-//    public class UnitOfWork : IUnitOfWork 
+//    public class UnitOfWork
 //    {
-//        private readonly TourManagementEntities context = new TourManagementEntities(); 
+//        private readonly TourManagementEntities context = new TourManagementEntities();
 //        public UnitOfWork(TourManagementEntities context)
 //        {
+//            this.context = context;
 //            Customers = new CustomerRepository(context);
 //        }
 
-//        public ICustomerRepository Customers { get; private set; }
+//        public CustomerRepository Customers { get; private set; }
+//        public ExpenseRepository Expenses { get; private set; }
+//        public ExpenseTypeRepository ExpenseTypes { get; private set; }
+//        public GITDetailRepository GitDetails { get; private set; }
+//        public GroupInclusiveTourRepository GroupInclusiveTours { get; private set; }
+//        public CustomerRepository Customers { get; private set; }
+//        public CustomerRepository Customers { get; private set; }
+//        public CustomerRepository Customers { get; private set; }
+//        public CustomerRepository Customers { get; private set; }
+//        public CustomerRepository Customers { get; private set; }
 
 //        public int Complete()
 //        {
