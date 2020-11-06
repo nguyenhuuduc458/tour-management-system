@@ -27,7 +27,7 @@ namespace PhanLop.UI.TourUI
 
         private static CultureInfo culture = new CultureInfo("vi-VN");
 
-        #region Custom Variables
+        #region CUSTOM VARIABLES
         private string tourName;
         private string tourFeature;
         private string tourDep;
@@ -79,7 +79,7 @@ namespace PhanLop.UI.TourUI
             txtTourFeature.Text = t.TourFeature;
             txtTourDep.Text = t.TourDep;
             txtTourDes.Text = t.TourDes;
-            txtTourPriceId.Text = t.TourPriceId.ToString();
+            txtTourPriceIdTour.Text = t.TourPriceId.ToString();
             txtTourPriceTour.Text = formatMoney(t.TourPrice);
 
             bdsTourDetailModel.DataSource = tourDetailServices.getTDByTourId(t.Id);
@@ -95,7 +95,7 @@ namespace PhanLop.UI.TourUI
             txtTourDep.Text = "";
             txtTourDes.Text = "";
             txtTourPriceIdTour.Text = "";
-            txtTourId.Focus();   
+            txtTourPriceTour.Text = "";
         }
 
         private void btnInsertTour_Click(object sender, EventArgs e)
@@ -163,7 +163,6 @@ namespace PhanLop.UI.TourUI
                 bdsTourModel.DataSource = tourServices.getModel();
                 dtgTour.Refresh();
 
-                // set the datagridview to select the last row
                 MessageBox.Show("Sửa thành công!");
             }
         }
@@ -185,6 +184,11 @@ namespace PhanLop.UI.TourUI
                 string tourTypeId = cbTourTypeName.SelectedValue.ToString();
                 txtTourTypeId.Text = tourTypeId;
             }
+        }
+
+        private void txtSearchTour_TextChanged(object sender, EventArgs e)
+        {
+            bdsTourModel.DataSource = tourServices.searchName(txtSearchTour.Text);
         }
         #endregion
 
@@ -379,6 +383,12 @@ namespace PhanLop.UI.TourUI
             txtLocationName.Text = "";
             txtLocationId.Focus();
         }
+
+        private void txtSearchLocationName_TextChanged(object sender, EventArgs e)
+        {
+            bdsLocation.DataSource = locationServices.searchName(txtSearchLocationName.Text);
+        }
+
         #endregion
 
         #region OTHER FUNCTIONS
@@ -407,7 +417,7 @@ namespace PhanLop.UI.TourUI
             }
             else if (!InputChecker.isWord(tourDep))
             {
-                MessageBox.Show("Điểm đi của tour không hợp lệ.");
+                MessageBox.Show("Điểm khởi hành của tour không hợp lệ.");
                 txtTourDep.Focus();
                 return false;
             }
@@ -521,15 +531,5 @@ namespace PhanLop.UI.TourUI
             }
         }
         #endregion
-
-        private void txtSearchTour_OnValueChanged(object sender, EventArgs e)
-        {
-            bdsTourModel.DataSource = tourServices.searchName(txtSearchTour.Text);
-        }
-
-        private void txtSearchLocationName_TextChanged(object sender, EventArgs e)
-        {
-            bdsLocation.DataSource = locationServices.searchName(txtSearchLocationName.Text);
-        }
     }
 }

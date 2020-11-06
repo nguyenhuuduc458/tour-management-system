@@ -19,7 +19,7 @@ namespace PhanLop.UI.CustomerUI
     {
         private CustomerServices customerServices = CustomerServices.getInstance();
 
-        // custom variables
+        #region CUSTOM VARIABLES
         private string customerId;
         private string customerICNumber;
         private string customerFirstName;
@@ -27,7 +27,7 @@ namespace PhanLop.UI.CustomerUI
         private string customerGender;
         private string customerPhoneNumber;
         private DateTime customerBirthday;
-        // end of custom variables
+        #endregion
 
         public CustomerFRM()
         {
@@ -151,6 +151,7 @@ namespace PhanLop.UI.CustomerUI
 
                     // get the new one
                     customer.ICNumber = customerICNumber;
+
                     // regenerate the customer id
                     customer.CustomerId = generateCustomerID(customerFirstName, 
                                                              customerLastName, 
