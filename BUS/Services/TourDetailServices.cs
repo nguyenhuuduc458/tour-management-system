@@ -32,7 +32,7 @@ namespace BUS.Services
             return instance;
         }
 
-        public IEnumerable<TourDetailModel> getTDByTourId(string id)
+        public IEnumerable<TourDetailModel> getTDByTourId(int id)
         {
             return tourDetailRepository.getTDByTourId(id).ToList();
         }

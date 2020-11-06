@@ -73,7 +73,7 @@ namespace PhanLop.UI.TourUI
         {
             TourModel t = bdsTourModel.Current as TourModel;
             txtTourId.Text = t.TourId;
-            txtTourTypeId.Text = t.TourTypeId;
+            txtTourTypeId.Text = t.TourTypeId.ToString();
             cbTourTypeName.SelectedValue = t.TourTypeId;
             txtTourName.Text = t.TourName;
             txtTourFeature.Text = t.TourFeature;
@@ -81,6 +81,9 @@ namespace PhanLop.UI.TourUI
             txtTourDes.Text = t.TourDes;
             txtTourPriceId.Text = t.TourPriceId.ToString();
             txtTourPriceTour.Text = formatMoney(t.TourPrice);
+
+            bdsTourDetailModel.DataSource = tourDetailServices.getTDByTourId(t.Id);
+            dtgTourDetail.Refresh();
         }
 
         private void btnClearTour_Click(object sender, EventArgs e)
@@ -112,7 +115,7 @@ namespace PhanLop.UI.TourUI
                 tour.TourFeature = txtTourFeature.Text;
                 tour.TourDep = txtTourDep.Text;
                 tour.TourDes = txtTourDes.Text;
-                tour.TourTypeId = txtTourTypeId.Text;
+                tour.TourTypeId = Int32.Parse(txtTourTypeId.Text);
                 tour.TourPriceId = Int32.Parse(txtTourPriceIdTour.Text.ToString());
 
                 tourServices.Insert(tour);
@@ -137,7 +140,32 @@ namespace PhanLop.UI.TourUI
 
         private void btnUpdateTour_Click(object sender, EventArgs e)
         {
+            // validate
+            if (validateInputForTour())
+            {
+                // create Tour
+                Tour tour = new Tour();
+                TourModel model = bdsTourModel.Current as TourModel;
+                // get generated tour id
+                tourId = generateTourId(tourDep, tourDes, tourTypeId);
 
+                tour.TourId = tourId;
+                tour.Id = model.Id;
+                tour.TourName = txtTourName.Text;
+                tour.TourFeature = txtTourFeature.Text;
+                tour.TourDep = txtTourDep.Text;
+                tour.TourDes = txtTourDes.Text;
+                tour.TourTypeId = Int32.Parse(txtTourTypeId.Text);
+                tour.TourPriceId = Int32.Parse(txtTourPriceIdTour.Text.ToString());
+                tourServices.Update(tour);
+
+                // reset
+                bdsTourModel.DataSource = tourServices.getModel();
+                dtgTour.Refresh();
+
+                // set the datagridview to select the last row
+                MessageBox.Show("Sửa thành công!");
+            }
         }
 
         private void cbTourShow_SelectedIndexChanged(object sender, EventArgs e)
@@ -263,12 +291,16 @@ namespace PhanLop.UI.TourUI
 
         private void btnDeleteLocationOrderNumber_Click(object sender, EventArgs e)
         {
-
+            foreach (DataGridViewRow row in dtgTourDetail.SelectedRows)
+            {
+                dtgTourDetail.Rows.Remove(row);
+            }
         }
 
         private void btnSaveLocationOrderNumber_Click(object sender, EventArgs e)
         {
-            var old = tourDetailServices.getTDByTourId(txtTourId.Text);
+            TourModel tm = bdsTourModel.Current as TourModel;
+            var old = tourDetailServices.getTDByTourId(tm.Id);
             
             //delete all tourdetail in db
             foreach (TourDetailModel t in old)
@@ -283,9 +315,9 @@ namespace PhanLop.UI.TourUI
                 foreach (DataGridViewRow r in dtgTourDetail.Rows)
                 {
                     TourDetail t = new TourDetail();
-                    t.LocationId = r.Cells[3].Value.ToString();
+                    t.LocationId = Int32.Parse(r.Cells[3].Value.ToString());
                     t.OrderNumber = Byte.Parse(r.Cells[4].Value.ToString());
-                    t.TourId = txtTourId.Text;
+                    t.TourId = tm.Id;
                     tourDetailServices.Insert(t);
                 }
                 MessageBox.Show("Lưu thành công");
@@ -467,12 +499,11 @@ namespace PhanLop.UI.TourUI
             List<TourDetailModel> list = new List<TourDetailModel>();
 
             // create list model from selected row in dtgLocation
-            // sao thu tu ko cho no show ra z, tạm thời đã
             foreach (DataGridViewRow r in dtgLocation.SelectedRows)
             {
                 TourDetailModel t = new TourDetailModel();
-                t.LocationId = r.Cells[1].ToString();
-                t.LocationName = r.Cells[2].ToString();
+                t.LocationId = r.Cells[0].Value.ToString();
+                t.LocationName = r.Cells[2].Value.ToString();
                 t.TourId = txtTourId.ToString();
 
                 list.Add(t);
@@ -490,5 +521,15 @@ namespace PhanLop.UI.TourUI
             }
         }
         #endregion
+
+        private void txtSearchTour_OnValueChanged(object sender, EventArgs e)
+        {
+            bdsTourModel.DataSource = tourServices.searchName(txtSearchTour.Text);
+        }
+
+        private void txtSearchLocationName_TextChanged(object sender, EventArgs e)
+        {
+            bdsLocation.DataSource = locationServices.searchName(txtSearchLocationName.Text);
+        }
     }
 }

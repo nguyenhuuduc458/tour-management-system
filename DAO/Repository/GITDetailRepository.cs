@@ -16,7 +16,7 @@ namespace DAO.Repository
         {
             get { return Context as TourManagementEntities; }
         }
-        public IEnumerable<GITDetail> getCustomerIDfromGITID(string gitID)
+        public IEnumerable<GITDetail> getCustomerIDfromGITID(int gitID)
         {
             //var result = from c in context.Customers
             //             join g in (from tmp in context.GITDetails

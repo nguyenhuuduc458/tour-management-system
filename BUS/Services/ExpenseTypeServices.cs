@@ -34,6 +34,11 @@ namespace BUS.Services
         public string GetIdFromName(string id)
         {
             return expenseTypeRepository.GetIdFromName(id);
+
+        public IEnumerable<ExpenseType> searchName(string name)
+        {
+            return expenseTypeRepository.GetAll()
+                                        .Where(x => x.ExpenseTypeId.Contains(name) || x.ExpenseTypeName.Contains(name));
         }
     }
 }

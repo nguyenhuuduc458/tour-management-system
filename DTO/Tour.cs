@@ -14,15 +14,27 @@ namespace DTO
     
     public partial class Tour
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Tour()
+        {
+            this.GroupInclusiveTours = new HashSet<GroupInclusiveTour>();
+            this.TourDetails = new HashSet<TourDetail>();
+        }
+    
         public int Id { get; set; }
         public string TourId { get; set; }
         public string TourName { get; set; }
         public string TourFeature { get; set; }
         public string TourDep { get; set; }
         public string TourDes { get; set; }
-        public string TourTypeId { get; set; }
+        public int TourTypeId { get; set; }
         public Nullable<int> TourPriceId { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<GroupInclusiveTour> GroupInclusiveTours { get; set; }
         public virtual TourPrice TourPrice { get; set; }
+        public virtual TourType TourType { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TourDetail> TourDetails { get; set; }
     }
 }

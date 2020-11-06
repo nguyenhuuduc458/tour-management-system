@@ -10,6 +10,7 @@ using System.Linq.Expressions;
 using DAO.Repository;
 using DAO.Interface;
 using BUS.Services;
+using DTO.Models;
 
 namespace BUS.Services
 { 
@@ -38,6 +39,11 @@ namespace BUS.Services
         public IEnumerable<GroupInclusiveTour> SearchByName(string name)
         {
             return groupInclusiveTourRepository.SearchByName(name);
+        }
+
+        public IEnumerable<GITModel> getModel()
+        {
+            return groupInclusiveTourRepository.getModel().ToList();
         }
     }
 }

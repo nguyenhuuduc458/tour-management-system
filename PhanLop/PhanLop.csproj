@@ -180,7 +180,9 @@
     <None Include="Properties\DataSources\DTO.GITDetail.datasource" />
     <None Include="Properties\DataSources\DTO.GroupInclusiveTour.datasource" />
     <None Include="Properties\DataSources\DTO.Location.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.GITModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.TourDetailModel.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.TourGuideWithGITModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.TourModel.datasource" />
     <None Include="Properties\DataSources\DTO.Tour.datasource" />
     <None Include="Properties\DataSources\DTO.TourDetail.datasource" />

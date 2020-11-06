@@ -31,7 +31,7 @@ namespace BUS.Services
             }
             return instance;
         }
-        public IEnumerable<GITDetail> getCustomerIDfromGITID(string gitID)
+        public IEnumerable<GITDetail> getCustomerIDfromGITID(int gitID)
         {
             return gITDetailRepository.getCustomerIDfromGITID(gitID);
         }

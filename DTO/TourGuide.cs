@@ -14,6 +14,12 @@ namespace DTO
     
     public partial class TourGuide
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public TourGuide()
+        {
+            this.TourGuideWithGITs = new HashSet<TourGuideWithGIT>();
+        }
+    
         public int Id { get; set; }
         public string TourGuideId { get; set; }
         public string FirstName { get; set; }
@@ -22,5 +28,8 @@ namespace DTO
         public System.DateTime Birthday { get; set; }
         public string ICNumber { get; set; }
         public string PhoneNumber { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TourGuideWithGIT> TourGuideWithGITs { get; set; }
     }
 }

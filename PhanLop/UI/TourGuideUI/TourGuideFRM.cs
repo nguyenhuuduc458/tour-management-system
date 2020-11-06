@@ -1,6 +1,7 @@
 ﻿using Bunifu.Framework.UI;
 using BUS.Services;
 using DTO;
+using DTO.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -33,12 +34,13 @@ namespace PhanLop.UI.TourGuideUI
 
         private void loadData()
         {
-            bdsGroupInclusiveTour.DataSource = groupInclusiveTourServices.GetAll();
+            bdsGroupInclusiveTour.DataSource = groupInclusiveTourServices.getModel();
             bdsTourGuide.DataSource = tourGuideServices.GetAll();
 
-            if(txtTourGuideId != null)
+            if(bdsTourGuide.Current != null)
             {
-                bdsTourGuideWithGIT.DataSource = tourGuideWithGITServices.getByTourGuideId(txtTourGuideId.Text);
+                TourGuide tg = bdsTourGuide.Current as TourGuide;
+                bdsTourGuideWithGIT.DataSource = tourGuideWithGITServices.getByTourGuideId(tg.Id);
             }
         }
 
@@ -55,7 +57,7 @@ namespace PhanLop.UI.TourGuideUI
                 cbGender.Text = tourGuide.Gender;
                 dtpBirthday.Text = tourGuide.Birthday.ToString();
 
-                bdsTourGuideWithGIT.DataSource = tourGuideWithGITServices.getByTourGuideId(txtTourGuideId.Text);
+                bdsTourGuideWithGIT.DataSource = tourGuideWithGITServices.getByTourGuideId(tourGuide.Id);
                 dtgTourGuideWithGIT.Refresh();
             }
         }
@@ -118,11 +120,10 @@ namespace PhanLop.UI.TourGuideUI
 
         private void btnInsert_Click(object sender, EventArgs e)
         {
-            //Chưa bắt lỗi UNIQUE
             if(checkTextBoxForTourGuide() && !isExistsICNumber(txtICNumber.Text))
             {
                 TourGuide t = new TourGuide();
-                String tourGuideId = "TG-" + RemoveVietnameseTone(txtFirstName.Text.ToLower().Replace(" ", "")) + RemoveVietnameseTone(txtLastName.Text.ToLower().Replace(" ", "")) + "-" + dtpBirthday.Text.Replace("-", "");
+                string tourGuideId = "TG-" + RemoveVietnameseTone(txtFirstName.Text.ToLower().Replace(" ", "")) + RemoveVietnameseTone(txtLastName.Text.ToLower().Replace(" ", "")) + "-" + dtpBirthday.Text.Replace("-", "");
                 t.TourGuideId = tourGuideId;
                 t.FirstName = txtFirstName.Text;
                 t.LastName = txtLastName.Text;
@@ -144,8 +145,7 @@ namespace PhanLop.UI.TourGuideUI
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            //Chưa bắt lỗi UNIQUE
-            if (checkTextBoxForTourGuide())
+            if (checkTextBoxForTourGuide() && !isExistsICNumber(txtICNumber.Text))
             {
                 TourGuide tourGuide = bdsTourGuide.Current as TourGuide;
 
@@ -159,6 +159,8 @@ namespace PhanLop.UI.TourGuideUI
 
                 String bday = dtpBirthday.Text;
                 t.Birthday = DateTime.ParseExact(bday, "dd-MM-yyyy", null);
+                string tourGuideId = "TG-" + RemoveVietnameseTone(txtFirstName.Text.ToLower().Replace(" ", "")) + RemoveVietnameseTone(txtLastName.Text.ToLower().Replace(" ", "")) + "-" + dtpBirthday.Text.Replace("-", "");
+                t.TourGuideId = tourGuideId;
 
                 tourGuideServices.Update(t);
 
@@ -181,10 +183,10 @@ namespace PhanLop.UI.TourGuideUI
             txtFirstName.Focus();
         }
         
-        private bool isExistGIT(String id)
+        private bool isExistGIT(int id)
         {
             foreach(TourGuideWithGIT t in bdsTourGuideWithGIT)
-                if (t.GITId.Equals(id))
+                if (t.GITId == id)
                     return true;
             return false;
         }
@@ -206,22 +208,23 @@ namespace PhanLop.UI.TourGuideUI
             foreach(DataGridViewRow r in dtgGroupInclusiveTour.SelectedRows)
             {
                 GroupInclusiveTour g = new GroupInclusiveTour();
-                g.GITId = r.Cells[1].Value.ToString();
+                g.Id = Int32.Parse(r.Cells[0].Value.ToString());
                 list.Add(g);
             }
 
             foreach (GroupInclusiveTour g in list)
             {
-                if(!isExistGIT(g.GITId))
+                if(!isExistGIT(g.Id))
                 {
                     TourGuideWithGIT t = new TourGuideWithGIT();
-                    t.GITId = g.GITId;
-                    t.TourGuideId = txtTourGuideId.Text;
-                    t.Duty = lbDuty.SelectedItem.ToString();
+                    t.GITId = g.Id;
 
+                    TourGuide tg = bdsTourGuide.Current as TourGuide;
+                    t.TourGuideId = tg.Id;
+
+                    t.Duty = lbDuty.SelectedItem.ToString();
                     bdsTourGuideWithGIT.Add(t);
                     dtgTourGuideWithGIT.Refresh();
-
                 }
             }
         }
@@ -248,8 +251,9 @@ namespace PhanLop.UI.TourGuideUI
 
         private void btnSaveTGWithGIT_Click(object sender, EventArgs e)
         {
-            List<TourGuideWithGIT> old = tourGuideWithGITServices.getByTourGuideId(txtTourGuideId.Text);
-            foreach(TourGuideWithGIT t in old)
+            TourGuide tg = bdsTourGuide.Current as TourGuide;
+            List<TourGuideWithGITModel> old = tourGuideWithGITServices.getByTourGuideId(tg.Id);
+            foreach(TourGuideWithGITModel t in old)
             {
                 tourGuideWithGITServices.Delete(t);
             }
@@ -258,9 +262,11 @@ namespace PhanLop.UI.TourGuideUI
                 foreach (DataGridViewRow r in dtgTourGuideWithGIT.Rows)
                 {
                     TourGuideWithGIT t = new TourGuideWithGIT();
-                    t.GITId = r.Cells[1].Value.ToString();
-                    t.Duty = r.Cells[2].Value.ToString();
-                    t.TourGuideId = txtTourGuideId.Text;
+                    t.GITId = Int32.Parse( r.Cells[3].Value.ToString());
+                    t.Duty = r.Cells[4].Value.ToString();
+
+                    t.TourGuideId = Int32.Parse(r.Cells[2].Value.ToString());
+
                     tourGuideWithGITServices.Insert(t);
                 }
                 MessageBox.Show("Lưu thành công");
@@ -270,6 +276,16 @@ namespace PhanLop.UI.TourGuideUI
         private void txtSearch_OnValueChanged(object sender, EventArgs e)
         {
             bdsTourGuide.DataSource = tourGuideServices.search(txtSearch.Text);
+        }
+
+        private void txtSearchGIT_OnValueChanged(object sender, EventArgs e)
+        {
+            bdsGroupInclusiveTour.DataSource = groupInclusiveTourServices.SearchByName(txtSearchGIT.Text);
+        }
+
+        private void txtSearchTourGuideWithGIT_OnValueChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

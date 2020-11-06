@@ -14,6 +14,12 @@ namespace DTO
     
     public partial class Customer
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Customer()
+        {
+            this.GITDetails = new HashSet<GITDetail>();
+        }
+    
         public int Id { get; set; }
         public string CustomerId { get; set; }
         public string FirstName { get; set; }
@@ -22,5 +28,8 @@ namespace DTO
         public System.DateTime Birthday { get; set; }
         public string PhoneNumber { get; set; }
         public string ICNumber { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<GITDetail> GITDetails { get; set; }
     }
 }

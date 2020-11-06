@@ -1,5 +1,6 @@
 ﻿using DAO.Interface;
 using DTO;
+using DTO.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,11 +17,20 @@ namespace DAO.Repository
             get { return Context as TourManagementEntities; }
         }
 
-        public List<TourGuideWithGIT> getByTourGuideId(String id)
+        public List<TourGuideWithGITModel> getByTourGuideId(int id)
         {
             var result = from t in context.TourGuideWithGITs
+                         join git in context.GroupInclusiveTours
+                         on t.GITId equals git.Id
                          where t.TourGuideId.Equals(id)
-                         select t;
+                         select new TourGuideWithGITModel
+                         {
+                             Duty = t.Duty,
+                             TourGuideId = t.TourGuideId,
+                             GITId = t.GITId,
+                             GITName = git.GITName,
+                             Id = t.Id
+                         };
             return result.ToList();
         }
     }

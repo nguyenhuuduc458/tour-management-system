@@ -44,5 +44,10 @@ namespace BUS.Services
             var location = locationRepository.Find(predicate);
             return location.FirstOrDefault() == null ? false : true;
         }
+
+        public IEnumerable<Location> searchName(string text)
+        {
+            return locationRepository.GetAll().Where(x => x.LocationName.Contains(text)).ToList();
+        }
     }
 }

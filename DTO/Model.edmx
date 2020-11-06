@@ -24,8 +24,8 @@
           </Key>
           <Property Name="ExpenseId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Value" Type="float" Nullable="false" />
-          <Property Name="ExpenseTypeId" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="GITId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ExpenseTypeId" Type="int" Nullable="false" />
+          <Property Name="GITId" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="ExpenseType">
           <Key>
@@ -40,8 +40,8 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="CustomerId" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="GITId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CustomerId" Type="int" Nullable="false" />
+          <Property Name="GITId" Type="int" Nullable="false" />
           <Property Name="Note" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="GroupInclusiveTour">
@@ -51,7 +51,7 @@
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="GITId" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="GITName" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="TourId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TourId" Type="int" Nullable="false" />
           <Property Name="StartDate" Type="datetime" Nullable="false" />
           <Property Name="EndDate" Type="datetime" Nullable="false" />
         </EntityType>
@@ -73,7 +73,7 @@
           <Property Name="TourFeature" Type="nvarchar" MaxLength="50" />
           <Property Name="TourDep" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="TourDes" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="TourTypeId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TourTypeId" Type="int" Nullable="false" />
           <Property Name="TourPriceId" Type="int" />
         </EntityType>
         <EntityType Name="TourDetail">
@@ -81,8 +81,8 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="TourId" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="LocationId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TourId" Type="int" Nullable="false" />
+          <Property Name="LocationId" Type="int" Nullable="false" />
           <Property Name="OrderNumber" Type="tinyint" Nullable="false" />
         </EntityType>
         <EntityType Name="TourGuide">
@@ -103,8 +103,8 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="TourGuideId" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="GITId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TourGuideId" Type="int" Nullable="false" />
+          <Property Name="GITId" Type="int" Nullable="false" />
           <Property Name="Duty" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TourPrice">
@@ -124,21 +124,66 @@
           <Property Name="TourTypeId" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="TourTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_Expense_ExpenseType' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_Expense_ExpenseType" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_Expense_GIT' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_Expense_GIT" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_GIT_Tour' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_GIT_Tour" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_GITDetail_Customer' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_GITDetail_Customer" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_GITDetail_GITId' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_GITDetail_GITId" />-->
+        <Association Name="FK_Expense_ExpenseType">
+          <End Role="ExpenseType" Type="Self.ExpenseType" Multiplicity="1" />
+          <End Role="Expense" Type="Self.Expense" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ExpenseType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Expense">
+              <PropertyRef Name="ExpenseTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Expense_GIT">
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="1" />
+          <End Role="Expense" Type="Self.Expense" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupInclusiveTour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Expense">
+              <PropertyRef Name="GITId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GIT_Tour">
+          <End Role="Tour" Type="Self.Tour" Multiplicity="1" />
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GroupInclusiveTour">
+              <PropertyRef Name="TourId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GITDetail_Customer">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+          <End Role="GITDetail" Type="Self.GITDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GITDetail">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GITDetail_GITId">
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="1" />
+          <End Role="GITDetail" Type="Self.GITDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupInclusiveTour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GITDetail">
+              <PropertyRef Name="GITId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Tour_TourPrice">
           <End Role="TourPrice" Type="Self.TourPrice" Multiplicity="0..1" />
           <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
@@ -151,21 +196,66 @@ warning 6035: The relationship 'FK_GITDetail_GITId' has columns that are not par
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_Tour_TourType' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_Tour_TourType" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_TourDetail_Location' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_TourDetail_Location" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_TourDetail_Tour' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_TourDetail_Tour" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_TourGuideWithGIT_GIT' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_TourGuideWithGIT_GIT" />-->
-        <!--Errors Found During Generation:
-warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
-        <Association Name="FK_TourGuideWithGIT_TourGuide" />-->
+        <Association Name="FK_Tour_TourType">
+          <End Role="TourType" Type="Self.TourType" Multiplicity="1" />
+          <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TourType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tour">
+              <PropertyRef Name="TourTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDetail_Location">
+          <End Role="Location" Type="Self.Location" Multiplicity="1" />
+          <End Role="TourDetail" Type="Self.TourDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Location">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourDetail">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDetail_Tour">
+          <End Role="Tour" Type="Self.Tour" Multiplicity="1" />
+          <End Role="TourDetail" Type="Self.TourDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourDetail">
+              <PropertyRef Name="TourId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourGuideWithGIT_GIT">
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="1" />
+          <End Role="TourGuideWithGIT" Type="Self.TourGuideWithGIT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupInclusiveTour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourGuideWithGIT">
+              <PropertyRef Name="GITId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourGuideWithGIT_TourGuide">
+          <End Role="TourGuide" Type="Self.TourGuide" Multiplicity="1" />
+          <End Role="TourGuideWithGIT" Type="Self.TourGuideWithGIT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TourGuide">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourGuideWithGIT">
+              <PropertyRef Name="TourGuideId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="TourManagementModelStoreContainer">
           <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Expense" EntityType="Self.Expense" Schema="dbo" store:Type="Tables" />
@@ -179,9 +269,49 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <EntitySet Name="TourGuideWithGIT" EntityType="Self.TourGuideWithGIT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TourPrice" EntityType="Self.TourPrice" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TourType" EntityType="Self.TourType" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Expense_ExpenseType" Association="Self.FK_Expense_ExpenseType">
+            <End Role="ExpenseType" EntitySet="ExpenseType" />
+            <End Role="Expense" EntitySet="Expense" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Expense_GIT" Association="Self.FK_Expense_GIT">
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTour" />
+            <End Role="Expense" EntitySet="Expense" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GIT_Tour" Association="Self.FK_GIT_Tour">
+            <End Role="Tour" EntitySet="Tour" />
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTour" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GITDetail_Customer" Association="Self.FK_GITDetail_Customer">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="GITDetail" EntitySet="GITDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GITDetail_GITId" Association="Self.FK_GITDetail_GITId">
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTour" />
+            <End Role="GITDetail" EntitySet="GITDetail" />
+          </AssociationSet>
           <AssociationSet Name="FK_Tour_TourPrice" Association="Self.FK_Tour_TourPrice">
             <End Role="TourPrice" EntitySet="TourPrice" />
             <End Role="Tour" EntitySet="Tour" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tour_TourType" Association="Self.FK_Tour_TourType">
+            <End Role="TourType" EntitySet="TourType" />
+            <End Role="Tour" EntitySet="Tour" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDetail_Location" Association="Self.FK_TourDetail_Location">
+            <End Role="Location" EntitySet="Location" />
+            <End Role="TourDetail" EntitySet="TourDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDetail_Tour" Association="Self.FK_TourDetail_Tour">
+            <End Role="Tour" EntitySet="Tour" />
+            <End Role="TourDetail" EntitySet="TourDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourGuideWithGIT_GIT" Association="Self.FK_TourGuideWithGIT_GIT">
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTour" />
+            <End Role="TourGuideWithGIT" EntitySet="TourGuideWithGIT" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourGuideWithGIT_TourGuide" Association="Self.FK_TourGuideWithGIT_TourGuide">
+            <End Role="TourGuide" EntitySet="TourGuide" />
+            <End Role="TourGuideWithGIT" EntitySet="TourGuideWithGIT" />
           </AssociationSet>
         </EntityContainer>
       </Schema>
@@ -201,6 +331,7 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="Birthday" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="PhoneNumber" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
           <Property Name="ICNumber" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="GITDetails" Relationship="Self.FK_GITDetail_Customer" FromRole="Customer" ToRole="GITDetail" />
         </EntityType>
         <EntityType Name="Expense">
           <Key>
@@ -208,8 +339,10 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           </Key>
           <Property Name="ExpenseId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Value" Type="Double" Nullable="false" />
-          <Property Name="ExpenseTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="GITId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ExpenseTypeId" Type="Int32" Nullable="false" />
+          <Property Name="GITId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="ExpenseType" Relationship="Self.FK_Expense_ExpenseType" FromRole="Expense" ToRole="ExpenseType" />
+          <NavigationProperty Name="GroupInclusiveTour" Relationship="Self.FK_Expense_GIT" FromRole="Expense" ToRole="GroupInclusiveTour" />
         </EntityType>
         <EntityType Name="ExpenseType">
           <Key>
@@ -218,15 +351,18 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="ExpenseTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="ExpenseTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Expenses" Relationship="Self.FK_Expense_ExpenseType" FromRole="ExpenseType" ToRole="Expense" />
         </EntityType>
         <EntityType Name="GITDetail">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CustomerId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="GITId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CustomerId" Type="Int32" Nullable="false" />
+          <Property Name="GITId" Type="Int32" Nullable="false" />
           <Property Name="Note" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Customer" Relationship="Self.FK_GITDetail_Customer" FromRole="GITDetail" ToRole="Customer" />
+          <NavigationProperty Name="GroupInclusiveTour" Relationship="Self.FK_GITDetail_GITId" FromRole="GITDetail" ToRole="GroupInclusiveTour" />
         </EntityType>
         <EntityType Name="GroupInclusiveTour">
           <Key>
@@ -235,9 +371,13 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="GITId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="GITName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TourId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TourId" Type="Int32" Nullable="false" />
           <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Expenses" Relationship="Self.FK_Expense_GIT" FromRole="GroupInclusiveTour" ToRole="Expense" />
+          <NavigationProperty Name="GITDetails" Relationship="Self.FK_GITDetail_GITId" FromRole="GroupInclusiveTour" ToRole="GITDetail" />
+          <NavigationProperty Name="Tour" Relationship="Self.FK_GIT_Tour" FromRole="GroupInclusiveTour" ToRole="Tour" />
+          <NavigationProperty Name="TourGuideWithGITs" Relationship="Self.FK_TourGuideWithGIT_GIT" FromRole="GroupInclusiveTour" ToRole="TourGuideWithGIT" />
         </EntityType>
         <EntityType Name="Location">
           <Key>
@@ -246,6 +386,7 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="LocationId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="LocationName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TourDetails" Relationship="Self.FK_TourDetail_Location" FromRole="Location" ToRole="TourDetail" />
         </EntityType>
         <EntityType Name="Tour">
           <Key>
@@ -257,18 +398,23 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="TourFeature" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="TourDep" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TourDes" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TourTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TourTypeId" Type="Int32" Nullable="false" />
           <Property Name="TourPriceId" Type="Int32" />
+          <NavigationProperty Name="GroupInclusiveTours" Relationship="Self.FK_GIT_Tour" FromRole="Tour" ToRole="GroupInclusiveTour" />
           <NavigationProperty Name="TourPrice" Relationship="Self.FK_Tour_TourPrice" FromRole="Tour" ToRole="TourPrice" />
+          <NavigationProperty Name="TourType" Relationship="Self.FK_Tour_TourType" FromRole="Tour" ToRole="TourType" />
+          <NavigationProperty Name="TourDetails" Relationship="Self.FK_TourDetail_Tour" FromRole="Tour" ToRole="TourDetail" />
         </EntityType>
         <EntityType Name="TourDetail">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TourId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="LocationId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TourId" Type="Int32" Nullable="false" />
+          <Property Name="LocationId" Type="Int32" Nullable="false" />
           <Property Name="OrderNumber" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="Location" Relationship="Self.FK_TourDetail_Location" FromRole="TourDetail" ToRole="Location" />
+          <NavigationProperty Name="Tour" Relationship="Self.FK_TourDetail_Tour" FromRole="TourDetail" ToRole="Tour" />
         </EntityType>
         <EntityType Name="TourGuide">
           <Key>
@@ -282,15 +428,18 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="Birthday" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="ICNumber" Type="String" MaxLength="12" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="PhoneNumber" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="TourGuideWithGITs" Relationship="Self.FK_TourGuideWithGIT_TourGuide" FromRole="TourGuide" ToRole="TourGuideWithGIT" />
         </EntityType>
         <EntityType Name="TourGuideWithGIT">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TourGuideId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="GITId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TourGuideId" Type="Int32" Nullable="false" />
+          <Property Name="GITId" Type="Int32" Nullable="false" />
           <Property Name="Duty" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="GroupInclusiveTour" Relationship="Self.FK_TourGuideWithGIT_GIT" FromRole="TourGuideWithGIT" ToRole="GroupInclusiveTour" />
+          <NavigationProperty Name="TourGuide" Relationship="Self.FK_TourGuideWithGIT_TourGuide" FromRole="TourGuideWithGIT" ToRole="TourGuide" />
         </EntityType>
         <EntityType Name="TourPrice">
           <Key>
@@ -309,7 +458,92 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="TourTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="TourTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Tours" Relationship="Self.FK_Tour_TourType" FromRole="TourType" ToRole="Tour" />
         </EntityType>
+        <Association Name="FK_GITDetail_Customer">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+          <End Role="GITDetail" Type="Self.GITDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GITDetail">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Expense_ExpenseType">
+          <End Role="ExpenseType" Type="Self.ExpenseType" Multiplicity="1" />
+          <End Role="Expense" Type="Self.Expense" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ExpenseType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Expense">
+              <PropertyRef Name="ExpenseTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Expense_GIT">
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="1" />
+          <End Role="Expense" Type="Self.Expense" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupInclusiveTour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Expense">
+              <PropertyRef Name="GITId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GITDetail_GITId">
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="1" />
+          <End Role="GITDetail" Type="Self.GITDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupInclusiveTour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GITDetail">
+              <PropertyRef Name="GITId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_GIT_Tour">
+          <End Role="Tour" Type="Self.Tour" Multiplicity="1" />
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GroupInclusiveTour">
+              <PropertyRef Name="TourId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourGuideWithGIT_GIT">
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="1" />
+          <End Role="TourGuideWithGIT" Type="Self.TourGuideWithGIT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GroupInclusiveTour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourGuideWithGIT">
+              <PropertyRef Name="GITId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDetail_Location">
+          <End Role="Location" Type="Self.Location" Multiplicity="1" />
+          <End Role="TourDetail" Type="Self.TourDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Location">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourDetail">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Tour_TourPrice">
           <End Role="TourPrice" Type="Self.TourPrice" Multiplicity="0..1" />
           <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
@@ -319,6 +553,42 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
             </Principal>
             <Dependent Role="Tour">
               <PropertyRef Name="TourPriceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tour_TourType">
+          <End Role="TourType" Type="Self.TourType" Multiplicity="1" />
+          <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TourType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tour">
+              <PropertyRef Name="TourTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourDetail_Tour">
+          <End Role="Tour" Type="Self.Tour" Multiplicity="1" />
+          <End Role="TourDetail" Type="Self.TourDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tour">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourDetail">
+              <PropertyRef Name="TourId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TourGuideWithGIT_TourGuide">
+          <End Role="TourGuide" Type="Self.TourGuide" Multiplicity="1" />
+          <End Role="TourGuideWithGIT" Type="Self.TourGuideWithGIT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TourGuide">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TourGuideWithGIT">
+              <PropertyRef Name="TourGuideId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -335,9 +605,49 @@ warning 6035: The relationship 'FK_TourGuideWithGIT_TourGuide' has columns that 
           <EntitySet Name="TourGuideWithGITs" EntityType="Self.TourGuideWithGIT" />
           <EntitySet Name="TourPrices" EntityType="Self.TourPrice" />
           <EntitySet Name="TourTypes" EntityType="Self.TourType" />
+          <AssociationSet Name="FK_GITDetail_Customer" Association="Self.FK_GITDetail_Customer">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="GITDetail" EntitySet="GITDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Expense_ExpenseType" Association="Self.FK_Expense_ExpenseType">
+            <End Role="ExpenseType" EntitySet="ExpenseTypes" />
+            <End Role="Expense" EntitySet="Expenses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Expense_GIT" Association="Self.FK_Expense_GIT">
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTours" />
+            <End Role="Expense" EntitySet="Expenses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GITDetail_GITId" Association="Self.FK_GITDetail_GITId">
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTours" />
+            <End Role="GITDetail" EntitySet="GITDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GIT_Tour" Association="Self.FK_GIT_Tour">
+            <End Role="Tour" EntitySet="Tours" />
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTours" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourGuideWithGIT_GIT" Association="Self.FK_TourGuideWithGIT_GIT">
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTours" />
+            <End Role="TourGuideWithGIT" EntitySet="TourGuideWithGITs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDetail_Location" Association="Self.FK_TourDetail_Location">
+            <End Role="Location" EntitySet="Locations" />
+            <End Role="TourDetail" EntitySet="TourDetails" />
+          </AssociationSet>
           <AssociationSet Name="FK_Tour_TourPrice" Association="Self.FK_Tour_TourPrice">
             <End Role="TourPrice" EntitySet="TourPrices" />
             <End Role="Tour" EntitySet="Tours" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tour_TourType" Association="Self.FK_Tour_TourType">
+            <End Role="TourType" EntitySet="TourTypes" />
+            <End Role="Tour" EntitySet="Tours" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourDetail_Tour" Association="Self.FK_TourDetail_Tour">
+            <End Role="Tour" EntitySet="Tours" />
+            <End Role="TourDetail" EntitySet="TourDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TourGuideWithGIT_TourGuide" Association="Self.FK_TourGuideWithGIT_TourGuide">
+            <End Role="TourGuide" EntitySet="TourGuides" />
+            <End Role="TourGuideWithGIT" EntitySet="TourGuideWithGITs" />
           </AssociationSet>
         </EntityContainer>
       </Schema>
