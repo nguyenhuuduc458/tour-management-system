@@ -47,7 +47,9 @@ namespace BUS.Services
 
         public IEnumerable<Location> searchName(string text)
         {
-            return locationRepository.GetAll().Where(x => x.LocationName.Contains(text)).ToList();
+            return locationRepository.GetAll()
+                                     .Where(x => x.LocationName.ToLower().Contains(text.ToLower()))
+                                     .ToList();
         }
     }
 }

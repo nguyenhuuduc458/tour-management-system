@@ -45,7 +45,8 @@ namespace BUS.Services
         public object searchName(string request)
         {
             return tourRepository.getModel()
-                                 .Where(x => x.TourName.Contains(request) || x.TourId.Contains(request));
+                                 .Where(x => x.TourName.ToLower().Contains(request.ToLower()) 
+                                 || x.TourId.ToLower().Contains(request.ToLower()));
         }
     }
 }

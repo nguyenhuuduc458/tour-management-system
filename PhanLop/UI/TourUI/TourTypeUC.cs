@@ -12,6 +12,7 @@ using BUS.Services;
 using DTO.Models;
 using System.Text.RegularExpressions;
 using System.Globalization;
+using Utils;
 
 namespace PhanLop.UI.TourUI
 {
@@ -19,7 +20,12 @@ namespace PhanLop.UI.TourUI
     {
         //Services
         private TourTypeServices tourTypeServices = TourTypeServices.getInstance();
-        
+
+        #region CUSTOM VARIABLESS
+        private string tourTypeId;
+        private string tourTypeName;
+        #endregion
+
         public TourTypeUC()
         {
             InitializeComponent();
@@ -40,9 +46,11 @@ namespace PhanLop.UI.TourUI
         private void dtgTourType_CurrentCellChanged(object sender, EventArgs e)
         {
             TourType tourType = bdsTourType.Current as TourType;
-
-            txtTourTypeId.Text = tourType.TourTypeId;
-            txtTourTypeName.Text = tourType.TourTypeName;
+            if(tourType != null)
+            {
+                txtTourTypeId.Text = tourType.TourTypeId;
+                txtTourTypeName.Text = tourType.TourTypeName;
+            }
         }
 
         private void btnClearTourType_Click(object sender, EventArgs e)
@@ -52,42 +60,6 @@ namespace PhanLop.UI.TourUI
             
             txtTourTypeId.Focus();   
         }
-
-        //private bool checkTextBoxForTour()
-        //{
-        //    if (String.IsNullOrEmpty(txtTourTypeId.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập mã tour");
-        //        txtTourTypeId.Focus();
-        //        return false;
-        //    }
-        //    else if (String.IsNullOrEmpty(txtTourName.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập tên tour");
-        //        txtTourName.Focus();
-        //        return false;
-        //    }
-        //    else if (String.IsNullOrEmpty(txtTourFeature.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập đặc điểm tour");
-        //        txtTourFeature.Focus();
-        //        return false;
-        //    }
-        //    else if (String.IsNullOrEmpty(txtTourDep.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập điểm khởi hành");
-        //        txtTourDep.Focus();
-        //        return false;
-        //    }
-        //    else if (String.IsNullOrEmpty(txtTourDes.Text))
-        //    {
-        //        MessageBox.Show("Vui lòng nhập điểm đến");
-        //        txtTourDes.Focus();
-        //        return false;
-        //    }
-
-        //    return true;
-        //}
 
         private void cbTourShow_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -101,13 +73,61 @@ namespace PhanLop.UI.TourUI
 
         private void btnInsertTourType_Click(object sender, EventArgs e)
         {
+            if (validateInput())
+            {
+                TourType t = new TourType();
+                t.TourTypeId = txtTourTypeId.Text;
+                t.TourTypeName = txtTourTypeName.Text;
 
+                tourTypeServices.Insert(t);
+                MessageBox.Show("Thêm thành công!");
+
+                // reset
+                bdsTourType.DataSource = tourTypeServices.GetAll();
+                dtgTourType.Refresh();
+            }
         }
 
         private void btnUpdateTourType_Click(object sender, EventArgs e)
         {
+            if (validateInput())
+            {
+                TourType t = bdsTourType.Current as TourType;
+                t.TourTypeId = txtTourTypeId.Text;
+                t.TourTypeName = txtTourTypeName.Text;
 
+                tourTypeServices.Update(t);
+                MessageBox.Show("Sửa thành công!");
+
+                bdsTourType.DataSource = tourTypeServices.GetAll();
+                dtgTourType.Refresh();
+            }
         }
 
+        private bool validateInput()
+        {
+            tourTypeId = txtTourTypeId.Text;
+            tourTypeName = txtTourTypeName.Text;
+
+            if (String.IsNullOrEmpty(tourTypeId) || String.IsNullOrEmpty(tourTypeName))
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ thông tin.");
+                return false;
+            }
+            else if (!InputChecker.isWord(tourTypeName))
+            {
+                MessageBox.Show("Tên loại tour không hợp lệ.");
+                txtTourTypeId.Focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        private void txtSearchTourType_OnValueChanged(object sender, EventArgs e)
+        {
+            bdsTourType.DataSource = tourTypeServices.searchName(txtSearchTourType.Text);
+            dtgTourType.Refresh();
+        }
     }
 }

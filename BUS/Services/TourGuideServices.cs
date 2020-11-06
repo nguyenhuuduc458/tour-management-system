@@ -40,7 +40,12 @@ namespace BUS.Services
 
         public List<TourGuide> search(String request)
         {
-            return TourGuideRepository.GetAll().Where(x => (x.TourGuideId.Contains(request) || x.LastName.Contains(request) || x.FirstName.Contains(request))).ToList();
+            return TourGuideRepository.GetAll()
+                                      .Where(x => (x.TourGuideId.ToLower().Contains(request.ToLower()) 
+                                      || x.LastName.ToLower().Contains(request.ToLower())
+                                      || x.FirstName.ToLower().Contains(request.ToLower())))
+                                      .ToList();
         }
+
     }
 }

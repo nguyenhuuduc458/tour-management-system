@@ -75,27 +75,30 @@
             this.cardTourTypeInfo.Controls.Add(this.lblTourTypeName);
             this.cardTourTypeInfo.Controls.Add(this.lblTourTypeId);
             this.cardTourTypeInfo.LeftSahddow = false;
-            this.cardTourTypeInfo.Location = new System.Drawing.Point(310, 25);
+            this.cardTourTypeInfo.Location = new System.Drawing.Point(413, 31);
+            this.cardTourTypeInfo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cardTourTypeInfo.Name = "cardTourTypeInfo";
             this.cardTourTypeInfo.RightSahddow = true;
             this.cardTourTypeInfo.ShadowDepth = 20;
-            this.cardTourTypeInfo.Size = new System.Drawing.Size(647, 86);
+            this.cardTourTypeInfo.Size = new System.Drawing.Size(863, 106);
             this.cardTourTypeInfo.TabIndex = 0;
             // 
             // txtTourTypeName
             // 
             this.txtTourTypeName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTourTypeName.Location = new System.Drawing.Point(270, 36);
+            this.txtTourTypeName.Location = new System.Drawing.Point(360, 44);
+            this.txtTourTypeName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtTourTypeName.Name = "txtTourTypeName";
-            this.txtTourTypeName.Size = new System.Drawing.Size(300, 24);
+            this.txtTourTypeName.Size = new System.Drawing.Size(399, 29);
             this.txtTourTypeName.TabIndex = 27;
             // 
             // txtTourTypeId
             // 
             this.txtTourTypeId.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTourTypeId.Location = new System.Drawing.Point(92, 36);
+            this.txtTourTypeId.Location = new System.Drawing.Point(123, 44);
+            this.txtTourTypeId.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtTourTypeId.Name = "txtTourTypeId";
-            this.txtTourTypeId.Size = new System.Drawing.Size(146, 24);
+            this.txtTourTypeId.Size = new System.Drawing.Size(193, 29);
             this.txtTourTypeId.TabIndex = 26;
             // 
             // lblTourTypeName
@@ -104,9 +107,10 @@
             this.lblTourTypeName.BackColor = System.Drawing.Color.Transparent;
             this.lblTourTypeName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTourTypeName.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblTourTypeName.Location = new System.Drawing.Point(267, 20);
+            this.lblTourTypeName.Location = new System.Drawing.Point(356, 25);
+            this.lblTourTypeName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTourTypeName.Name = "lblTourTypeName";
-            this.lblTourTypeName.Size = new System.Drawing.Size(88, 13);
+            this.lblTourTypeName.Size = new System.Drawing.Size(111, 17);
             this.lblTourTypeName.TabIndex = 21;
             this.lblTourTypeName.Text = "Hình thức tour";
             this.lblTourTypeName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -117,9 +121,10 @@
             this.lblTourTypeId.BackColor = System.Drawing.Color.Transparent;
             this.lblTourTypeId.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTourTypeId.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblTourTypeId.Location = new System.Drawing.Point(89, 20);
+            this.lblTourTypeId.Location = new System.Drawing.Point(119, 25);
+            this.lblTourTypeId.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTourTypeId.Name = "lblTourTypeId";
-            this.lblTourTypeId.Size = new System.Drawing.Size(74, 13);
+            this.lblTourTypeId.Size = new System.Drawing.Size(94, 17);
             this.lblTourTypeId.TabIndex = 2;
             this.lblTourTypeId.Text = "Mã loại tour";
             this.lblTourTypeId.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -132,9 +137,10 @@
             // 
             this.lblTourTypeInfo.AutoSize = true;
             this.lblTourTypeInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblTourTypeInfo.Location = new System.Drawing.Point(307, 9);
+            this.lblTourTypeInfo.Location = new System.Drawing.Point(409, 11);
+            this.lblTourTypeInfo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTourTypeInfo.Name = "lblTourTypeInfo";
-            this.lblTourTypeInfo.Size = new System.Drawing.Size(111, 13);
+            this.lblTourTypeInfo.Size = new System.Drawing.Size(142, 17);
             this.lblTourTypeInfo.TabIndex = 1;
             this.lblTourTypeInfo.Text = "Thông tin loại tour";
             this.lblTourTypeInfo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -157,10 +163,10 @@
             this.btnInsertTourType.IdleFillColor = System.Drawing.Color.White;
             this.btnInsertTourType.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsertTourType.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnInsertTourType.Location = new System.Drawing.Point(6, 3);
-            this.btnInsertTourType.Margin = new System.Windows.Forms.Padding(4);
+            this.btnInsertTourType.Location = new System.Drawing.Point(8, 4);
+            this.btnInsertTourType.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.btnInsertTourType.Name = "btnInsertTourType";
-            this.btnInsertTourType.Size = new System.Drawing.Size(87, 46);
+            this.btnInsertTourType.Size = new System.Drawing.Size(116, 57);
             this.btnInsertTourType.TabIndex = 4;
             this.btnInsertTourType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnInsertTourType.Click += new System.EventHandler(this.btnInsertTourType_Click);
@@ -183,10 +189,10 @@
             this.btnUpdateTourType.IdleFillColor = System.Drawing.Color.White;
             this.btnUpdateTourType.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnUpdateTourType.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnUpdateTourType.Location = new System.Drawing.Point(99, 3);
-            this.btnUpdateTourType.Margin = new System.Windows.Forms.Padding(4);
+            this.btnUpdateTourType.Location = new System.Drawing.Point(132, 4);
+            this.btnUpdateTourType.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.btnUpdateTourType.Name = "btnUpdateTourType";
-            this.btnUpdateTourType.Size = new System.Drawing.Size(103, 46);
+            this.btnUpdateTourType.Size = new System.Drawing.Size(137, 57);
             this.btnUpdateTourType.TabIndex = 5;
             this.btnUpdateTourType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnUpdateTourType.Click += new System.EventHandler(this.btnUpdateTourType_Click);
@@ -209,10 +215,10 @@
             this.btnClearTourType.IdleFillColor = System.Drawing.Color.White;
             this.btnClearTourType.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnClearTourType.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnClearTourType.Location = new System.Drawing.Point(208, 3);
-            this.btnClearTourType.Margin = new System.Windows.Forms.Padding(4);
+            this.btnClearTourType.Location = new System.Drawing.Point(277, 4);
+            this.btnClearTourType.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.btnClearTourType.Name = "btnClearTourType";
-            this.btnClearTourType.Size = new System.Drawing.Size(87, 46);
+            this.btnClearTourType.Size = new System.Drawing.Size(116, 57);
             this.btnClearTourType.TabIndex = 6;
             this.btnClearTourType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnClearTourType.Click += new System.EventHandler(this.btnClearTourType_Click);
@@ -240,14 +246,14 @@
             this.btnDeleteTourType.IconVisible = true;
             this.btnDeleteTourType.IconZoom = 90D;
             this.btnDeleteTourType.IsTab = false;
-            this.btnDeleteTourType.Location = new System.Drawing.Point(301, 8);
-            this.btnDeleteTourType.Margin = new System.Windows.Forms.Padding(4);
+            this.btnDeleteTourType.Location = new System.Drawing.Point(401, 10);
+            this.btnDeleteTourType.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.btnDeleteTourType.Name = "btnDeleteTourType";
             this.btnDeleteTourType.Normalcolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.btnDeleteTourType.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(80)))), ((int)(((byte)(92)))));
             this.btnDeleteTourType.OnHoverTextColor = System.Drawing.Color.White;
             this.btnDeleteTourType.selected = false;
-            this.btnDeleteTourType.Size = new System.Drawing.Size(87, 36);
+            this.btnDeleteTourType.Size = new System.Drawing.Size(116, 44);
             this.btnDeleteTourType.TabIndex = 7;
             this.btnDeleteTourType.Text = "Xóa";
             this.btnDeleteTourType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -260,18 +266,20 @@
             this.buttonPanelTour.Controls.Add(this.btnDeleteTourType);
             this.buttonPanelTour.Controls.Add(this.btnUpdateTourType);
             this.buttonPanelTour.Controls.Add(this.btnClearTourType);
-            this.buttonPanelTour.Location = new System.Drawing.Point(444, 119);
+            this.buttonPanelTour.Location = new System.Drawing.Point(592, 146);
+            this.buttonPanelTour.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.buttonPanelTour.Name = "buttonPanelTour";
-            this.buttonPanelTour.Size = new System.Drawing.Size(393, 50);
+            this.buttonPanelTour.Size = new System.Drawing.Size(524, 62);
             this.buttonPanelTour.TabIndex = 8;
             // 
             // searchTourPanel
             // 
             this.searchTourPanel.Controls.Add(this.lblSearchTourType);
             this.searchTourPanel.Controls.Add(this.txtSearchTourType);
-            this.searchTourPanel.Location = new System.Drawing.Point(296, 523);
+            this.searchTourPanel.Location = new System.Drawing.Point(395, 644);
+            this.searchTourPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.searchTourPanel.Name = "searchTourPanel";
-            this.searchTourPanel.Size = new System.Drawing.Size(232, 37);
+            this.searchTourPanel.Size = new System.Drawing.Size(309, 46);
             this.searchTourPanel.TabIndex = 9;
             // 
             // lblSearchTourType
@@ -280,9 +288,10 @@
             this.lblSearchTourType.BackColor = System.Drawing.Color.Transparent;
             this.lblSearchTourType.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblSearchTourType.ForeColor = System.Drawing.Color.Black;
-            this.lblSearchTourType.Location = new System.Drawing.Point(10, 11);
+            this.lblSearchTourType.Location = new System.Drawing.Point(13, 14);
+            this.lblSearchTourType.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSearchTourType.Name = "lblSearchTourType";
-            this.lblSearchTourType.Size = new System.Drawing.Size(57, 13);
+            this.lblSearchTourType.Size = new System.Drawing.Size(72, 17);
             this.lblSearchTourType.TabIndex = 20;
             this.lblSearchTourType.Text = "Tìm kiếm";
             this.lblSearchTourType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -299,21 +308,23 @@
             this.txtSearchTourType.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSearchTourType.ForeColor = System.Drawing.Color.Black;
             this.txtSearchTourType.isPassword = false;
-            this.txtSearchTourType.Location = new System.Drawing.Point(72, 5);
-            this.txtSearchTourType.Margin = new System.Windows.Forms.Padding(4);
+            this.txtSearchTourType.Location = new System.Drawing.Point(96, 6);
+            this.txtSearchTourType.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.txtSearchTourType.MaxLength = 32767;
             this.txtSearchTourType.Name = "txtSearchTourType";
-            this.txtSearchTourType.Size = new System.Drawing.Size(148, 24);
+            this.txtSearchTourType.Size = new System.Drawing.Size(197, 30);
             this.txtSearchTourType.TabIndex = 19;
             this.txtSearchTourType.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.txtSearchTourType.OnValueChanged += new System.EventHandler(this.txtSearchTourType_OnValueChanged);
             // 
             // panel1
             // 
             this.panel1.Controls.Add(this.lblTourShow);
             this.panel1.Controls.Add(this.cbTourShow);
-            this.panel1.Location = new System.Drawing.Point(831, 523);
+            this.panel1.Location = new System.Drawing.Point(1108, 644);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(135, 37);
+            this.panel1.Size = new System.Drawing.Size(180, 46);
             this.panel1.TabIndex = 10;
             // 
             // lblTourShow
@@ -322,9 +333,10 @@
             this.lblTourShow.BackColor = System.Drawing.Color.Transparent;
             this.lblTourShow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTourShow.ForeColor = System.Drawing.Color.Black;
-            this.lblTourShow.Location = new System.Drawing.Point(7, 11);
+            this.lblTourShow.Location = new System.Drawing.Point(9, 14);
+            this.lblTourShow.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTourShow.Name = "lblTourShow";
-            this.lblTourShow.Size = new System.Drawing.Size(51, 13);
+            this.lblTourShow.Size = new System.Drawing.Size(64, 17);
             this.lblTourShow.TabIndex = 24;
             this.lblTourShow.Text = "Hiển thị";
             this.lblTourShow.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -332,7 +344,7 @@
             // cbTourShow
             // 
             this.cbTourShow.FormattingEnabled = true;
-            this.cbTourShow.ItemHeight = 23;
+            this.cbTourShow.ItemHeight = 24;
             this.cbTourShow.Items.AddRange(new object[] {
             "5",
             "10",
@@ -344,9 +356,10 @@
             "40",
             "45",
             "50"});
-            this.cbTourShow.Location = new System.Drawing.Point(66, 3);
+            this.cbTourShow.Location = new System.Drawing.Point(88, 4);
+            this.cbTourShow.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbTourShow.Name = "cbTourShow";
-            this.cbTourShow.Size = new System.Drawing.Size(61, 29);
+            this.cbTourShow.Size = new System.Drawing.Size(80, 30);
             this.cbTourShow.TabIndex = 25;
             this.cbTourShow.UseSelectable = true;
             this.cbTourShow.SelectedIndexChanged += new System.EventHandler(this.cbTourShow_SelectedIndexChanged);
@@ -355,9 +368,10 @@
             // 
             this.lblTourTypeList.AutoSize = true;
             this.lblTourTypeList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblTourTypeList.Location = new System.Drawing.Point(307, 191);
+            this.lblTourTypeList.Location = new System.Drawing.Point(409, 235);
+            this.lblTourTypeList.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTourTypeList.Name = "lblTourTypeList";
-            this.lblTourTypeList.Size = new System.Drawing.Size(143, 13);
+            this.lblTourTypeList.Size = new System.Drawing.Size(180, 17);
             this.lblTourTypeList.TabIndex = 12;
             this.lblTourTypeList.Text = "Danh sách các loại tour";
             this.lblTourTypeList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -396,7 +410,8 @@
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dtgTourType.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtgTourType.EnableHeadersVisualStyles = false;
-            this.dtgTourType.Location = new System.Drawing.Point(310, 207);
+            this.dtgTourType.Location = new System.Drawing.Point(413, 255);
+            this.dtgTourType.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dtgTourType.Name = "dtgTourType";
             this.dtgTourType.ReadOnly = true;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -411,7 +426,7 @@
             this.dtgTourType.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgTourType.RowTemplate.Height = 25;
             this.dtgTourType.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgTourType.Size = new System.Drawing.Size(647, 310);
+            this.dtgTourType.Size = new System.Drawing.Size(863, 382);
             this.dtgTourType.TabIndex = 11;
             this.dtgTourType.CurrentCellChanged += new System.EventHandler(this.dtgTourType_CurrentCellChanged);
             // 
@@ -438,7 +453,7 @@
             // 
             // TourTypeUC
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.lblTourTypeList);
             this.Controls.Add(this.dtgTourType);
@@ -447,8 +462,9 @@
             this.Controls.Add(this.buttonPanelTour);
             this.Controls.Add(this.lblTourTypeInfo);
             this.Controls.Add(this.cardTourTypeInfo);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "TourTypeUC";
-            this.Size = new System.Drawing.Size(1320, 635);
+            this.Size = new System.Drawing.Size(1760, 782);
             this.Load += new System.EventHandler(this.TourTypeUC_Load);
             this.cardTourTypeInfo.ResumeLayout(false);
             this.cardTourTypeInfo.PerformLayout();

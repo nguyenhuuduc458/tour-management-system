@@ -19,7 +19,12 @@ namespace PhanLop.UI.ExpenseUI
     {
         //Services
         ExpenseTypeServices expenseTypeServices = ExpenseTypeServices.getInstance();
-        
+
+        #region CUSTOM VARIABLES
+        string expenseTypeId;
+        string expenseTypeName;
+        #endregion
+
 
         public ExpenseTypeUC()
         {
@@ -43,26 +48,32 @@ namespace PhanLop.UI.ExpenseUI
 
         private void btnInsertExpenseType_Click(object sender, EventArgs e)
         {
-            ExpenseType et = new ExpenseType();
-            et.ExpenseTypeId = txtExpenseTypeId.Text;
-            et.ExpenseTypeName = txtExpenseTypeName.Text;
-            expenseTypeServices.Insert(et);
-            MessageBox.Show("Thêm loại chi phí thành công");
+            if(validInput())
+            {
+                ExpenseType et = new ExpenseType();
+                et.ExpenseTypeId = txtExpenseTypeId.Text;
+                et.ExpenseTypeName = txtExpenseTypeName.Text;
+                expenseTypeServices.Insert(et);
+                MessageBox.Show("Thêm loại chi phí thành công");
 
-            bdsExpenseType.DataSource = expenseTypeServices.GetAll();
-            dtgExpenseType.Refresh();
+                bdsExpenseType.DataSource = expenseTypeServices.GetAll();
+                dtgExpenseType.Refresh();
+            }
         }
 
         private void btnUpdateExpenseType_Click(object sender, EventArgs e)
         {
-            ExpenseType et = bdsExpenseType.Current as ExpenseType;
-            et.ExpenseTypeId = txtExpenseTypeId.Text;
-            et.ExpenseTypeName = txtExpenseTypeName.Text;
-            expenseTypeServices.Update(et);
-            MessageBox.Show("Sửa thành công");
+            if(validInput())
+            {
+                ExpenseType et = bdsExpenseType.Current as ExpenseType;
+                et.ExpenseTypeId = txtExpenseTypeId.Text;
+                et.ExpenseTypeName = txtExpenseTypeName.Text;
+                expenseTypeServices.Update(et);
+                MessageBox.Show("Sửa thành công");
 
-            bdsExpenseType.DataSource = expenseTypeServices.GetAll();
-            dtgExpenseType.Refresh();
+                bdsExpenseType.DataSource = expenseTypeServices.GetAll();
+                dtgExpenseType.Refresh();
+            }
         }
 
         private void btnClearExpenseType_Click(object sender, EventArgs e)
@@ -88,5 +99,21 @@ namespace PhanLop.UI.ExpenseUI
             bdsExpenseType.DataSource= expenseTypeServices.searchName(txtSearchExpenseType.Text);
             dtgExpenseType.Refresh();
         }
+
+        #region VALID INPUT
+        private bool validInput()
+        {
+            expenseTypeId = txtExpenseTypeId.Text;
+            expenseTypeName = txtExpenseTypeName.Text;
+            
+            if(String.IsNullOrEmpty(expenseTypeName) || String.IsNullOrEmpty(expenseTypeId) )
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ thông tin");
+                return false;
+            }
+
+            return true;
+        }
+        #endregion
     }
 }

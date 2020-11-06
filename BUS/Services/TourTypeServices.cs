@@ -30,5 +30,12 @@ namespace BUS.Services
             }
             return instance;
         }
+
+        public IEnumerable<TourType> searchName(string request)
+        {
+            return tourTypeRepository.GetAll()
+                                     .Where(x => x.TourTypeName.ToUpper().Contains(request.ToUpper())
+                                     || x.TourTypeId.ToUpper().Contains(request.ToUpper())).ToList();
+        }
     }
 }

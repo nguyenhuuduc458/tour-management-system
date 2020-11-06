@@ -12,6 +12,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Utils;
 
 namespace PhanLop.UI.TourGuideUI
 {
@@ -21,6 +22,49 @@ namespace PhanLop.UI.TourGuideUI
         private TourGuideWithGITServices tourGuideWithGITServices = TourGuideWithGITServices.getInstance();
         private GroupInclusiveTourServices groupInclusiveTourServices = GroupInclusiveTourServices.getInstance();
 
+        #region CUSTOM VARIABLE
+        string tourGuideId;
+        string icNumber;
+        string firstName;
+        string lastName;
+        string phoneNumber;
+        string gender;
+        string birthDate;
+        #endregion
+
+        #region VALID INPUT
+        private bool validInput()
+        {
+            lastName = txtLastName.Text;
+            firstName = txtFirstName.Text;
+            icNumber = txtICNumber.Text;
+            tourGuideId = txtTourGuideId.Text;
+            phoneNumber = txtPhoneNumber.Text;
+            gender = cbGender.Text;
+            birthDate = dtpBirthday.Text;
+
+            if (String.IsNullOrEmpty(lastName) || String.IsNullOrEmpty(firstName) || String.IsNullOrEmpty(icNumber) || String.IsNullOrEmpty(tourGuideId)
+                || String.IsNullOrEmpty(phoneNumber) || String.IsNullOrEmpty(gender) || String.IsNullOrEmpty(birthDate))
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ thông tin");
+                return false;
+            }
+            else if (!InputChecker.isPhoneNumber(phoneNumber))
+            {
+                MessageBox.Show("Số điện thoại không hợp lệ");
+                txtPhoneNumber.Focus();
+                return false;
+            }
+            else if (!InputChecker.isICNumber(icNumber))
+            {
+                MessageBox.Show("CMND không hợp lệ");
+                txtICNumber.Focus();
+                return false;
+            }
+
+            return true;
+        }
+        #endregion
 
         public TourGuideFRM()
         {
@@ -72,58 +116,58 @@ namespace PhanLop.UI.TourGuideUI
             WindowState = FormWindowState.Minimized;
         }
 
-        private bool checkTextBoxForTourGuide()
-        {
-            if (String.IsNullOrEmpty(txtFirstName.Text))
-            {
-                MessageBox.Show("Vui lòng nhập họ");
-                return false;
-            }
-            else if (String.IsNullOrEmpty(txtICNumber.Text))
-            {
-                MessageBox.Show("Vui lòng nhập chứng minh nhân dân");
-                return false;
+        //private bool checkTextBoxForTourGuide()
+        //{
+        //    if (String.IsNullOrEmpty(txtFirstName.Text))
+        //    {
+        //        MessageBox.Show("Vui lòng nhập họ");
+        //        return false;
+        //    }
+        //    else if (String.IsNullOrEmpty(txtICNumber.Text))
+        //    {
+        //        MessageBox.Show("Vui lòng nhập chứng minh nhân dân");
+        //        return false;
 
-            }
-            else if (String.IsNullOrEmpty(txtLastName.Text))
-            {
-                MessageBox.Show("Vui lòng nhập tên");
-                return false;
+        //    }
+        //    else if (String.IsNullOrEmpty(txtLastName.Text))
+        //    {
+        //        MessageBox.Show("Vui lòng nhập tên");
+        //        return false;
 
-            }
-            else if (String.IsNullOrEmpty(cbGender.Text))
-            {
-                MessageBox.Show("Vui lòng nhập giới tính");
-                return false;
-            }
-            else if (String.IsNullOrEmpty(dtpBirthday.Text))
-            {
-                MessageBox.Show("Vui lòng chọn ngày sinh");
-                return false;
-            }
-            return true;
+        //    }
+        //    else if (String.IsNullOrEmpty(cbGender.Text))
+        //    {
+        //        MessageBox.Show("Vui lòng nhập giới tính");
+        //        return false;
+        //    }
+        //    else if (String.IsNullOrEmpty(dtpBirthday.Text))
+        //    {
+        //        MessageBox.Show("Vui lòng chọn ngày sinh");
+        //        return false;
+        //    }
+        //    return true;
 
-        }
+        //}
 
-        public static string RemoveVietnameseTone(string text)
-        {
-            string result = text.ToLower();
-            result = Regex.Replace(result, "à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ|/g", "a");
-            result = Regex.Replace(result, "è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ|/g", "e");
-            result = Regex.Replace(result, "ì|í|ị|ỉ|ĩ|/g", "i");
-            result = Regex.Replace(result, "ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ|/g", "o");
-            result = Regex.Replace(result, "ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ|/g", "u");
-            result = Regex.Replace(result, "ỳ|ý|ỵ|ỷ|ỹ|/g", "y");
-            result = Regex.Replace(result, "đ", "d");
-            return result;
-        }
+        //public static string RemoveVietnameseTone(string text)
+        //{
+        //    string result = text.ToLower();
+        //    result = Regex.Replace(result, "à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ|/g", "a");
+        //    result = Regex.Replace(result, "è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ|/g", "e");
+        //    result = Regex.Replace(result, "ì|í|ị|ỉ|ĩ|/g", "i");
+        //    result = Regex.Replace(result, "ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ|/g", "o");
+        //    result = Regex.Replace(result, "ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ|/g", "u");
+        //    result = Regex.Replace(result, "ỳ|ý|ỵ|ỷ|ỹ|/g", "y");
+        //    result = Regex.Replace(result, "đ", "d");
+        //    return result;
+        //}
 
         private void btnInsert_Click(object sender, EventArgs e)
         {
-            if(checkTextBoxForTourGuide() && !isExistsICNumber(txtICNumber.Text))
+            if(validInput() && !isExistsICNumber(txtICNumber.Text))
             {
                 TourGuide t = new TourGuide();
-                string tourGuideId = "TG-" + RemoveVietnameseTone(txtFirstName.Text.ToLower().Replace(" ", "")) + RemoveVietnameseTone(txtLastName.Text.ToLower().Replace(" ", "")) + "-" + dtpBirthday.Text.Replace("-", "");
+                string tourGuideId = "TG-" + RemoveVietNameseLetter.remove(txtFirstName.Text.ToLower().Replace(" ", "")) + RemoveVietNameseLetter.remove(txtLastName.Text.ToLower().Replace(" ", "")) + "-" + dtpBirthday.Text.Replace("-", "");
                 t.TourGuideId = tourGuideId;
                 t.FirstName = txtFirstName.Text;
                 t.LastName = txtLastName.Text;
@@ -145,28 +189,38 @@ namespace PhanLop.UI.TourGuideUI
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (checkTextBoxForTourGuide() && !isExistsICNumber(txtICNumber.Text))
+            if (validInput())
             {
                 TourGuide tourGuide = bdsTourGuide.Current as TourGuide;
 
-                TourGuide t = tourGuideServices.GetById(tourGuide.Id);
-                t.TourGuideId = txtTourGuideId.Text;
-                t.FirstName = txtFirstName.Text;
-                t.LastName = txtLastName.Text;
-                t.PhoneNumber = txtPhoneNumber.Text;
-                t.Gender = cbGender.Text;
-                t.ICNumber = txtICNumber.Text;
+                if (!tourGuide.ICNumber.Equals(txtICNumber.Text))
+                {
+                    if (tourGuideServices.isICNumberExists(txtICNumber.Text))
+                    {
+                        MessageBox.Show("CMND đã tồn tại, vui lòng nhập lại");
+                    }
+                }
+                else
+                {
+                    TourGuide t = tourGuideServices.GetById(tourGuide.Id);
+                    t.TourGuideId = txtTourGuideId.Text;
+                    t.FirstName = txtFirstName.Text;
+                    t.LastName = txtLastName.Text;
+                    t.PhoneNumber = txtPhoneNumber.Text;
+                    t.Gender = cbGender.Text;
+                    t.ICNumber = txtICNumber.Text;
 
-                String bday = dtpBirthday.Text;
-                t.Birthday = DateTime.ParseExact(bday, "dd-MM-yyyy", null);
-                string tourGuideId = "TG-" + RemoveVietnameseTone(txtFirstName.Text.ToLower().Replace(" ", "")) + RemoveVietnameseTone(txtLastName.Text.ToLower().Replace(" ", "")) + "-" + dtpBirthday.Text.Replace("-", "");
-                t.TourGuideId = tourGuideId;
+                    String bday = dtpBirthday.Text;
+                    t.Birthday = DateTime.ParseExact(bday, "dd-MM-yyyy", null);
+                    string tourGuideId = "TG-" + RemoveVietNameseLetter.remove(txtFirstName.Text.ToLower().Replace(" ", "")) + RemoveVietNameseLetter.remove(txtLastName.Text.ToLower().Replace(" ", "")) + "-" + dtpBirthday.Text.Replace("-", "");
+                    t.TourGuideId = tourGuideId;
 
-                tourGuideServices.Update(t);
+                    tourGuideServices.Update(t);
 
-                MessageBox.Show("Sửa thành công");
-                bdsTourGuide.DataSource = tourGuideServices.GetAll();
-                dtgTourGuide.Refresh();
+                    MessageBox.Show("Sửa thành công");
+                    bdsTourGuide.DataSource = tourGuideServices.GetAll();
+                    dtgTourGuide.Refresh();
+                }
             }
         }
 
