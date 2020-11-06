@@ -42,7 +42,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
             {
                 txtGITId.Text = groupInclusiveTour.GITId;
                 txtGITName.Text = groupInclusiveTour.GITName;
-                txtTourId.Text = groupInclusiveTour.TourId.ToString();
+                txtTourId.Text = tourServices.GetTourIdFromId(groupInclusiveTour.TourId);
                 dtpStartDate.Value = groupInclusiveTour.StartDate;
                 dtpEndDate.Value = groupInclusiveTour.EndDate;
                 //Load customers from GITID
@@ -70,7 +70,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
             else
             {
                 GroupInclusiveTour addGIT = new GroupInclusiveTour();
-                addGIT.TourId =  Int32.Parse(txtTourId.Text);
+                addGIT.TourId =  tourServices.GetIdFromTourId(txtTourId.Text);
                 addGIT.GITName = txtGITName.Text;
                 addGIT.StartDate = dtpStartDate.Value;
                 addGIT.EndDate = dtpEndDate.Value;
@@ -105,7 +105,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                     else
                     {
                         updateGIT.GITName = txtGITName.Text;
-                        updateGIT.TourId = Int32.Parse(txtTourId.Text);
+                        updateGIT.TourId = tourServices.GetIdFromTourId(txtTourId.Text);
                         updateGIT.StartDate = dtpStartDate.Value;
                         updateGIT.EndDate = dtpEndDate.Value;
                         updateGIT.GITId = GenerateGITID(updateGIT);

@@ -41,7 +41,14 @@ namespace BUS.Services
             var result = tourRepository.Find(predicate);
             return result.FirstOrDefault() == null ? false : true;
         }
-
+        public int GetIdFromTourId(string tourId)
+        {
+            return tourRepository.GetIdFromTourId(tourId);
+        }
+        public string GetTourIdFromId(int id)
+        {
+            return tourRepository.GetTourIdFromId(id);
+        }
         public object searchName(string request)
         {
             return tourRepository.getModel()

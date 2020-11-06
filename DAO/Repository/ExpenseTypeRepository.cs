@@ -16,10 +16,17 @@ namespace DAO.Repository
         {
             get { return Context as TourManagementEntities; }
         }
-        public string GetIdFromName(string id)
+        public int GetIdFromName(string name)
         {
             var result = from e in context.ExpenseTypes
-                         where e.ExpenseTypeName == id
+                         where e.ExpenseTypeName == name
+                         select e;
+            return result.Single().Id;
+        }
+        public string GetTypeIdFromName(string name)
+        {
+            var result = from e in context.ExpenseTypes
+                         where e.ExpenseTypeName == name
                          select e;
             return result.Single().ExpenseTypeId;
         }

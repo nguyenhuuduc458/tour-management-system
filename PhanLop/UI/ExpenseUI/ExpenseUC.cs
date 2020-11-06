@@ -82,7 +82,15 @@ namespace PhanLop.UI.ExpenseUI
         //}
         private void dtgExpenseList_CurrentCellChanged(object sender, EventArgs e)
         {
-
+            Expense expense = bdsExpense.Current as Expense;
+            if (expense != null)
+            {
+                txtExpenseId.Text = expense.ExpenseId.ToString();
+                txtExpenseTypeId.Text = expense.ExpenseType.ExpenseTypeId;
+                cbExpenseTypeName.SelectedValue = expense.ExpenseType.ExpenseTypeName;
+                txtExpenseValue.Text = formatMoney(expense.Value);
+                txtTotal.Text = formatMoney(expenseServices.GetSumValueByETIdAndGITId(expense.ExpenseTypeId, expense.GITId));
+            }
         }
 
         private void btnInsertExpense_Click(object sender, EventArgs e)
@@ -91,9 +99,11 @@ namespace PhanLop.UI.ExpenseUI
             //Console.WriteLine(cbExpenseTypeName.SelectedValue.ToString());
             expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
             expense.Value = moneyStringToNumber(txtExpenseValue.Text);
-            expense.GITId = groupInclusiveTour.GITId;
+            expense.GITId = groupInclusiveTour.Id;
             expenseServices.Insert(expense);
             MessageBox.Show("Thêm chi phí theo đoàn khách thành công.");
+            bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+            dtgExpenseList.Refresh();
         }
         private string formatMoney(double money)
         {
@@ -105,22 +115,24 @@ namespace PhanLop.UI.ExpenseUI
         }
         private void btnUpdateExpense_Click(object sender, EventArgs e)
         {
+            Expense expense = bdsExpense.Current as Expense;
+            expense.Value = moneyStringToNumber(txtExpenseValue.Text);
+            expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
+            expenseServices.Update(expense);
+            MessageBox.Show("Sửa chi phí theo đoàn thành công");
 
+            bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+            dtgExpenseList.Refresh();
         }
 
         private void btnClearExpense_Click(object sender, EventArgs e)
         {
-
+            txtExpenseValue.Text = "";
         }
 
         private void cbExpenseTypeName_SelectedValueChanged(object sender, EventArgs e)
         {
-
-        }
-
-        private void dtgExpenseList_CurrentCellChanged_1(object sender, EventArgs e)
-        {
-
+            txtExpenseTypeId.Text = expenseTypeServices.GetTypeIdFromName(cbExpenseTypeName.SelectedValue.ToString());
         }
 
         private void cbExpenseShow_SelectedIndexChanged(object sender, EventArgs e)
@@ -131,12 +143,47 @@ namespace PhanLop.UI.ExpenseUI
         private void dtgGITList_CurrentCellChanged(object sender, EventArgs e)
         {
             groupInclusiveTour = bdsGIT.Current as GroupInclusiveTour;
-            bdsExpense.DataSource = expenseServices.GetByGITId(groupInclusiveTour.GITId);
+            if (groupInclusiveTour != null)
+            {
+                bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+            }
         }
 
         private void cbShowGIT_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnDeleteExpense_Click(object sender, EventArgs e)
+        {
+            Expense expense = bdsExpense.Current as Expense;
+            DialogResult dialogResult = MessageBox.Show("Bạn có thật sự muốn xóa chi phi này của đoàn khách?", "Xóa", MessageBoxButtons.YesNo);
+            if (dialogResult == DialogResult.Yes)
+            {
+                expenseServices.Delete(expense);
+                MessageBox.Show("Xóa đoàn khách thành công.");
+                bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+                dtgExpenseList.Refresh();
+            }
+        }
+
+        private void txtSearchExpense_OnValueChanged(object sender, EventArgs e)
+        {
+            if (txtSearchExpense.Text != "")
+            {
+                int id;
+                Int32.TryParse(txtSearchExpense.Text, out id);
+                bdsExpense.DataSource = expenseServices.GetAllByIdAndGITId(id, groupInclusiveTour.Id);
+            }
+            else
+            {
+                bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+            }
+        }
+
+        private void txtSearchGIT_OnValueChanged(object sender, EventArgs e)
+        {
+            bdsGIT.DataSource = groupInclusiveTourServices.SearchByName(txtSearchGIT.Text);
         }
     }
 }
