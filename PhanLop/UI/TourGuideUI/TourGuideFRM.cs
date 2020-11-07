@@ -209,9 +209,10 @@ namespace PhanLop.UI.TourGuideUI
             return false;
         }
 
+
         private bool isExistsICNumber(String icNumber)
         {
-            if (tourGuideServices.isICNumberExists(icNumber))
+            if (tourGuideServices.isICNumberExist(icNumber))
             {
                 MessageBox.Show("CMND đã tồn tại, vui lòng nhập lại");
                 return true;
@@ -223,7 +224,7 @@ namespace PhanLop.UI.TourGuideUI
         private void addTGWithGITtoDTG()
         {
             List<GroupInclusiveTour> list = new List<GroupInclusiveTour>();
-            foreach(DataGridViewRow r in dtgGroupInclusiveTour.SelectedRows)
+            foreach (DataGridViewRow r in dtgGroupInclusiveTour.SelectedRows)
             {
                 GroupInclusiveTour g = new GroupInclusiveTour();
                 g.Id = Int32.Parse(r.Cells[0].Value.ToString());
@@ -233,13 +234,16 @@ namespace PhanLop.UI.TourGuideUI
 
             foreach (GroupInclusiveTour g in list)
             {
-                if(!isExistGIT(g.Id))
+                if (!isExistGIT(g.Id))
                 {
                     TourGuideWithGITModel t = new TourGuideWithGITModel();
                     t.GITId = g.Id;
                     t.GITName = g.GITName;
                     TourGuide tg = bdsTourGuide.Current as TourGuide;
                     t.TourGuideId = tg.Id;
+                }
+            }
+        }
 
         #region TOUR GUIDE WITH GIT
 
@@ -387,43 +391,6 @@ namespace PhanLop.UI.TourGuideUI
             return result;
         }
 
-        private bool isExistGIT(int id)
-        {
-            foreach (TourGuideWithGIT t in bdsTourGuideWithGIT)
-                if (t.GITId == id)
-                    return true;
-            return false;
-        }
-
-        private void addTGWithGITtoDTG()
-        {
-            List<GroupInclusiveTour> list = new List<GroupInclusiveTour>();
-
-            foreach (DataGridViewRow r in dtgGroupInclusiveTour.SelectedRows)
-            {
-                GroupInclusiveTour g = new GroupInclusiveTour();
-                g.Id = Int32.Parse(r.Cells[0].Value.ToString());
-                list.Add(g);
-            }
-
-            foreach (GroupInclusiveTour g in list)
-            {
-                if (!isExistGIT(g.Id))
-                {
-                    TourGuideWithGIT t = new TourGuideWithGIT();
-                    t.GITId = g.Id;
-
-                    TourGuide tg = bdsTourGuide.Current as TourGuide;
-                    t.TourGuideId = tg.Id;
-
-                    t.Duty = lbDuty.SelectedItem.ToString();
-
-                    // reset
-                    bdsTourGuideWithGIT.Add(t);
-                    dtgTourGuideWithGIT.Refresh();
-                }
-            }
-        }
         #endregion
     }
 }

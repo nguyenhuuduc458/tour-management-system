@@ -292,13 +292,6 @@ namespace PhanLop.UI.TourUI
             addToDTGVTourDetail();
         }
 
-        private bool isExistLocation(string locationId)
-        {
-            foreach (DataGridViewRow row in dtgTourDetail.Rows)
-                if (row.Cells[3].Value.ToString() == locationId)
-                    return true;
-            return false;
-        }
 
         private void btnDeleteLocationOrderNumber_Click(object sender, EventArgs e)
         {

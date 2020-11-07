@@ -46,5 +46,6 @@ namespace BUS.Services
             var tourGuide = tourGuideRepository.Find(predicate);
             return tourGuide.FirstOrDefault() == null ? false : true;
         }
+
     }
 }
