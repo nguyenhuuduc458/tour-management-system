@@ -38,17 +38,17 @@ namespace PhanLop
             //Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new GroupInclusiveTourFRM());
 
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new TourGuideFRM());
+            //Application.EnableVisualStyles();
+            //Application.SetCompatibleTextRenderingDefault(false);
+            //Application.Run(new TourGuideFRM());
 
             //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new CustomerFRM());
 
-            //Application.EnableVisualStyles();
-            //Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new TourFRM());
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new TourFRM());
 
             //CustomerServices service = CustomerServices.getInstance();
             //IEnumerable<Customer> test = service.GetAll();

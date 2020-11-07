@@ -214,6 +214,7 @@ namespace PhanLop.UI.TourGuideUI
             {
                 GroupInclusiveTour g = new GroupInclusiveTour();
                 g.Id = Int32.Parse(r.Cells[0].Value.ToString());
+                g.GITName = r.Cells[3].Value.ToString();
                 list.Add(g);
             }
 
@@ -221,9 +222,9 @@ namespace PhanLop.UI.TourGuideUI
             {
                 if(!isExistGIT(g.Id))
                 {
-                    TourGuideWithGIT t = new TourGuideWithGIT();
+                    TourGuideWithGITModel t = new TourGuideWithGITModel();
                     t.GITId = g.Id;
-
+                    t.GITName = g.GITName;
                     TourGuide tg = bdsTourGuide.Current as TourGuide;
                     t.TourGuideId = tg.Id;
 
@@ -252,7 +253,9 @@ namespace PhanLop.UI.TourGuideUI
             List<TourGuideWithGITModel> old = tourGuideWithGITServices.getByTourGuideId(tg.Id);
             foreach(TourGuideWithGITModel t in old)
             {
-                tourGuideWithGITServices.Delete(t);
+                TourGuideWithGIT entity = new TourGuideWithGIT();
+                entity.Id = t.Id;
+                tourGuideWithGITServices.Delete(entity);
             }
             if(dtgGroupInclusiveTour.Rows != null)
             {
@@ -280,9 +283,15 @@ namespace PhanLop.UI.TourGuideUI
             bdsGroupInclusiveTour.DataSource = groupInclusiveTourServices.SearchByName(txtSearchGIT.Text);
         }
 
+        List<TourGuideWithGITModel> list = new List<TourGuideWithGITModel>();
         private void txtSearchTourGuideWithGIT_TextChanged(object sender, EventArgs e)
         {
+            if(list.Count() == 0 )
+            list = (List<TourGuideWithGITModel>)bdsTourGuideWithGIT.DataSource;
 
+            bdsTourGuideWithGIT.DataSource = list.Where(x => x.Duty.ToUpper().Contains(txtSearchTourGuideWithGIT.Text.ToUpper()) ||
+                                                        x.GITName.ToUpper().Contains(txtSearchTourGuideWithGIT.Text.ToUpper()) ).ToList();
+            dtgTourGuideWithGIT.Refresh();
         }
 
         #region VALID INPUT
@@ -354,8 +363,8 @@ namespace PhanLop.UI.TourGuideUI
 
             result = firstName.ToUpper() + "-" +
                      lastName.ToUpper() + "-" +
-                     birthDay.Day.ToString("D2") +
-                     birthDay.Month.ToString("D2") +
+                     birthDay.Day.ToString("D2") +"/" +
+                     birthDay.Month.ToString("D2") + "/" +
                      birthDay.Year.ToString("D2") + "-" +
                      icNumber.ToUpper();
 

@@ -23,19 +23,21 @@ namespace DAO.Repository
             var result = from t in context.Tours
                          join tp in context.TourPrices
                          on t.TourPriceId equals tp.TourPriceId
-                         //join tt in context.TourTypes
-                         //on t.TourTypeId equals tt.TourTypeId
+                         join tt in context.TourTypes
+                         on t.TourTypeId equals tt.Id
                          select new TourModel
                          {
                              Id = t.Id,
                              TourId = t.TourId,
-                             TourTypeId = t.TourTypeId,
+                             TourTypeId = tt.TourTypeId,
                              TourName = t.TourName,
                              TourFeature = t.TourFeature,
                              TourDep = t.TourDep,
                              TourDes = t.TourDes,
                              TourPriceId = t.TourPriceId,
-                             TourPrice = tp.Price
+                             TourPrice = tp.Price,
+                             TourTypeName = tt.TourTypeName,
+                             TourTypeIdInt = t.TourTypeId
                          };
             return result.ToList();
         } 

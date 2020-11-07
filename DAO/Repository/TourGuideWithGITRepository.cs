@@ -33,5 +33,10 @@ namespace DAO.Repository
                          };
             return result.ToList();
         }
+
+        public IEnumerable<TourGuideWithGITModel> search(string text)
+        {
+            return null;
+        }
     }
 }

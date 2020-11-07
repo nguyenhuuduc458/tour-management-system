@@ -30,5 +30,9 @@ namespace BUS.Services
             }
             return instance;
         }
+        public override IEnumerable<TourPrice> GetAll()
+        {
+            return tourPriceRepository.GetAll().OrderByDescending(x => x.StartDate.Date);
+        }
     }
 }
