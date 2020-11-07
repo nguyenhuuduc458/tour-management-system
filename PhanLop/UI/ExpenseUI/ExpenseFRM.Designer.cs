@@ -34,6 +34,7 @@
             this.contentPanel = new System.Windows.Forms.Panel();
             this.btnExpenseList = new Bunifu.Framework.UI.BunifuThinButton2();
             this.btnTourTypeList = new Bunifu.Framework.UI.BunifuThinButton2();
+            this.btnReturn = new Bunifu.Framework.UI.BunifuThinButton2();
             this.topPanel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -175,7 +176,7 @@
             this.btnExpenseList.IdleFillColor = System.Drawing.Color.White;
             this.btnExpenseList.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnExpenseList.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnExpenseList.Location = new System.Drawing.Point(13, 56);
+            this.btnExpenseList.Location = new System.Drawing.Point(156, 56);
             this.btnExpenseList.Name = "btnExpenseList";
             this.btnExpenseList.Size = new System.Drawing.Size(234, 46);
             this.btnExpenseList.TabIndex = 0;
@@ -200,18 +201,44 @@
             this.btnTourTypeList.IdleFillColor = System.Drawing.Color.White;
             this.btnTourTypeList.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnTourTypeList.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnTourTypeList.Location = new System.Drawing.Point(253, 56);
+            this.btnTourTypeList.Location = new System.Drawing.Point(396, 56);
             this.btnTourTypeList.Name = "btnTourTypeList";
             this.btnTourTypeList.Size = new System.Drawing.Size(232, 46);
             this.btnTourTypeList.TabIndex = 4;
             this.btnTourTypeList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnTourTypeList.Click += new System.EventHandler(this.btnTourTypeList_Click_1);
             // 
+            // btnReturn
+            // 
+            this.btnReturn.ActiveBorderThickness = 1;
+            this.btnReturn.ActiveCornerRadius = 5;
+            this.btnReturn.ActiveFillColor = System.Drawing.Color.White;
+            this.btnReturn.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            this.btnReturn.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            this.btnReturn.BackColor = System.Drawing.SystemColors.Control;
+            this.btnReturn.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnReturn.BackgroundImage")));
+            this.btnReturn.ButtonText = "Quay lại trang chính";
+            this.btnReturn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnReturn.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReturn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnReturn.IdleBorderThickness = 1;
+            this.btnReturn.IdleCornerRadius = 5;
+            this.btnReturn.IdleFillColor = System.Drawing.Color.White;
+            this.btnReturn.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnReturn.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnReturn.Location = new System.Drawing.Point(15, 56);
+            this.btnReturn.Margin = new System.Windows.Forms.Padding(4);
+            this.btnReturn.Name = "btnReturn";
+            this.btnReturn.Size = new System.Drawing.Size(135, 46);
+            this.btnReturn.TabIndex = 19;
+            this.btnReturn.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // ExpenseFRM
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(957, 738);
+            this.Controls.Add(this.btnReturn);
             this.Controls.Add(this.btnTourTypeList);
             this.Controls.Add(this.btnExpenseList);
             this.Controls.Add(this.contentPanel);
@@ -238,5 +265,6 @@
         private Bunifu.Framework.UI.BunifuFlatButton btnMinimize;
         private Bunifu.Framework.UI.BunifuThinButton2 btnExpenseList;
         private Bunifu.Framework.UI.BunifuThinButton2 btnTourTypeList;
+        private Bunifu.Framework.UI.BunifuThinButton2 btnReturn;
     }
 }

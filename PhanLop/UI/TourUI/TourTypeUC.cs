@@ -21,7 +21,7 @@ namespace PhanLop.UI.TourUI
         //Services
         private TourTypeServices tourTypeServices = TourTypeServices.getInstance();
 
-        #region CUSTOM VARIABLESS
+        #region CUSTOM VARIABLES
         private string tourTypeId;
         private string tourTypeName;
         #endregion
@@ -61,16 +61,6 @@ namespace PhanLop.UI.TourUI
             txtTourTypeId.Focus();   
         }
 
-        private void cbTourShow_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cbTourShow.SelectedIndex.ToString() != null)
-            {
-                int index = cbTourShow.SelectedIndex;
-                int rows = Int32.Parse(cbTourShow.Items[index].ToString());
-                //bdsTourType.DataSource = tourTypeServices.;
-            }
-        }
-
         private void btnInsertTourType_Click(object sender, EventArgs e)
         {
             if (validateInput())
@@ -104,6 +94,22 @@ namespace PhanLop.UI.TourUI
             }
         }
 
+        private void txtSearchTourType_TextChanged(object sender, EventArgs e)
+        {
+            bdsTourType.DataSource = tourTypeServices.searchName(txtSearchTourType.Text);
+            dtgTourType.Refresh();
+        }
+
+        private void cbTourTypeShow_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbTourTypeShow.SelectedIndex.ToString() != null)
+            {
+                int index = cbTourTypeShow.SelectedIndex;
+                int rows = Int32.Parse(cbTourTypeShow.Items[index].ToString());
+                //bdsTourType.DataSource = tourTypeServices.;
+            }
+        }
+
         private bool validateInput()
         {
             tourTypeId = txtTourTypeId.Text;
@@ -122,12 +128,6 @@ namespace PhanLop.UI.TourUI
             }
 
             return true;
-        }
-
-        private void txtSearchTourType_OnValueChanged(object sender, EventArgs e)
-        {
-            bdsTourType.DataSource = tourTypeServices.searchName(txtSearchTourType.Text);
-            dtgTourType.Refresh();
         }
     }
 }
