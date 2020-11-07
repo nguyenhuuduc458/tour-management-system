@@ -36,7 +36,7 @@ namespace BUS.Services
             return repository.Find(predicate);
         }
 
-        public IEnumerable<T> GetAll()
+        public virtual IEnumerable<T> GetAll()
         {
             return repository.GetAll().ToList();
         }

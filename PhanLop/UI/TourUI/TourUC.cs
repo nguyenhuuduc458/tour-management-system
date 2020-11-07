@@ -18,6 +18,7 @@ namespace PhanLop.UI.TourUI
 {
     public partial class TourUC : UserControl
     {
+        #region SERVICE
         // Services
         private TourServices tourServices = TourServices.getInstance();
         private TourPriceServices tourPriceServices = TourPriceServices.getInstance();
@@ -26,7 +27,7 @@ namespace PhanLop.UI.TourUI
         private TourDetailServices tourDetailServices = TourDetailServices.getInstance();
 
         private static CultureInfo culture = new CultureInfo("vi-VN");
-
+        #endregion
         #region CUSTOM VARIABLES
         private string tourName;
         private string tourFeature;
@@ -73,8 +74,11 @@ namespace PhanLop.UI.TourUI
         {
             TourModel t = bdsTourModel.Current as TourModel;
             txtTourId.Text = t.TourId;
-            txtTourTypeId.Text = t.TourTypeId.ToString();
-            cbTourTypeName.SelectedValue = t.TourTypeId;
+            txtTourTypeId.Text = t.TourTypeId;
+
+            cbTourTypeName.SelectedValue = t.TourTypeIdInt;
+            cbTourTypeName.Text = t.TourTypeName;
+
             txtTourName.Text = t.TourName;
             txtTourFeature.Text = t.TourFeature;
             txtTourDep.Text = t.TourDep;
@@ -115,14 +119,14 @@ namespace PhanLop.UI.TourUI
                 tour.TourFeature = txtTourFeature.Text;
                 tour.TourDep = txtTourDep.Text;
                 tour.TourDes = txtTourDes.Text;
-                tour.TourTypeId = Int32.Parse(txtTourTypeId.Text);
+                tour.TourTypeId = Int32.Parse(cbTourTypeName.SelectedValue.ToString());
                 tour.TourPriceId = Int32.Parse(txtTourPriceIdTour.Text.ToString());
 
                 tourServices.Insert(tour);
 
                 // then get the lastest inserted row id
                 int id = tour.Id;
-                tour.TourId = tourId + "-" + id;    // combine the id with the previous tour id
+                tour.TourId = tourId.Remove(tour.TourId.Length - 2, 2) + "-" + id;    // combine the id with the previous tour id
                 
                 // and update
                 tourServices.Update(tour);
@@ -181,8 +185,8 @@ namespace PhanLop.UI.TourUI
         {
             if (cbTourTypeName.SelectedValue != null)
             {
-                string tourTypeId = cbTourTypeName.SelectedValue.ToString();
-                txtTourTypeId.Text = tourTypeId;
+                TourModel model = bdsTourModel.Current as TourModel;
+                txtTourTypeId.Text = model.TourTypeId;
             }
         }
 
@@ -286,6 +290,14 @@ namespace PhanLop.UI.TourUI
         private void btnInsertLocationOrderNumber_Click(object sender, EventArgs e)
         {
             addToDTGVTourDetail();
+        }
+
+        private bool isExistLocation(string locationId)
+        {
+            foreach (DataGridViewRow row in dtgTourDetail.Rows)
+                if (row.Cells[3].Value.ToString() == locationId)
+                    return true;
+            return false;
         }
 
         private void btnDeleteLocationOrderNumber_Click(object sender, EventArgs e)
@@ -403,6 +415,11 @@ namespace PhanLop.UI.TourUI
             tourFeature = txtTourFeature.Text;
             tourDep = txtTourDep.Text;
             tourDes = txtTourDes.Text;
+            DateTime now = DateTime.Now;
+
+            DateTime end = DateTime.Parse(dtpEndDateTourPrice.Text);
+            MessageBox.Show(end.ToString());
+            DateTime start = DateTime.ParseExact(dtpBeginDateTourPrice.Text, "dd-MM-yyyy HH:mm", null);
 
             if (String.IsNullOrEmpty(tourName) || String.IsNullOrEmpty(tourFeature)
                 || String.IsNullOrEmpty(tourDep) || String.IsNullOrEmpty(tourDes))
@@ -422,14 +439,23 @@ namespace PhanLop.UI.TourUI
                 txtTourDes.Focus();
                 return false;
             }
+            else if (start < now )
+            {
+                MessageBox.Show("Giá tour đã hết hạn vui lòng chọn lại.");
+                return false;
+            }
 
-            return true;
+                return true;
         }
 
         private bool validateInputForTourPrice()
         {
             tourPriceValue = txtTourPriceValue.Text;
-            
+
+            MessageBox.Show(dtpBeginDateTourPrice.Text);
+            DateTime start = DateTime.Parse(dtpBeginDateTourPrice.Text);
+            DateTime end = DateTime.Parse(dtpEndDateTourPrice.Text);
+
             if (String.IsNullOrEmpty(tourPriceValue))
             {
                 MessageBox.Show("Vui lòng nhập giá tour.");
@@ -440,6 +466,11 @@ namespace PhanLop.UI.TourUI
             {
                 MessageBox.Show("Giá tour không hợp lệ.");
                 txtTourPriceValue.Focus();
+                return false;
+            }
+            else if(end < start)
+            {
+                MessageBox.Show("Thời gian không hợp lệ.");
                 return false;
             }
             return true;
@@ -502,7 +533,7 @@ namespace PhanLop.UI.TourUI
         private bool isExistLocation(string locationId)
         {
             foreach (DataGridViewRow row in dtgTourDetail.Rows)
-                if (row.Cells[3].ToString() == locationId)
+                if (row.Cells[3].Value.ToString() == locationId)
                     return true;
             return false;
         }

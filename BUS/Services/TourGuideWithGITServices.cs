@@ -36,5 +36,10 @@ namespace BUS.Services
         {
             return tourGuideWithGITRepository.getByTourGuideId(id);
         }
+
+        public IEnumerable<TourGuideWithGITModel> search(string text)
+        {
+            return tourGuideWithGITRepository.search(text);
+        }
     }
 }
