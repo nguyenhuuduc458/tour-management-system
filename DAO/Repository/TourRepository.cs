@@ -39,6 +39,19 @@ namespace DAO.Repository
                          };
             return result.ToList();
         } 
-        
+        public int GetIdFromTourId(string tourId)
+        {
+            var result = from t in context.Tours
+                         where t.TourId == tourId
+                         select t;
+            return result.Single().Id;
+        }
+        public string GetTourIdFromId(int id)
+        {
+            var result = from t in context.Tours
+                         where t.Id == id
+                         select t;
+            return result.Single().TourId;
+        }
     }
 }

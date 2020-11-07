@@ -46,7 +46,6 @@
             this.buttonPanelExpenseType = new System.Windows.Forms.Panel();
             this.searchExpenseTypePanel = new System.Windows.Forms.Panel();
             this.lblSearchExpenseType = new System.Windows.Forms.Label();
-            this.txtSearchExpenseType = new Bunifu.Framework.UI.BunifuMetroTextbox();
             this.showExpenseTypePanel = new System.Windows.Forms.Panel();
             this.lblExpenseTypeShow = new System.Windows.Forms.Label();
             this.cbExpenseTypeShow = new MetroFramework.Controls.MetroComboBox();
@@ -56,6 +55,7 @@
             this.expenseTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.expenseTypeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsExpenseType = new System.Windows.Forms.BindingSource(this.components);
+            this.txtSearchExpenseType = new System.Windows.Forms.TextBox();
             this.cardExpenseTypeInfo.SuspendLayout();
             this.buttonPanelExpenseType.SuspendLayout();
             this.searchExpenseTypePanel.SuspendLayout();
@@ -75,30 +75,27 @@
             this.cardExpenseTypeInfo.Controls.Add(this.lblExpenseTypeName);
             this.cardExpenseTypeInfo.Controls.Add(this.lblExpenseTypeId);
             this.cardExpenseTypeInfo.LeftSahddow = false;
-            this.cardExpenseTypeInfo.Location = new System.Drawing.Point(277, 31);
-            this.cardExpenseTypeInfo.Margin = new System.Windows.Forms.Padding(4);
+            this.cardExpenseTypeInfo.Location = new System.Drawing.Point(208, 25);
             this.cardExpenseTypeInfo.Name = "cardExpenseTypeInfo";
             this.cardExpenseTypeInfo.RightSahddow = true;
             this.cardExpenseTypeInfo.ShadowDepth = 20;
-            this.cardExpenseTypeInfo.Size = new System.Drawing.Size(863, 106);
+            this.cardExpenseTypeInfo.Size = new System.Drawing.Size(647, 86);
             this.cardExpenseTypeInfo.TabIndex = 0;
             // 
             // txtExpenseTypeName
             // 
             this.txtExpenseTypeName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtExpenseTypeName.Location = new System.Drawing.Point(360, 44);
-            this.txtExpenseTypeName.Margin = new System.Windows.Forms.Padding(4);
+            this.txtExpenseTypeName.Location = new System.Drawing.Point(270, 36);
             this.txtExpenseTypeName.Name = "txtExpenseTypeName";
-            this.txtExpenseTypeName.Size = new System.Drawing.Size(399, 29);
+            this.txtExpenseTypeName.Size = new System.Drawing.Size(300, 24);
             this.txtExpenseTypeName.TabIndex = 27;
             // 
             // txtExpenseTypeId
             // 
             this.txtExpenseTypeId.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtExpenseTypeId.Location = new System.Drawing.Point(123, 44);
-            this.txtExpenseTypeId.Margin = new System.Windows.Forms.Padding(4);
+            this.txtExpenseTypeId.Location = new System.Drawing.Point(92, 36);
             this.txtExpenseTypeId.Name = "txtExpenseTypeId";
-            this.txtExpenseTypeId.Size = new System.Drawing.Size(193, 29);
+            this.txtExpenseTypeId.Size = new System.Drawing.Size(146, 24);
             this.txtExpenseTypeId.TabIndex = 26;
             // 
             // lblExpenseTypeName
@@ -107,10 +104,9 @@
             this.lblExpenseTypeName.BackColor = System.Drawing.Color.Transparent;
             this.lblExpenseTypeName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblExpenseTypeName.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblExpenseTypeName.Location = new System.Drawing.Point(356, 25);
-            this.lblExpenseTypeName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblExpenseTypeName.Location = new System.Drawing.Point(267, 20);
             this.lblExpenseTypeName.Name = "lblExpenseTypeName";
-            this.lblExpenseTypeName.Size = new System.Drawing.Size(126, 17);
+            this.lblExpenseTypeName.Size = new System.Drawing.Size(102, 13);
             this.lblExpenseTypeName.TabIndex = 21;
             this.lblExpenseTypeName.Text = "Nội dung chi phí";
             this.lblExpenseTypeName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -121,10 +117,9 @@
             this.lblExpenseTypeId.BackColor = System.Drawing.Color.Transparent;
             this.lblExpenseTypeId.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblExpenseTypeId.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblExpenseTypeId.Location = new System.Drawing.Point(119, 25);
-            this.lblExpenseTypeId.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblExpenseTypeId.Location = new System.Drawing.Point(89, 20);
             this.lblExpenseTypeId.Name = "lblExpenseTypeId";
-            this.lblExpenseTypeId.Size = new System.Drawing.Size(113, 17);
+            this.lblExpenseTypeId.Size = new System.Drawing.Size(92, 13);
             this.lblExpenseTypeId.TabIndex = 2;
             this.lblExpenseTypeId.Text = "Mã loại chi phí";
             this.lblExpenseTypeId.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -133,10 +128,9 @@
             // 
             this.lblExpenseTypeInfo.AutoSize = true;
             this.lblExpenseTypeInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblExpenseTypeInfo.Location = new System.Drawing.Point(273, 11);
-            this.lblExpenseTypeInfo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblExpenseTypeInfo.Location = new System.Drawing.Point(205, 9);
             this.lblExpenseTypeInfo.Name = "lblExpenseTypeInfo";
-            this.lblExpenseTypeInfo.Size = new System.Drawing.Size(161, 17);
+            this.lblExpenseTypeInfo.Size = new System.Drawing.Size(129, 13);
             this.lblExpenseTypeInfo.TabIndex = 1;
             this.lblExpenseTypeInfo.Text = "Thông tin loại chi phí";
             this.lblExpenseTypeInfo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -159,10 +153,10 @@
             this.btnInsertExpenseType.IdleFillColor = System.Drawing.Color.White;
             this.btnInsertExpenseType.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsertExpenseType.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnInsertExpenseType.Location = new System.Drawing.Point(8, 4);
-            this.btnInsertExpenseType.Margin = new System.Windows.Forms.Padding(5);
+            this.btnInsertExpenseType.Location = new System.Drawing.Point(6, 3);
+            this.btnInsertExpenseType.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnInsertExpenseType.Name = "btnInsertExpenseType";
-            this.btnInsertExpenseType.Size = new System.Drawing.Size(116, 57);
+            this.btnInsertExpenseType.Size = new System.Drawing.Size(87, 46);
             this.btnInsertExpenseType.TabIndex = 4;
             this.btnInsertExpenseType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnInsertExpenseType.Click += new System.EventHandler(this.btnInsertExpenseType_Click);
@@ -185,10 +179,10 @@
             this.btnUpdateExpenseType.IdleFillColor = System.Drawing.Color.White;
             this.btnUpdateExpenseType.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnUpdateExpenseType.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnUpdateExpenseType.Location = new System.Drawing.Point(132, 4);
-            this.btnUpdateExpenseType.Margin = new System.Windows.Forms.Padding(5);
+            this.btnUpdateExpenseType.Location = new System.Drawing.Point(99, 3);
+            this.btnUpdateExpenseType.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnUpdateExpenseType.Name = "btnUpdateExpenseType";
-            this.btnUpdateExpenseType.Size = new System.Drawing.Size(137, 57);
+            this.btnUpdateExpenseType.Size = new System.Drawing.Size(103, 46);
             this.btnUpdateExpenseType.TabIndex = 5;
             this.btnUpdateExpenseType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnUpdateExpenseType.Click += new System.EventHandler(this.btnUpdateExpenseType_Click);
@@ -211,10 +205,10 @@
             this.btnClearExpenseType.IdleFillColor = System.Drawing.Color.White;
             this.btnClearExpenseType.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnClearExpenseType.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnClearExpenseType.Location = new System.Drawing.Point(277, 4);
-            this.btnClearExpenseType.Margin = new System.Windows.Forms.Padding(5);
+            this.btnClearExpenseType.Location = new System.Drawing.Point(208, 3);
+            this.btnClearExpenseType.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnClearExpenseType.Name = "btnClearExpenseType";
-            this.btnClearExpenseType.Size = new System.Drawing.Size(116, 57);
+            this.btnClearExpenseType.Size = new System.Drawing.Size(87, 46);
             this.btnClearExpenseType.TabIndex = 6;
             this.btnClearExpenseType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnClearExpenseType.Click += new System.EventHandler(this.btnClearExpenseType_Click);
@@ -242,14 +236,14 @@
             this.btnDeleteExpenseType.IconVisible = true;
             this.btnDeleteExpenseType.IconZoom = 90D;
             this.btnDeleteExpenseType.IsTab = false;
-            this.btnDeleteExpenseType.Location = new System.Drawing.Point(401, 10);
-            this.btnDeleteExpenseType.Margin = new System.Windows.Forms.Padding(5);
+            this.btnDeleteExpenseType.Location = new System.Drawing.Point(301, 8);
+            this.btnDeleteExpenseType.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDeleteExpenseType.Name = "btnDeleteExpenseType";
             this.btnDeleteExpenseType.Normalcolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.btnDeleteExpenseType.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(80)))), ((int)(((byte)(92)))));
             this.btnDeleteExpenseType.OnHoverTextColor = System.Drawing.Color.White;
             this.btnDeleteExpenseType.selected = false;
-            this.btnDeleteExpenseType.Size = new System.Drawing.Size(116, 44);
+            this.btnDeleteExpenseType.Size = new System.Drawing.Size(87, 36);
             this.btnDeleteExpenseType.TabIndex = 7;
             this.btnDeleteExpenseType.Text = "Xóa";
             this.btnDeleteExpenseType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -262,20 +256,18 @@
             this.buttonPanelExpenseType.Controls.Add(this.btnDeleteExpenseType);
             this.buttonPanelExpenseType.Controls.Add(this.btnUpdateExpenseType);
             this.buttonPanelExpenseType.Controls.Add(this.btnClearExpenseType);
-            this.buttonPanelExpenseType.Location = new System.Drawing.Point(456, 146);
-            this.buttonPanelExpenseType.Margin = new System.Windows.Forms.Padding(4);
+            this.buttonPanelExpenseType.Location = new System.Drawing.Point(342, 119);
             this.buttonPanelExpenseType.Name = "buttonPanelExpenseType";
-            this.buttonPanelExpenseType.Size = new System.Drawing.Size(524, 62);
+            this.buttonPanelExpenseType.Size = new System.Drawing.Size(393, 50);
             this.buttonPanelExpenseType.TabIndex = 8;
             // 
             // searchExpenseTypePanel
             // 
-            this.searchExpenseTypePanel.Controls.Add(this.lblSearchExpenseType);
             this.searchExpenseTypePanel.Controls.Add(this.txtSearchExpenseType);
-            this.searchExpenseTypePanel.Location = new System.Drawing.Point(261, 644);
-            this.searchExpenseTypePanel.Margin = new System.Windows.Forms.Padding(4);
+            this.searchExpenseTypePanel.Controls.Add(this.lblSearchExpenseType);
+            this.searchExpenseTypePanel.Location = new System.Drawing.Point(196, 523);
             this.searchExpenseTypePanel.Name = "searchExpenseTypePanel";
-            this.searchExpenseTypePanel.Size = new System.Drawing.Size(309, 46);
+            this.searchExpenseTypePanel.Size = new System.Drawing.Size(232, 37);
             this.searchExpenseTypePanel.TabIndex = 9;
             // 
             // lblSearchExpenseType
@@ -284,43 +276,20 @@
             this.lblSearchExpenseType.BackColor = System.Drawing.Color.Transparent;
             this.lblSearchExpenseType.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblSearchExpenseType.ForeColor = System.Drawing.Color.Black;
-            this.lblSearchExpenseType.Location = new System.Drawing.Point(13, 14);
-            this.lblSearchExpenseType.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSearchExpenseType.Location = new System.Drawing.Point(10, 11);
             this.lblSearchExpenseType.Name = "lblSearchExpenseType";
-            this.lblSearchExpenseType.Size = new System.Drawing.Size(72, 17);
+            this.lblSearchExpenseType.Size = new System.Drawing.Size(57, 13);
             this.lblSearchExpenseType.TabIndex = 20;
             this.lblSearchExpenseType.Text = "Tìm kiếm";
             this.lblSearchExpenseType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // txtSearchExpenseType
-            // 
-            this.txtSearchExpenseType.BackColor = System.Drawing.Color.White;
-            this.txtSearchExpenseType.BorderColorFocused = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.txtSearchExpenseType.BorderColorIdle = System.Drawing.Color.Black;
-            this.txtSearchExpenseType.BorderColorMouseHover = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.txtSearchExpenseType.BorderThickness = 1;
-            this.txtSearchExpenseType.characterCasing = System.Windows.Forms.CharacterCasing.Normal;
-            this.txtSearchExpenseType.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtSearchExpenseType.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchExpenseType.ForeColor = System.Drawing.Color.Black;
-            this.txtSearchExpenseType.isPassword = false;
-            this.txtSearchExpenseType.Location = new System.Drawing.Point(96, 6);
-            this.txtSearchExpenseType.Margin = new System.Windows.Forms.Padding(5);
-            this.txtSearchExpenseType.MaxLength = 32767;
-            this.txtSearchExpenseType.Name = "txtSearchExpenseType";
-            this.txtSearchExpenseType.Size = new System.Drawing.Size(197, 30);
-            this.txtSearchExpenseType.TabIndex = 19;
-            this.txtSearchExpenseType.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.txtSearchExpenseType.OnValueChanged += new System.EventHandler(this.txtSearchExpenseType_OnValueChanged);
             // 
             // showExpenseTypePanel
             // 
             this.showExpenseTypePanel.Controls.Add(this.lblExpenseTypeShow);
             this.showExpenseTypePanel.Controls.Add(this.cbExpenseTypeShow);
-            this.showExpenseTypePanel.Location = new System.Drawing.Point(972, 644);
-            this.showExpenseTypePanel.Margin = new System.Windows.Forms.Padding(4);
+            this.showExpenseTypePanel.Location = new System.Drawing.Point(729, 523);
             this.showExpenseTypePanel.Name = "showExpenseTypePanel";
-            this.showExpenseTypePanel.Size = new System.Drawing.Size(180, 46);
+            this.showExpenseTypePanel.Size = new System.Drawing.Size(135, 37);
             this.showExpenseTypePanel.TabIndex = 10;
             // 
             // lblExpenseTypeShow
@@ -329,10 +298,9 @@
             this.lblExpenseTypeShow.BackColor = System.Drawing.Color.Transparent;
             this.lblExpenseTypeShow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblExpenseTypeShow.ForeColor = System.Drawing.Color.Black;
-            this.lblExpenseTypeShow.Location = new System.Drawing.Point(9, 14);
-            this.lblExpenseTypeShow.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblExpenseTypeShow.Location = new System.Drawing.Point(7, 11);
             this.lblExpenseTypeShow.Name = "lblExpenseTypeShow";
-            this.lblExpenseTypeShow.Size = new System.Drawing.Size(64, 17);
+            this.lblExpenseTypeShow.Size = new System.Drawing.Size(51, 13);
             this.lblExpenseTypeShow.TabIndex = 24;
             this.lblExpenseTypeShow.Text = "Hiển thị";
             this.lblExpenseTypeShow.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -340,7 +308,7 @@
             // cbExpenseTypeShow
             // 
             this.cbExpenseTypeShow.FormattingEnabled = true;
-            this.cbExpenseTypeShow.ItemHeight = 24;
+            this.cbExpenseTypeShow.ItemHeight = 23;
             this.cbExpenseTypeShow.Items.AddRange(new object[] {
             "5",
             "10",
@@ -352,22 +320,20 @@
             "40",
             "45",
             "50"});
-            this.cbExpenseTypeShow.Location = new System.Drawing.Point(88, 4);
-            this.cbExpenseTypeShow.Margin = new System.Windows.Forms.Padding(4);
+            this.cbExpenseTypeShow.Location = new System.Drawing.Point(66, 3);
             this.cbExpenseTypeShow.Name = "cbExpenseTypeShow";
-            this.cbExpenseTypeShow.Size = new System.Drawing.Size(80, 30);
+            this.cbExpenseTypeShow.Size = new System.Drawing.Size(61, 29);
             this.cbExpenseTypeShow.TabIndex = 25;
             this.cbExpenseTypeShow.UseSelectable = true;
-            this.cbExpenseTypeShow.SelectedIndexChanged += new System.EventHandler(this.cbTourShow_SelectedIndexChanged);
+            this.cbExpenseTypeShow.SelectedIndexChanged += new System.EventHandler(this.cbExpenseTypeShow_SelectedIndexChanged);
             // 
             // lblExpenseTypeList
             // 
             this.lblExpenseTypeList.AutoSize = true;
             this.lblExpenseTypeList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblExpenseTypeList.Location = new System.Drawing.Point(273, 235);
-            this.lblExpenseTypeList.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblExpenseTypeList.Location = new System.Drawing.Point(205, 191);
             this.lblExpenseTypeList.Name = "lblExpenseTypeList";
-            this.lblExpenseTypeList.Size = new System.Drawing.Size(199, 17);
+            this.lblExpenseTypeList.Size = new System.Drawing.Size(161, 13);
             this.lblExpenseTypeList.TabIndex = 12;
             this.lblExpenseTypeList.Text = "Danh sách các loại chi phí";
             this.lblExpenseTypeList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -406,8 +372,7 @@
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dtgExpenseType.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtgExpenseType.EnableHeadersVisualStyles = false;
-            this.dtgExpenseType.Location = new System.Drawing.Point(277, 255);
-            this.dtgExpenseType.Margin = new System.Windows.Forms.Padding(4);
+            this.dtgExpenseType.Location = new System.Drawing.Point(208, 207);
             this.dtgExpenseType.Name = "dtgExpenseType";
             this.dtgExpenseType.ReadOnly = true;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -422,7 +387,7 @@
             this.dtgExpenseType.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgExpenseType.RowTemplate.Height = 25;
             this.dtgExpenseType.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgExpenseType.Size = new System.Drawing.Size(863, 382);
+            this.dtgExpenseType.Size = new System.Drawing.Size(647, 310);
             this.dtgExpenseType.TabIndex = 11;
             this.dtgExpenseType.CurrentCellChanged += new System.EventHandler(this.dtgExpenseType_CurrentCellChanged);
             // 
@@ -451,9 +416,18 @@
             // 
             this.bdsExpenseType.DataSource = typeof(DTO.ExpenseType);
             // 
+            // txtSearchExpenseType
+            // 
+            this.txtSearchExpenseType.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchExpenseType.Location = new System.Drawing.Point(73, 4);
+            this.txtSearchExpenseType.Name = "txtSearchExpenseType";
+            this.txtSearchExpenseType.Size = new System.Drawing.Size(156, 24);
+            this.txtSearchExpenseType.TabIndex = 22;
+            this.txtSearchExpenseType.TextChanged += new System.EventHandler(this.txtSearchExpenseType_TextChanged);
+            // 
             // ExpenseTypeUC
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.lblExpenseTypeList);
             this.Controls.Add(this.dtgExpenseType);
@@ -462,9 +436,8 @@
             this.Controls.Add(this.buttonPanelExpenseType);
             this.Controls.Add(this.lblExpenseTypeInfo);
             this.Controls.Add(this.cardExpenseTypeInfo);
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "ExpenseTypeUC";
-            this.Size = new System.Drawing.Size(1276, 782);
+            this.Size = new System.Drawing.Size(957, 635);
             this.Load += new System.EventHandler(this.ExpenseTypeUC_Load);
             this.cardExpenseTypeInfo.ResumeLayout(false);
             this.cardExpenseTypeInfo.PerformLayout();
@@ -492,7 +465,6 @@
         private System.Windows.Forms.Panel buttonPanelExpenseType;
         private System.Windows.Forms.Panel searchExpenseTypePanel;
         private System.Windows.Forms.Label lblSearchExpenseType;
-        private Bunifu.Framework.UI.BunifuMetroTextbox txtSearchExpenseType;
         private System.Windows.Forms.Panel showExpenseTypePanel;
         private System.Windows.Forms.Label lblExpenseTypeShow;
         private MetroFramework.Controls.MetroComboBox cbExpenseTypeShow;
@@ -505,5 +477,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn expenseTypeIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn expenseTypeNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.BindingSource bdsExpenseType;
+        private System.Windows.Forms.TextBox txtSearchExpenseType;
     }
 }

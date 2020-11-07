@@ -38,9 +38,9 @@ namespace PhanLop
             //Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new GroupInclusiveTourFRM());
 
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new TourGuideFRM());
+            //Application.EnableVisualStyles();
+            //Application.SetCompatibleTextRenderingDefault(false);
+            //Application.Run(new TourGuideFRM());
 
             //Application.EnableVisualStyles();
             //Application.SetCompatibleTextRenderingDefault(false);

@@ -41,11 +41,6 @@ namespace PhanLop.UI.ExpenseUI
             loadData();
         }
 
-        private void cbTourShow_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            
-        }
-
         private void btnInsertExpenseType_Click(object sender, EventArgs e)
         {
             if(validInput())
@@ -54,10 +49,22 @@ namespace PhanLop.UI.ExpenseUI
                 et.ExpenseTypeId = txtExpenseTypeId.Text;
                 et.ExpenseTypeName = txtExpenseTypeName.Text;
                 expenseTypeServices.Insert(et);
-                MessageBox.Show("Thêm loại chi phí thành công");
 
+                // reset
                 bdsExpenseType.DataSource = expenseTypeServices.GetAll();
                 dtgExpenseType.Refresh();
+
+                // set the datagridview to select the last row
+                int totalRows = dtgExpenseType.RowCount;
+                int lastIndex = totalRows - 1;
+
+                if (totalRows > 0 && lastIndex > 0)
+                {
+                    dtgExpenseType.ClearSelection();
+                    dtgExpenseType.Rows[lastIndex].Selected = true;
+                }
+
+                MessageBox.Show("Thêm loại chi phí thành công");
             }
         }
 
@@ -71,6 +78,7 @@ namespace PhanLop.UI.ExpenseUI
                 expenseTypeServices.Update(et);
                 MessageBox.Show("Sửa thành công");
 
+                // reset
                 bdsExpenseType.DataSource = expenseTypeServices.GetAll();
                 dtgExpenseType.Refresh();
             }
@@ -94,9 +102,14 @@ namespace PhanLop.UI.ExpenseUI
             }
         }
 
-        private void txtSearchExpenseType_OnValueChanged(object sender, EventArgs e)
+        private void cbExpenseTypeShow_SelectedIndexChanged(object sender, EventArgs e)
         {
-            bdsExpenseType.DataSource= expenseTypeServices.searchName(txtSearchExpenseType.Text);
+
+        }
+
+        private void txtSearchExpenseType_TextChanged(object sender, EventArgs e)
+        {
+            bdsExpenseType.DataSource = expenseTypeServices.searchName(txtSearchExpenseType.Text);
             dtgExpenseType.Refresh();
         }
 
@@ -115,5 +128,6 @@ namespace PhanLop.UI.ExpenseUI
             return true;
         }
         #endregion
+
     }
 }

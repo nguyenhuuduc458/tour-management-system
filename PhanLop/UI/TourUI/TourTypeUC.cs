@@ -70,11 +70,22 @@ namespace PhanLop.UI.TourUI
                 t.TourTypeName = txtTourTypeName.Text;
 
                 tourTypeServices.Insert(t);
-                MessageBox.Show("Thêm thành công!");
 
                 // reset
                 bdsTourType.DataSource = tourTypeServices.GetAll();
                 dtgTourType.Refresh();
+
+                // set the datagridview to select the last row
+                int totalRows = dtgTourType.RowCount;
+                int lastIndex = totalRows - 1;
+
+                if (totalRows > 0 && lastIndex > 0)
+                {
+                    dtgTourType.ClearSelection();
+                    dtgTourType.Rows[lastIndex].Selected = true;
+                }
+
+                MessageBox.Show("Thêm thành công!");
             }
         }
 

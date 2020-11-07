@@ -121,6 +121,28 @@
     <value>17, 17</value>
   </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnSaveGITDetail.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAJgAAAAuCAYAAADUUdBJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE5SURBVHhe7dyxKoVhAMZxN2A0uQN3YDEpnQswKhcgK4u4
+        AQuDgclmUGe0WMwikkRHdDrRGfRFkqJXn3PiAr7zbL9fPcv7rv/e8R2rqqqYpSYwi05gFp3ALDqBWXQC
+        s+j+Amsf98rc0nUZnzk1a7S6o93D7n9gB0e90lq+KSfnrwWaqjta3OiUzf2HQWDTi1fl4u59eA3NVW9f
+        ZbJ1NgisftZg1OquBEaMwIgSGFECI0pgRAmMKIERJTCiBEaUwIgSGFECI0pgRAmMKIERJTCiBEaUwIgS
+        GFECI0pgRAmMKIERJTCiBEaUwIgSGFECI+ovsKn5y/L49Dk8huY+Pr/LxOzwd531nfuyst0dXkFze+1+
+        WVi7HQRWb3Wr8/ukmY1idVzP/Zf/wMwSE5hFJzCLTmAWncAsuKr8AKet+7vR4mDDAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="btnReturn.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAIcAAAAuCAYAAAAC9AosAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEySURBVHhe7dsxSkNBGEVhN2Bp5Q7cgY2VIFmApZAFiK1p
+        RDdgo4WFVnYWQkobG2uJKCKiRJQQlBQyKCIB5ZfxPRKRnBXM+eA2M+1huplKKYVzk2YcDmccDmccDmcc
+        DmccDjeKo33aj6XVm5heOHcFLzewf9wbx3F00o/G2m2cXbyFypYbaG51Y/vwsYpjvnkdl/cf9bVKl96/
+        YrbRqeLIz4n0V27CODSRcQgZh5BxCBmHkHEIGYeQcQgZh5BxCBmHkHEIGYeQcQgZh5BxCBmHkHEIGYeQ
+        cQgZh5BxCBmHkHEIGYeQcQgZh5BxCI3imFu+iqfnYX2s0n0Ov2Nmsf5lv7n3EOu7vfpKpTtoD2Jl466K
+        I6+10/19SpzLYbwMXsdxOPd/xuFwxuFwxuFwxuFgKX4AID4wuR/rFhUAAAAASUVORK5CYII=
+</value>
+  </data>
   <data name="btnDeleteGITDetail.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAJgAAAAuCAYAAADUUdBJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
@@ -143,17 +165,11 @@
         WVi7HQRWb3Wr8/ukmY1idVzP/Zf/wMwSE5hFJzCLTmAWncAsuKr8AKet+7vR4mDDAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="gITDetailBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>572, 17</value>
+  <metadata name="bdsGITDetail.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>498, 20</value>
   </metadata>
-  <metadata name="customerBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+  <metadata name="bdsCustomer.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>391, 17</value>
-  </metadata>
-  <metadata name="bdsGIT.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>301, 17</value>
-  </metadata>
-  <metadata name="bunifuDragControl1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>141, 17</value>
   </metadata>
   <data name="btnInsert.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -188,4 +204,13 @@
         XDf7iQtOXHDighMXW4o/H33kS4uWSooAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="bdsGIT.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>301, 17</value>
+  </metadata>
+  <metadata name="bdsTourModel.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>619, 20</value>
+  </metadata>
+  <metadata name="bunifuDragControl1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>141, 17</value>
+  </metadata>
 </root>

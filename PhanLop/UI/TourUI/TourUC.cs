@@ -193,6 +193,7 @@ namespace PhanLop.UI.TourUI
         #endregion
 
         #region TOUR PRICE
+
         private void dtgTourPrice_CurrentCellChanged(object sender, EventArgs e)
         {
             TourPrice tourPrice = bdsTourPrice.Current as TourPrice;
@@ -270,9 +271,11 @@ namespace PhanLop.UI.TourUI
             txtTourPriceTour.Text = "";
             txtTourPriceTour.Focus();
         }
+        
         #endregion
 
         #region LOCATION
+
         private void dtgLocation_CurrentCellChanged(object sender, EventArgs e)
         {
             Location location = bdsLocation.Current as Location;
@@ -283,14 +286,6 @@ namespace PhanLop.UI.TourUI
         private void btnInsertLocationOrderNumber_Click(object sender, EventArgs e)
         {
             addToDTGVTourDetail();
-        }
-
-        private bool isExistLocation(string locationId)
-        {
-            foreach (DataGridViewRow row in dtgTourDetail.Rows)
-                if (row.Cells[3].ToString() == locationId)
-                    return true;
-            return false;
         }
 
         private void btnDeleteLocationOrderNumber_Click(object sender, EventArgs e)
@@ -504,6 +499,14 @@ namespace PhanLop.UI.TourUI
             return result;
         }
 
+        private bool isExistLocation(string locationId)
+        {
+            foreach (DataGridViewRow row in dtgTourDetail.Rows)
+                if (row.Cells[3].ToString() == locationId)
+                    return true;
+            return false;
+        }
+
         private void addToDTGVTourDetail()
         {
             List<TourDetailModel> list = new List<TourDetailModel>();
@@ -519,14 +522,13 @@ namespace PhanLop.UI.TourUI
                 list.Add(t);
             }
 
-            //add list to dgv
+            // add list to dgv
             foreach (TourDetailModel t in list)
             {
                 if (!isExistLocation(t.LocationId))
                 {
                     bdsTourDetailModel.Add(t);
                     dtgTourDetail.Refresh();
-
                 }
             }
         }

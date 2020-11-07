@@ -15,11 +15,11 @@ namespace BUS.Services
     public class TourGuideServices : Services<TourGuide>, ITourGuideServices
     {
         private static TourGuideServices instance;
-        private TourGuideRepository TourGuideRepository;
+        private TourGuideRepository tourGuideRepository;
 
         private TourGuideServices() : base()
         {
-            TourGuideRepository = new TourGuideRepository();
+            tourGuideRepository = new TourGuideRepository();
         }
 
         public static TourGuideServices getInstance()
@@ -31,21 +31,20 @@ namespace BUS.Services
             return instance;
         }
 
-        public bool isICNumberExists(String icNumber)
-        {
-            Expression<Func<TourGuide, bool>> predicate = m => m.ICNumber.Equals(icNumber);
-            var tourGuide = TourGuideRepository.Find(predicate);
-            return tourGuide.FirstOrDefault() == null ? false : true;
-        }
-
         public List<TourGuide> search(String request)
         {
-            return TourGuideRepository.GetAll()
+            return tourGuideRepository.GetAll()
                                       .Where(x => (x.TourGuideId.ToLower().Contains(request.ToLower()) 
                                       || x.LastName.ToLower().Contains(request.ToLower())
                                       || x.FirstName.ToLower().Contains(request.ToLower())))
                                       .ToList();
         }
 
+        public bool isICNumberExist(string icNumber)
+        {
+            Expression<Func<TourGuide, bool>> predicate = m => m.ICNumber.Equals(icNumber);
+            var tourGuide = tourGuideRepository.Find(predicate);
+            return tourGuide.FirstOrDefault() == null ? false : true;
+        }
     }
 }

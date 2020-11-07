@@ -54,10 +54,21 @@ namespace PhanLop.UI.TourGuideUI
             }
         }
 
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void btnMinimize_Click(object sender, EventArgs e)
+        {
+            WindowState = FormWindowState.Minimized;
+        }
+
+        #region TOUR GUIDE
         private void dtgTourGuide_CurrentCellChanged(object sender, EventArgs e)
         {
             TourGuide tourGuide = bdsTourGuide.Current as TourGuide;
-            if(tourGuide != null)
+            if (tourGuide != null)
             {
                 txtTourGuideId.Text = tourGuide.TourGuideId;
                 txtFirstName.Text = tourGuide.FirstName;
@@ -72,19 +83,9 @@ namespace PhanLop.UI.TourGuideUI
             }
         }
 
-        private void btnClose_Click(object sender, EventArgs e)
-        {
-            Application.Exit();
-        }
-
-        private void btnMinimize_Click(object sender, EventArgs e)
-        {
-            WindowState = FormWindowState.Minimized;
-        }
-
         private void btnInsert_Click(object sender, EventArgs e)
         {
-            if(validInput())
+            if (validInput())
             {
                 TourGuide t = new TourGuide();
 
@@ -100,7 +101,8 @@ namespace PhanLop.UI.TourGuideUI
                 t.ICNumber = txtICNumber.Text;
                 t.Birthday = dtpBirthday.Value;
 
-                if (isExistsICNumber(txtICNumber.Text)) {   // call service
+                if (tourGuideServices.isICNumberExist(txtICNumber.Text))
+                {
                     MessageBox.Show("Số chứng minh nhân dân đã tồn tại.");
                     txtICNumber.Focus();
                     return;
@@ -111,6 +113,16 @@ namespace PhanLop.UI.TourGuideUI
                 // reset
                 bdsTourGuide.DataSource = tourGuideServices.GetAll();
                 dtgTourGuide.Refresh();
+
+                // set datagridview to select the last row
+                int totalRows = dtgTourGuide.RowCount;
+                int lastIndex = totalRows - 1;
+
+                if (totalRows > 0 && lastIndex > 0)
+                {
+                    dtgTourGuide.ClearSelection();
+                    dtgTourGuide.Rows[lastIndex].Selected = true;
+                }
 
                 MessageBox.Show("Thêm mới thành công!");
             }
@@ -144,12 +156,12 @@ namespace PhanLop.UI.TourGuideUI
                     if (!tourGuide.ICNumber.Equals(icNumber))
                     {
                         // check the new one is existed
-                        //if (tourGuideServices.isICNumberExist(icNumber))    // service ko co
-                        //{
-                        //    MessageBox.Show("Số chứng minh nhân dân đã tồn tại.");
-                        //    txtICNumber.Focus();
-                        //    return;
-                        //}
+                        if (tourGuideServices.isICNumberExist(icNumber))
+                        {
+                            MessageBox.Show("Số chứng minh nhân dân đã tồn tại.");
+                            txtICNumber.Focus();
+                            return;
+                        }
                     }
 
                     // get the new one
@@ -187,52 +199,9 @@ namespace PhanLop.UI.TourGuideUI
             cbGender.Text = "";
             dtpBirthday.Text = "";
         }
-        
-        private bool isExistGIT(int id)
-        {
-            foreach(TourGuideWithGIT t in bdsTourGuideWithGIT)
-                if (t.GITId == id)
-                    return true;
-            return false;
-        }
+        #endregion
 
-        private bool isExistsICNumber(String icNumber)
-        {
-            if (tourGuideServices.isICNumberExists(icNumber))
-            {
-                MessageBox.Show("CMND đã tồn tại, vui lòng nhập lại");
-                return true;
-            }
-            return false;
-                
-        }
-
-        private void addTGWithGITtoDTG()
-        {
-            List<GroupInclusiveTour> list = new List<GroupInclusiveTour>();
-            foreach(DataGridViewRow r in dtgGroupInclusiveTour.SelectedRows)
-            {
-                GroupInclusiveTour g = new GroupInclusiveTour();
-                g.Id = Int32.Parse(r.Cells[0].Value.ToString());
-                list.Add(g);
-            }
-
-            foreach (GroupInclusiveTour g in list)
-            {
-                if(!isExistGIT(g.Id))
-                {
-                    TourGuideWithGIT t = new TourGuideWithGIT();
-                    t.GITId = g.Id;
-
-                    TourGuide tg = bdsTourGuide.Current as TourGuide;
-                    t.TourGuideId = tg.Id;
-
-                    t.Duty = lbDuty.SelectedItem.ToString();
-                    bdsTourGuideWithGIT.Add(t);
-                    dtgTourGuideWithGIT.Refresh();
-                }
-            }
-        }
+        #region TOUR GUIDE WITH GIT
 
         private void btnInsertTGWithGIT_Click(object sender, EventArgs e)
         {
@@ -249,24 +218,27 @@ namespace PhanLop.UI.TourGuideUI
         private void btnSaveTGWithGIT_Click(object sender, EventArgs e)
         {
             TourGuide tg = bdsTourGuide.Current as TourGuide;
+
             List<TourGuideWithGITModel> old = tourGuideWithGITServices.getByTourGuideId(tg.Id);
-            foreach(TourGuideWithGITModel t in old)
+
+            foreach (TourGuideWithGITModel t in old)
             {
                 tourGuideWithGITServices.Delete(t);
             }
-            if(dtgGroupInclusiveTour.Rows != null)
+
+            if (dtgTourGuideWithGIT.Rows != null)
             {
                 foreach (DataGridViewRow r in dtgTourGuideWithGIT.Rows)
                 {
                     TourGuideWithGIT t = new TourGuideWithGIT();
+
                     t.GITId = Int32.Parse( r.Cells[3].Value.ToString());
                     t.Duty = r.Cells[4].Value.ToString();
-
                     t.TourGuideId = Int32.Parse(r.Cells[2].Value.ToString());
 
                     tourGuideWithGITServices.Insert(t);
                 }
-                MessageBox.Show("Lưu thành công");
+                MessageBox.Show("Lưu thành công!");
             }
         }
 
@@ -284,8 +256,10 @@ namespace PhanLop.UI.TourGuideUI
         {
 
         }
+        #endregion
 
-        #region VALID INPUT
+        #region OTHER FUNCTIONS
+
         private bool validInput()
         {
             lastName = txtLastName.Text;
@@ -322,7 +296,7 @@ namespace PhanLop.UI.TourGuideUI
             }
             else if (!InputChecker.isICNumber(icNumber))
             {
-                MessageBox.Show("Số chứng minh nhân dân phải từ 9-12 số.");
+                MessageBox.Show("Số chứng minh nhân dân phải 9 hoặc 12 số.");
                 txtICNumber.Focus();
                 return false;
             }
@@ -334,8 +308,11 @@ namespace PhanLop.UI.TourGuideUI
         {
             if (lbDuty.SelectedItem != null)
                 return true;
-            MessageBox.Show("Vui lòng chọn nhiệm vụ");
-            return false;
+            else
+            {
+                MessageBox.Show("Vui lòng chọn nhiệm vụ.");
+                return false;
+            }
         }
 
         private string generateTourGuideId(string firstName, string lastName, string icNumber, DateTime birthDay)
@@ -360,6 +337,44 @@ namespace PhanLop.UI.TourGuideUI
                      icNumber.ToUpper();
 
             return result;
+        }
+
+        private bool isExistGIT(int id)
+        {
+            foreach (TourGuideWithGIT t in bdsTourGuideWithGIT)
+                if (t.GITId == id)
+                    return true;
+            return false;
+        }
+
+        private void addTGWithGITtoDTG()
+        {
+            List<GroupInclusiveTour> list = new List<GroupInclusiveTour>();
+
+            foreach (DataGridViewRow r in dtgGroupInclusiveTour.SelectedRows)
+            {
+                GroupInclusiveTour g = new GroupInclusiveTour();
+                g.Id = Int32.Parse(r.Cells[0].Value.ToString());
+                list.Add(g);
+            }
+
+            foreach (GroupInclusiveTour g in list)
+            {
+                if (!isExistGIT(g.Id))
+                {
+                    TourGuideWithGIT t = new TourGuideWithGIT();
+                    t.GITId = g.Id;
+
+                    TourGuide tg = bdsTourGuide.Current as TourGuide;
+                    t.TourGuideId = tg.Id;
+
+                    t.Duty = lbDuty.SelectedItem.ToString();
+
+                    // reset
+                    bdsTourGuideWithGIT.Add(t);
+                    dtgTourGuideWithGIT.Refresh();
+                }
+            }
         }
         #endregion
     }

@@ -106,7 +106,7 @@ namespace PhanLop.UI.CustomerUI
                 if (totalRows > 0 && lastIndex > 0)
                 {
                     dtgCustomer.ClearSelection();
-                    dtgCustomer.SelectedRows[lastIndex].Selected = true;
+                    dtgCustomer.Rows[lastIndex].Selected = true;
                 }
 
                 MessageBox.Show("Thêm khách du lịch thành công!");
@@ -215,7 +215,7 @@ namespace PhanLop.UI.CustomerUI
             }
             else if (!InputChecker.isICNumber(customerICNumber))
             {
-                MessageBox.Show("Số chứng minh nhân dân phải từ 9-12 số.");
+                MessageBox.Show("Số chứng minh nhân dân phải từ 9 hoặc 12 số.");
                 txtICNumber.Focus();
                 return false;
             }

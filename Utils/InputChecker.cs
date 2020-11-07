@@ -14,7 +14,7 @@ namespace Utils
         private static readonly string NUMBER_PATTERN = @"^[0-9]+$";
         private static readonly string WORD_PATTERN = @"^[\p{L}\s]+$";    // p{L} is for unicode
         private static readonly string PHONE_NUMBER_PATTERN = @"^[0-9]{10}$";
-        private static readonly string IDENTITY_CARD_PATTERN = @"^[0-9]{9,12}$";
+        private static readonly string IDENTITY_CARD_PATTERN = @"^([0-9]{9})$|^([0-9]{12})$";
 
         // regex-es
         private static readonly Regex WORD_REGEX = new Regex(WORD_PATTERN, RegexOptions.Compiled);
