@@ -34,15 +34,17 @@ namespace PhanLop.UI.ExpenseUI
             InitializeComponent();
         }
 
+        private void ExpenseUC_Load(object sender, EventArgs e)
+        {
+            loadData();
+        }
+
         public void loadData()
         {
             bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
-        }
 
-        private void ExpenseUC_Load(object sender, EventArgs e)
-        {
-            bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
-            cbExpenseTypeName.DataSource = expenseTypeServices.GetAll();
+            bdsExpenseType.DataSource = expenseTypeServices.GetAll();
+            cbExpenseTypeName.DataSource = bdsExpenseType;
         }
 
         #region EXPENSE
@@ -55,8 +57,12 @@ namespace PhanLop.UI.ExpenseUI
                 txtExpenseId.Text = expense.ExpenseId.ToString();
                 txtExpenseTypeId.Text = expense.ExpenseType.ExpenseTypeId;
                 cbExpenseTypeName.SelectedValue = expense.ExpenseType.ExpenseTypeName;
-                txtExpenseValue.Text = formatMoney(expense.Value);
-                txtTotal.Text = formatMoney(expenseServices.GetSumValueByETIdAndGITId(expense.ExpenseTypeId, expense.GITId));
+                txtExpenseValue.Text = expense.Value.ToString();
+
+                total = FormatMoney.format(expenseServices.
+                                           GetSumValueByETIdAndGITId(expense.ExpenseTypeId,
+                                           expense.GITId));
+                txtTotal.Text = total;
             }
         }
 
@@ -66,7 +72,7 @@ namespace PhanLop.UI.ExpenseUI
             {
                 Expense expense = new Expense();
                 expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
-                expense.Value = moneyStringToNumber(txtExpenseValue.Text);
+                expense.Value = FormatMoney.moneyStringToNumber(txtExpenseValue.Text);
                 expense.GITId = groupInclusiveTour.Id;
                 expenseServices.Insert(expense);
 
@@ -84,7 +90,7 @@ namespace PhanLop.UI.ExpenseUI
                     dtgExpenseList.Rows[lastIndex].Selected = true;
                 }
 
-                MessageBox.Show("Thêm chi phí theo đoàn khách thành công.");
+                MessageBox.Show("Thêm chi phí theo đoàn khách thành công!");
             }
         }
 
@@ -93,7 +99,7 @@ namespace PhanLop.UI.ExpenseUI
             if (validateInputForExpense())
             {
                 Expense expense = bdsExpense.Current as Expense;
-                expense.Value = moneyStringToNumber(txtExpenseValue.Text);
+                expense.Value = FormatMoney.moneyStringToNumber(txtExpenseValue.Text);
                 expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
 
                 expenseServices.Update(expense);
@@ -102,7 +108,7 @@ namespace PhanLop.UI.ExpenseUI
                 bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
                 dtgExpenseList.Refresh();
 
-                MessageBox.Show("Sửa chi phí theo đoàn thành công");
+                MessageBox.Show("Sửa chi phí theo đoàn thành công!");
             }
         }
 
@@ -112,11 +118,6 @@ namespace PhanLop.UI.ExpenseUI
             txtExpenseId.Text = "";
             txtExpenseTypeId.Text = "";
             txtTotal.Text = "";
-        }
-
-        private void cbExpenseTypeName_SelectedValueChanged(object sender, EventArgs e)
-        {
-            txtExpenseTypeId.Text = expenseTypeServices.GetTypeIdFromName(cbExpenseTypeName.SelectedValue.ToString());
         }
 
         private void btnDeleteExpense_Click(object sender, EventArgs e)
@@ -180,16 +181,6 @@ namespace PhanLop.UI.ExpenseUI
         #endregion
 
         #region OTHER FUNCTIONS
-
-        private string formatMoney(double money)
-        {
-            return String.Format("{0:0,0}", money);
-        }
-
-        private double moneyStringToNumber(string money)
-        {
-            return Convert.ToDouble(money, culture);
-        }
 
         private bool validateInputForExpense()
         {

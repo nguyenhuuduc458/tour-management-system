@@ -29,6 +29,7 @@ namespace DTO
         public virtual DbSet<Expense> Expenses { get; set; }
         public virtual DbSet<ExpenseType> ExpenseTypes { get; set; }
         public virtual DbSet<GITDetail> GITDetails { get; set; }
+        public virtual DbSet<GITType> GITTypes { get; set; }
         public virtual DbSet<GroupInclusiveTour> GroupInclusiveTours { get; set; }
         public virtual DbSet<Location> Locations { get; set; }
         public virtual DbSet<Tour> Tours { get; set; }

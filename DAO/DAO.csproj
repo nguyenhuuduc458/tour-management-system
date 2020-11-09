@@ -68,6 +68,7 @@
     <Compile Include="Repository\TourGuideWithGITRepository.cs" />
     <Compile Include="Repository\TourPriceRepository.cs" />
     <Compile Include="Repository\LocationRepository.cs" />
+    <Compile Include="Repository\GITTypeRepository.cs" />
     <Compile Include="Repository\TourTypeRepository.cs" />
     <Compile Include="Repository\TourGuideRepository.cs" />
     <Compile Include="Repository\TourDetailRepository.cs" />

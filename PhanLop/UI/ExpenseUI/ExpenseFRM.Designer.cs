@@ -232,6 +232,7 @@
             this.btnReturn.Size = new System.Drawing.Size(135, 46);
             this.btnReturn.TabIndex = 19;
             this.btnReturn.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
             // 
             // ExpenseFRM
             // 

@@ -117,4 +117,44 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnInsertGITType.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAFcAAAAuCAYAAABd5YVlAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEgSURBVGhD7doxSkNBGEVhN2BplR24AxsrQbIASyELEFtt
+        RDdgo4WFVnYWQkobG2tRDCGIElFCUFLIoIgElF/G90gWMDndOXCbme5jyplLKYVjJi44ccGJC05ccOKC
+        m+C2L4exutGL+eVrV7BseHw+mOKeXQyjuXkfV7cfYWVlw9ZeP/ZPnyvcpVY37h6/6msrLX3+RKN5U+Hm
+        52yzLZuKCyUumLhg4oKJCyYumLhg4oKJCyYumLhg4oKJCyYumLhg4oKJCyYumLhg4oKJCyYumLhg4oKJ
+        CyYumLhg4oJNcBfXOvHyOq6PrbTv8W8srNS/HHePnmLrcFBfWWkn7VGs7zxUuHnbB/3/p+zKl2HfRu9T
+        XDf7iQtOXHDighMXW4o/H33kS4uWSooAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btnUpdateGITType.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAGcAAAAuCAYAAAA1FgddAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEkSURBVHhe7dsxSkNBGEVhN2Bp5Q7cgY2VIFmApZAFiK1p
+        xGzARgsLrexSCCltbKwloogEJaKEoKSQQZEQUH4Z3yNZwpziHLjNTPkx5SyklMIxJw544oAnDnjigCcO
+        eDOc7uUoNrYfYnHt2hVcNjg5H85xOhejaOz04+rmM6xs2aDZHsTB2UuFs9q8j9un7/raSpe+fmK50atw
+        8nMyVtlEHGjigBMHnDjgxAEnDjhxwIkDThxw4oATB5w44MQBJw44ccCJA04ccOKAEwecOODEAScOOHHA
+        iQNOHHDigBMHnDjgZjgrm3fx+jatj610k+lvLK3Xvwz2j59j92hYX1npTrvj2Np7rHDyWoeD/6fkyi/D
+        vI8/5jiON3HAEwc8ccATB7sUf2RJ/cBBlu/LAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="btnClearGITType.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAFcAAAAuCAYAAABd5YVlAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEgSURBVGhD7doxSkNBGEVhN2BplR24AxsrQbIASyELEFtt
+        RDdgo4WFVnYWQkobG2tRDCGIElFCUFLIoIgElF/G90gWMDndOXCbme5jyplLKYVjJi44ccGJC05ccOKC
+        m+C2L4exutGL+eVrV7BseHw+mOKeXQyjuXkfV7cfYWVlw9ZeP/ZPnyvcpVY37h6/6msrLX3+RKN5U+Hm
+        52yzLZuKCyUumLhg4oKJCyYumLhg4oKJCyYumLhg4oKJCyYumLhg4oKJCyYumLhg4oKJCyYumLhg4oKJ
+        CyYumLhg4oJNcBfXOvHyOq6PrbTv8W8srNS/HHePnmLrcFBfWWkn7VGs7zxUuHnbB/3/p+zKl2HfRu9T
+        XDf7iQtOXHDighMXW4o/H33kS4uWSooAAAAASUVORK5CYII=
+</value>
+  </data>
+  <metadata name="bdsGITType.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>25, 16</value>
+  </metadata>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>72</value>
+  </metadata>
 </root>

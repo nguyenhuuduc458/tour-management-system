@@ -64,6 +64,11 @@ namespace PhanLop.UI.TourGuideUI
             WindowState = FormWindowState.Minimized;
         }
 
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
         #region TOUR GUIDE
         private void dtgTourGuide_CurrentCellChanged(object sender, EventArgs e)
         {
@@ -99,7 +104,7 @@ namespace PhanLop.UI.TourGuideUI
                 t.PhoneNumber = txtPhoneNumber.Text;
                 t.Gender = cbGender.Text;
                 t.ICNumber = txtICNumber.Text;
-                t.Birthday = dtpBirthday.Value;
+                t.Birthday = dtpBirthday.Value.Date;
 
                 if (tourGuideServices.isICNumberExist(txtICNumber.Text))
                 {
@@ -138,7 +143,7 @@ namespace PhanLop.UI.TourGuideUI
             firstName = txtFirstName.Text;
             lastName = txtLastName.Text;
             gender = cbGender.SelectedItem.ToString();
-            birthDay = dtpBirthday.Value;
+            birthDay = dtpBirthday.Value.Date;
             phoneNumber = txtPhoneNumber.Text;
 
             if (validInput())
@@ -199,27 +204,7 @@ namespace PhanLop.UI.TourGuideUI
             cbGender.Text = "";
             dtpBirthday.Text = "";
         }
-        #endregion
-        
-        private bool isExistGIT(int id)
-        {
-            foreach(TourGuideWithGIT t in bdsTourGuideWithGIT)
-                if (t.GITId == id)
-                    return true;
-            return false;
-        }
-
-
-        private bool isExistsICNumber(String icNumber)
-        {
-            if (tourGuideServices.isICNumberExist(icNumber))
-            {
-                MessageBox.Show("CMND đã tồn tại, vui lòng nhập lại");
-                return true;
-            }
-            return false;
-                
-        }
+        #endregion 
 
         private void addTGWithGITtoDTG()
         {
@@ -391,6 +376,15 @@ namespace PhanLop.UI.TourGuideUI
             return result;
         }
 
+        private bool isExistGIT(int id)
+        {
+            foreach (TourGuideWithGIT t in bdsTourGuideWithGIT)
+                if (t.GITId == id)
+                    return true;
+            return false;
+        }
+
         #endregion
+
     }
 }

@@ -28,7 +28,7 @@ namespace DTO
         public string TourDep { get; set; }
         public string TourDes { get; set; }
         public int TourTypeId { get; set; }
-        public Nullable<int> TourPriceId { get; set; }
+        public int TourPriceId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GroupInclusiveTour> GroupInclusiveTours { get; set; }

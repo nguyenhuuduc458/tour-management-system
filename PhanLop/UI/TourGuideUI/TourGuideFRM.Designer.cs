@@ -44,6 +44,7 @@
             this.lblShow = new System.Windows.Forms.Label();
             this.cbShow = new MetroFramework.Controls.MetroComboBox();
             this.searchPanel = new System.Windows.Forms.Panel();
+            this.txtSearch = new System.Windows.Forms.TextBox();
             this.lblSearchTour = new System.Windows.Forms.Label();
             this.buttonPanelTour = new System.Windows.Forms.Panel();
             this.btnInsert = new Bunifu.Framework.UI.BunifuThinButton2();
@@ -79,6 +80,11 @@
             this.lblTourGuideId = new System.Windows.Forms.Label();
             this.lblTourGuideWithGITList = new System.Windows.Forms.Label();
             this.dtgTourGuideWithGIT = new System.Windows.Forms.DataGridView();
+            this.gITIdStringDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourGuideIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dutyDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsTourGuideWithGIT = new System.Windows.Forms.BindingSource(this.components);
             this.lblGITList = new System.Windows.Forms.Label();
             this.dtgGroupInclusiveTour = new System.Windows.Forms.DataGridView();
@@ -92,11 +98,13 @@
             this.expensesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsGroupInclusiveTour = new System.Windows.Forms.BindingSource(this.components);
             this.searchGITPanel = new System.Windows.Forms.Panel();
+            this.txtSearchGIT = new System.Windows.Forms.TextBox();
             this.lblSearchGIT = new System.Windows.Forms.Label();
             this.showGITPanel = new System.Windows.Forms.Panel();
             this.lblShowGIT = new System.Windows.Forms.Label();
             this.cbShowGIT = new MetroFramework.Controls.MetroComboBox();
             this.searchTGWithGITPanel = new System.Windows.Forms.Panel();
+            this.txtSearchTourGuideWithGIT = new System.Windows.Forms.TextBox();
             this.lblSearchTourGuideWithGIT = new System.Windows.Forms.Label();
             this.showTGWithGITPanel = new System.Windows.Forms.Panel();
             this.lblShowTourGuideWithGIT = new System.Windows.Forms.Label();
@@ -106,15 +114,7 @@
             this.btnSaveTGWithGIT = new Bunifu.Framework.UI.BunifuThinButton2();
             this.grpDutyList = new System.Windows.Forms.GroupBox();
             this.lbDuty = new System.Windows.Forms.ListBox();
-            this.txtSearch = new System.Windows.Forms.TextBox();
             this.btnReturn = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.txtSearchGIT = new System.Windows.Forms.TextBox();
-            this.txtSearchTourGuideWithGIT = new System.Windows.Forms.TextBox();
-            this.gITIdStringDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourGuideIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dutyDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.topPanel.SuspendLayout();
             this.showPanel.SuspendLayout();
             this.searchPanel.SuspendLayout();
@@ -298,6 +298,15 @@
             this.searchPanel.Name = "searchPanel";
             this.searchPanel.Size = new System.Drawing.Size(237, 32);
             this.searchPanel.TabIndex = 16;
+            // 
+            // txtSearch
+            // 
+            this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearch.Location = new System.Drawing.Point(73, 4);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(156, 24);
+            this.txtSearch.TabIndex = 22;
+            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
             // 
             // lblSearchTour
             // 
@@ -828,6 +837,44 @@
             this.dtgTourGuideWithGIT.Size = new System.Drawing.Size(364, 212);
             this.dtgTourGuideWithGIT.TabIndex = 21;
             // 
+            // gITIdStringDataGridViewTextBoxColumn
+            // 
+            this.gITIdStringDataGridViewTextBoxColumn.DataPropertyName = "GITName";
+            this.gITIdStringDataGridViewTextBoxColumn.HeaderText = "Tên đoàn";
+            this.gITIdStringDataGridViewTextBoxColumn.Name = "gITIdStringDataGridViewTextBoxColumn";
+            this.gITIdStringDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // idDataGridViewTextBoxColumn1
+            // 
+            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn1.HeaderText = "Id";
+            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
+            this.idDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn1.Visible = false;
+            // 
+            // tourGuideIdDataGridViewTextBoxColumn1
+            // 
+            this.tourGuideIdDataGridViewTextBoxColumn1.DataPropertyName = "TourGuideId";
+            this.tourGuideIdDataGridViewTextBoxColumn1.HeaderText = "TourGuideId";
+            this.tourGuideIdDataGridViewTextBoxColumn1.Name = "tourGuideIdDataGridViewTextBoxColumn1";
+            this.tourGuideIdDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.tourGuideIdDataGridViewTextBoxColumn1.Visible = false;
+            // 
+            // gITIdDataGridViewTextBoxColumn
+            // 
+            this.gITIdDataGridViewTextBoxColumn.DataPropertyName = "GITId";
+            this.gITIdDataGridViewTextBoxColumn.HeaderText = "GITId";
+            this.gITIdDataGridViewTextBoxColumn.Name = "gITIdDataGridViewTextBoxColumn";
+            this.gITIdDataGridViewTextBoxColumn.ReadOnly = true;
+            this.gITIdDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // dutyDataGridViewTextBoxColumn
+            // 
+            this.dutyDataGridViewTextBoxColumn.DataPropertyName = "Duty";
+            this.dutyDataGridViewTextBoxColumn.HeaderText = "Nhiệm vụ";
+            this.dutyDataGridViewTextBoxColumn.Name = "dutyDataGridViewTextBoxColumn";
+            this.dutyDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
             // bdsTourGuideWithGIT
             // 
             this.bdsTourGuideWithGIT.DataSource = typeof(DTO.Models.TourGuideWithGITModel);
@@ -972,6 +1019,15 @@
             this.searchGITPanel.Size = new System.Drawing.Size(232, 37);
             this.searchGITPanel.TabIndex = 25;
             // 
+            // txtSearchGIT
+            // 
+            this.txtSearchGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchGIT.Location = new System.Drawing.Point(73, 5);
+            this.txtSearchGIT.Name = "txtSearchGIT";
+            this.txtSearchGIT.Size = new System.Drawing.Size(156, 24);
+            this.txtSearchGIT.TabIndex = 23;
+            this.txtSearchGIT.TextChanged += new System.EventHandler(this.txtSearchGIT_TextChanged);
+            // 
             // lblSearchGIT
             // 
             this.lblSearchGIT.AutoSize = true;
@@ -1036,6 +1092,15 @@
             this.searchTGWithGITPanel.Name = "searchTGWithGITPanel";
             this.searchTGWithGITPanel.Size = new System.Drawing.Size(232, 37);
             this.searchTGWithGITPanel.TabIndex = 21;
+            // 
+            // txtSearchTourGuideWithGIT
+            // 
+            this.txtSearchTourGuideWithGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchTourGuideWithGIT.Location = new System.Drawing.Point(73, 5);
+            this.txtSearchTourGuideWithGIT.Name = "txtSearchTourGuideWithGIT";
+            this.txtSearchTourGuideWithGIT.Size = new System.Drawing.Size(156, 24);
+            this.txtSearchTourGuideWithGIT.TabIndex = 23;
+            this.txtSearchTourGuideWithGIT.TextChanged += new System.EventHandler(this.txtSearchTourGuideWithGIT_TextChanged);
             // 
             // lblSearchTourGuideWithGIT
             // 
@@ -1198,15 +1263,6 @@
             this.lbDuty.Size = new System.Drawing.Size(207, 209);
             this.lbDuty.TabIndex = 0;
             // 
-            // txtSearch
-            // 
-            this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearch.Location = new System.Drawing.Point(73, 4);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(156, 24);
-            this.txtSearch.TabIndex = 22;
-            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
-            // 
             // btnReturn
             // 
             this.btnReturn.ActiveBorderThickness = 1;
@@ -1231,62 +1287,7 @@
             this.btnReturn.Size = new System.Drawing.Size(135, 46);
             this.btnReturn.TabIndex = 30;
             this.btnReturn.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // txtSearchGIT
-            // 
-            this.txtSearchGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchGIT.Location = new System.Drawing.Point(73, 5);
-            this.txtSearchGIT.Name = "txtSearchGIT";
-            this.txtSearchGIT.Size = new System.Drawing.Size(156, 24);
-            this.txtSearchGIT.TabIndex = 23;
-            this.txtSearchGIT.TextChanged += new System.EventHandler(this.txtSearchGIT_TextChanged);
-            // 
-            // txtSearchTourGuideWithGIT
-            // 
-            this.txtSearchTourGuideWithGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchTourGuideWithGIT.Location = new System.Drawing.Point(73, 5);
-            this.txtSearchTourGuideWithGIT.Name = "txtSearchTourGuideWithGIT";
-            this.txtSearchTourGuideWithGIT.Size = new System.Drawing.Size(156, 24);
-            this.txtSearchTourGuideWithGIT.TabIndex = 23;
-            this.txtSearchTourGuideWithGIT.TextChanged += new System.EventHandler(this.txtSearchTourGuideWithGIT_TextChanged);
-            // 
-            // gITIdStringDataGridViewTextBoxColumn
-            // 
-            this.gITIdStringDataGridViewTextBoxColumn.DataPropertyName = "GITName";
-            this.gITIdStringDataGridViewTextBoxColumn.HeaderText = "Tên đoàn";
-            this.gITIdStringDataGridViewTextBoxColumn.Name = "gITIdStringDataGridViewTextBoxColumn";
-            this.gITIdStringDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // idDataGridViewTextBoxColumn1
-            // 
-            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn1.HeaderText = "Id";
-            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
-            this.idDataGridViewTextBoxColumn1.ReadOnly = true;
-            this.idDataGridViewTextBoxColumn1.Visible = false;
-            // 
-            // tourGuideIdDataGridViewTextBoxColumn1
-            // 
-            this.tourGuideIdDataGridViewTextBoxColumn1.DataPropertyName = "TourGuideId";
-            this.tourGuideIdDataGridViewTextBoxColumn1.HeaderText = "TourGuideId";
-            this.tourGuideIdDataGridViewTextBoxColumn1.Name = "tourGuideIdDataGridViewTextBoxColumn1";
-            this.tourGuideIdDataGridViewTextBoxColumn1.ReadOnly = true;
-            this.tourGuideIdDataGridViewTextBoxColumn1.Visible = false;
-            // 
-            // gITIdDataGridViewTextBoxColumn
-            // 
-            this.gITIdDataGridViewTextBoxColumn.DataPropertyName = "GITId";
-            this.gITIdDataGridViewTextBoxColumn.HeaderText = "GITId";
-            this.gITIdDataGridViewTextBoxColumn.Name = "gITIdDataGridViewTextBoxColumn";
-            this.gITIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.gITIdDataGridViewTextBoxColumn.Visible = false;
-            // 
-            // dutyDataGridViewTextBoxColumn
-            // 
-            this.dutyDataGridViewTextBoxColumn.DataPropertyName = "Duty";
-            this.dutyDataGridViewTextBoxColumn.HeaderText = "Nhiệm vụ";
-            this.dutyDataGridViewTextBoxColumn.Name = "dutyDataGridViewTextBoxColumn";
-            this.dutyDataGridViewTextBoxColumn.ReadOnly = true;
+            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
             // 
             // TourGuideFRM
             // 

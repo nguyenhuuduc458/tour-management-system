@@ -33,7 +33,7 @@
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="ExpenseTypeId" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="ExpenseTypeName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ExpenseTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="GITDetail">
           <Key>
@@ -44,6 +44,14 @@
           <Property Name="GITId" Type="int" Nullable="false" />
           <Property Name="Note" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="GITType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GITTypeId" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="GITTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
         <EntityType Name="GroupInclusiveTour">
           <Key>
             <PropertyRef Name="Id" />
@@ -51,9 +59,10 @@
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="GITId" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="GITName" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="TourId" Type="int" Nullable="false" />
           <Property Name="StartDate" Type="datetime" Nullable="false" />
           <Property Name="EndDate" Type="datetime" Nullable="false" />
+          <Property Name="TourId" Type="int" Nullable="false" />
+          <Property Name="GITTypeId" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="Location">
           <Key>
@@ -74,7 +83,7 @@
           <Property Name="TourDep" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="TourDes" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="TourTypeId" Type="int" Nullable="false" />
-          <Property Name="TourPriceId" Type="int" />
+          <Property Name="TourPriceId" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TourDetail">
           <Key>
@@ -148,6 +157,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_GIT_GITType">
+          <End Role="GITType" Type="Self.GITType" Multiplicity="1" />
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GITType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GroupInclusiveTour">
+              <PropertyRef Name="GITTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_GIT_Tour">
           <End Role="Tour" Type="Self.Tour" Multiplicity="1" />
           <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="*" />
@@ -185,7 +206,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Tour_TourPrice">
-          <End Role="TourPrice" Type="Self.TourPrice" Multiplicity="0..1" />
+          <End Role="TourPrice" Type="Self.TourPrice" Multiplicity="1" />
           <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TourPrice">
@@ -261,6 +282,7 @@
           <EntitySet Name="Expense" EntityType="Self.Expense" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ExpenseType" EntityType="Self.ExpenseType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GITDetail" EntityType="Self.GITDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GITType" EntityType="Self.GITType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GroupInclusiveTour" EntityType="Self.GroupInclusiveTour" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Location" EntityType="Self.Location" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Tour" EntityType="Self.Tour" Schema="dbo" store:Type="Tables" />
@@ -276,6 +298,10 @@
           <AssociationSet Name="FK_Expense_GIT" Association="Self.FK_Expense_GIT">
             <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTour" />
             <End Role="Expense" EntitySet="Expense" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GIT_GITType" Association="Self.FK_GIT_GITType">
+            <End Role="GITType" EntitySet="GITType" />
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTour" />
           </AssociationSet>
           <AssociationSet Name="FK_GIT_Tour" Association="Self.FK_GIT_Tour">
             <End Role="Tour" EntitySet="Tour" />
@@ -350,7 +376,7 @@
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="ExpenseTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="ExpenseTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ExpenseTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Expenses" Relationship="Self.FK_Expense_ExpenseType" FromRole="ExpenseType" ToRole="Expense" />
         </EntityType>
         <EntityType Name="GITDetail">
@@ -364,6 +390,15 @@
           <NavigationProperty Name="Customer" Relationship="Self.FK_GITDetail_Customer" FromRole="GITDetail" ToRole="Customer" />
           <NavigationProperty Name="GroupInclusiveTour" Relationship="Self.FK_GITDetail_GITId" FromRole="GITDetail" ToRole="GroupInclusiveTour" />
         </EntityType>
+        <EntityType Name="GITType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GITTypeId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="GITTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="GroupInclusiveTours" Relationship="Self.FK_GIT_GITType" FromRole="GITType" ToRole="GroupInclusiveTour" />
+        </EntityType>
         <EntityType Name="GroupInclusiveTour">
           <Key>
             <PropertyRef Name="Id" />
@@ -371,11 +406,13 @@
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="GITId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="GITName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="TourId" Type="Int32" Nullable="false" />
           <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TourId" Type="Int32" Nullable="false" />
+          <Property Name="GITTypeId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Expenses" Relationship="Self.FK_Expense_GIT" FromRole="GroupInclusiveTour" ToRole="Expense" />
           <NavigationProperty Name="GITDetails" Relationship="Self.FK_GITDetail_GITId" FromRole="GroupInclusiveTour" ToRole="GITDetail" />
+          <NavigationProperty Name="GITType" Relationship="Self.FK_GIT_GITType" FromRole="GroupInclusiveTour" ToRole="GITType" />
           <NavigationProperty Name="Tour" Relationship="Self.FK_GIT_Tour" FromRole="GroupInclusiveTour" ToRole="Tour" />
           <NavigationProperty Name="TourGuideWithGITs" Relationship="Self.FK_TourGuideWithGIT_GIT" FromRole="GroupInclusiveTour" ToRole="TourGuideWithGIT" />
         </EntityType>
@@ -399,7 +436,7 @@
           <Property Name="TourDep" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TourDes" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="TourTypeId" Type="Int32" Nullable="false" />
-          <Property Name="TourPriceId" Type="Int32" />
+          <Property Name="TourPriceId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="GroupInclusiveTours" Relationship="Self.FK_GIT_Tour" FromRole="Tour" ToRole="GroupInclusiveTour" />
           <NavigationProperty Name="TourPrice" Relationship="Self.FK_Tour_TourPrice" FromRole="Tour" ToRole="TourPrice" />
           <NavigationProperty Name="TourType" Relationship="Self.FK_Tour_TourType" FromRole="Tour" ToRole="TourType" />
@@ -508,6 +545,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_GIT_GITType">
+          <End Role="GITType" Type="Self.GITType" Multiplicity="1" />
+          <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GITType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="GroupInclusiveTour">
+              <PropertyRef Name="GITTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_GIT_Tour">
           <End Role="Tour" Type="Self.Tour" Multiplicity="1" />
           <End Role="GroupInclusiveTour" Type="Self.GroupInclusiveTour" Multiplicity="*" />
@@ -545,7 +594,7 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Tour_TourPrice">
-          <End Role="TourPrice" Type="Self.TourPrice" Multiplicity="0..1" />
+          <End Role="TourPrice" Type="Self.TourPrice" Multiplicity="1" />
           <End Role="Tour" Type="Self.Tour" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TourPrice">
@@ -597,6 +646,7 @@
           <EntitySet Name="Expenses" EntityType="Self.Expense" />
           <EntitySet Name="ExpenseTypes" EntityType="Self.ExpenseType" />
           <EntitySet Name="GITDetails" EntityType="Self.GITDetail" />
+          <EntitySet Name="GITTypes" EntityType="Self.GITType" />
           <EntitySet Name="GroupInclusiveTours" EntityType="Self.GroupInclusiveTour" />
           <EntitySet Name="Locations" EntityType="Self.Location" />
           <EntitySet Name="Tours" EntityType="Self.Tour" />
@@ -620,6 +670,10 @@
           <AssociationSet Name="FK_GITDetail_GITId" Association="Self.FK_GITDetail_GITId">
             <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTours" />
             <End Role="GITDetail" EntitySet="GITDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_GIT_GITType" Association="Self.FK_GIT_GITType">
+            <End Role="GITType" EntitySet="GITTypes" />
+            <End Role="GroupInclusiveTour" EntitySet="GroupInclusiveTours" />
           </AssociationSet>
           <AssociationSet Name="FK_GIT_Tour" Association="Self.FK_GIT_Tour">
             <End Role="Tour" EntitySet="Tours" />
@@ -699,15 +753,25 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="GITTypes">
+            <EntityTypeMapping TypeName="TourManagementModel.GITType">
+              <MappingFragment StoreEntitySet="GITType">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="GITTypeId" ColumnName="GITTypeId" />
+                <ScalarProperty Name="GITTypeName" ColumnName="GITTypeName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="GroupInclusiveTours">
             <EntityTypeMapping TypeName="TourManagementModel.GroupInclusiveTour">
               <MappingFragment StoreEntitySet="GroupInclusiveTour">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="GITId" ColumnName="GITId" />
                 <ScalarProperty Name="GITName" ColumnName="GITName" />
-                <ScalarProperty Name="TourId" ColumnName="TourId" />
                 <ScalarProperty Name="StartDate" ColumnName="StartDate" />
                 <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="TourId" ColumnName="TourId" />
+                <ScalarProperty Name="GITTypeId" ColumnName="GITTypeId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

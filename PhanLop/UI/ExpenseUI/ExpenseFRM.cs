@@ -44,5 +44,10 @@ namespace PhanLop.UI.ExpenseUI
             contentPanel.Controls.Clear();
             contentPanel.Controls.Add(new ExpenseTypeUC());
         }
+
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

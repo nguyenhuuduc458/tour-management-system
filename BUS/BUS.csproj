@@ -66,6 +66,7 @@
     <Compile Include="Services\TourDetailServices.cs" />
     <Compile Include="Services\TourPriceServices.cs" />
     <Compile Include="Services\LocationServices.cs" />
+    <Compile Include="Services\GITTypeServices.cs" />
     <Compile Include="Services\TourTypeServices.cs" />
     <Compile Include="Services\TourServices.cs" />
     <Compile Include="Services\CustomerServices.cs" />

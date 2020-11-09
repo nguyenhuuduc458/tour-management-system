@@ -57,6 +57,7 @@
             this.btnDeleteExpense = new Bunifu.Framework.UI.BunifuFlatButton();
             this.buttonPanelExpense = new System.Windows.Forms.Panel();
             this.searchExpensePanel = new System.Windows.Forms.Panel();
+            this.txtSearchExpense = new System.Windows.Forms.TextBox();
             this.lblSearchExpense = new System.Windows.Forms.Label();
             this.dtgExpenseList = new System.Windows.Forms.DataGridView();
             this.gITIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -77,12 +78,12 @@
             this.tourIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsGIT = new System.Windows.Forms.BindingSource(this.components);
             this.searchGITPanel = new System.Windows.Forms.Panel();
+            this.txtSearchGIT = new System.Windows.Forms.TextBox();
             this.lblSearchGIT = new System.Windows.Forms.Label();
             this.showGITPanel = new System.Windows.Forms.Panel();
             this.lblShowExpense = new System.Windows.Forms.Label();
             this.cbShowGIT = new MetroFramework.Controls.MetroComboBox();
-            this.txtSearchGIT = new System.Windows.Forms.TextBox();
-            this.txtSearchExpense = new System.Windows.Forms.TextBox();
+            this.bdsExpenseType = new System.Windows.Forms.BindingSource(this.components);
             this.cardExpenseInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsExpense)).BeginInit();
             this.buttonPanelExpense.SuspendLayout();
@@ -93,6 +94,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.bdsGIT)).BeginInit();
             this.searchGITPanel.SuspendLayout();
             this.showGITPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsExpenseType)).BeginInit();
             this.SuspendLayout();
             // 
             // cardExpenseInfo
@@ -184,6 +186,7 @@
             // 
             // cbExpenseTypeName
             // 
+            this.cbExpenseTypeName.DataSource = this.bdsExpenseType;
             this.cbExpenseTypeName.DisplayMember = "ExpenseTypeName";
             this.cbExpenseTypeName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbExpenseTypeName.FormattingEnabled = true;
@@ -191,8 +194,7 @@
             this.cbExpenseTypeName.Name = "cbExpenseTypeName";
             this.cbExpenseTypeName.Size = new System.Drawing.Size(315, 26);
             this.cbExpenseTypeName.TabIndex = 25;
-            this.cbExpenseTypeName.ValueMember = "ExpenseTypeName";
-            this.cbExpenseTypeName.SelectedValueChanged += new System.EventHandler(this.cbExpenseTypeName_SelectedValueChanged);
+            this.cbExpenseTypeName.ValueMember = "ExpenseTypeId";
             // 
             // lblPriceCurrency
             // 
@@ -409,6 +411,15 @@
             this.searchExpensePanel.Name = "searchExpensePanel";
             this.searchExpensePanel.Size = new System.Drawing.Size(232, 37);
             this.searchExpensePanel.TabIndex = 9;
+            // 
+            // txtSearchExpense
+            // 
+            this.txtSearchExpense.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchExpense.Location = new System.Drawing.Point(73, 4);
+            this.txtSearchExpense.Name = "txtSearchExpense";
+            this.txtSearchExpense.Size = new System.Drawing.Size(156, 24);
+            this.txtSearchExpense.TabIndex = 24;
+            this.txtSearchExpense.TextChanged += new System.EventHandler(this.txtSearchExpense_TextChanged);
             // 
             // lblSearchExpense
             // 
@@ -684,6 +695,15 @@
             this.searchGITPanel.Size = new System.Drawing.Size(232, 37);
             this.searchGITPanel.TabIndex = 21;
             // 
+            // txtSearchGIT
+            // 
+            this.txtSearchGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchGIT.Location = new System.Drawing.Point(73, 4);
+            this.txtSearchGIT.Name = "txtSearchGIT";
+            this.txtSearchGIT.Size = new System.Drawing.Size(156, 24);
+            this.txtSearchGIT.TabIndex = 23;
+            this.txtSearchGIT.TextChanged += new System.EventHandler(this.txtSearchGIT_TextChanged);
+            // 
             // lblSearchGIT
             // 
             this.lblSearchGIT.AutoSize = true;
@@ -741,23 +761,9 @@
             this.cbShowGIT.UseSelectable = true;
             this.cbShowGIT.SelectedIndexChanged += new System.EventHandler(this.cbShowGIT_SelectedIndexChanged);
             // 
-            // txtSearchGIT
+            // bdsExpenseType
             // 
-            this.txtSearchGIT.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchGIT.Location = new System.Drawing.Point(73, 4);
-            this.txtSearchGIT.Name = "txtSearchGIT";
-            this.txtSearchGIT.Size = new System.Drawing.Size(156, 24);
-            this.txtSearchGIT.TabIndex = 23;
-            this.txtSearchGIT.TextChanged += new System.EventHandler(this.txtSearchGIT_TextChanged);
-            // 
-            // txtSearchExpense
-            // 
-            this.txtSearchExpense.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchExpense.Location = new System.Drawing.Point(73, 4);
-            this.txtSearchExpense.Name = "txtSearchExpense";
-            this.txtSearchExpense.Size = new System.Drawing.Size(156, 24);
-            this.txtSearchExpense.TabIndex = 24;
-            this.txtSearchExpense.TextChanged += new System.EventHandler(this.txtSearchExpense_TextChanged);
+            this.bdsExpenseType.DataSource = typeof(DTO.ExpenseType);
             // 
             // ExpenseUC
             // 
@@ -792,6 +798,7 @@
             this.searchGITPanel.PerformLayout();
             this.showGITPanel.ResumeLayout(false);
             this.showGITPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsExpenseType)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -846,5 +853,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.TextBox txtSearchGIT;
         private System.Windows.Forms.TextBox txtSearchExpense;
+        private System.Windows.Forms.BindingSource bdsExpenseType;
     }
 }

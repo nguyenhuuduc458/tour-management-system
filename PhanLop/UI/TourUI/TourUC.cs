@@ -25,15 +25,13 @@ namespace PhanLop.UI.TourUI
         private TourTypeServices tourTypeServices = TourTypeServices.getInstance();
         private LocationServices locationServices = LocationServices.getInstance();
         private TourDetailServices tourDetailServices = TourDetailServices.getInstance();
-
-        private static CultureInfo culture = new CultureInfo("vi-VN");
         #endregion
+        
         #region CUSTOM VARIABLES
         private string tourName;
         private string tourFeature;
         private string tourDep;
         private string tourDes;
-        private string tourTypeId;
         private string tourId;
         private string tourPriceId;
         private string tourPriceValue;
@@ -74,7 +72,6 @@ namespace PhanLop.UI.TourUI
         {
             TourModel t = bdsTourModel.Current as TourModel;
             txtTourId.Text = t.TourId;
-            txtTourTypeId.Text = t.TourTypeId;
 
             cbTourTypeName.SelectedValue = t.TourTypeIdInt;
             cbTourTypeName.Text = t.TourTypeName;
@@ -84,7 +81,7 @@ namespace PhanLop.UI.TourUI
             txtTourDep.Text = t.TourDep;
             txtTourDes.Text = t.TourDes;
             txtTourPriceIdTour.Text = t.TourPriceId.ToString();
-            txtTourPriceTour.Text = formatMoney(t.TourPrice);
+            txtTourPriceTour.Text = t.TourPrice.ToString();
 
             bdsTourDetailModel.DataSource = tourDetailServices.getTDByTourId(t.Id);
             dtgTourDetail.Refresh();
@@ -93,7 +90,6 @@ namespace PhanLop.UI.TourUI
         private void btnClearTour_Click(object sender, EventArgs e)
         {
             txtTourId.Text = "";
-            txtTourTypeId.Text = "";
             txtTourName.Text = "";
             txtTourFeature.Text = "";
             txtTourDep.Text = "";
@@ -109,6 +105,7 @@ namespace PhanLop.UI.TourUI
             {
                 // create Tour
                 Tour tour = new Tour();
+                string tourTypeId = cbTourTypeName.SelectedValue.ToString();
 
                 // get generated tour id
                 tourId = generateTourId(tourDep, tourDes, tourTypeId);
@@ -119,7 +116,7 @@ namespace PhanLop.UI.TourUI
                 tour.TourFeature = txtTourFeature.Text;
                 tour.TourDep = txtTourDep.Text;
                 tour.TourDes = txtTourDes.Text;
-                tour.TourTypeId = Int32.Parse(cbTourTypeName.SelectedValue.ToString());
+                tour.TourTypeId = Int32.Parse(tourTypeId);
                 tour.TourPriceId = Int32.Parse(txtTourPriceIdTour.Text.ToString());
 
                 tourServices.Insert(tour);
@@ -150,6 +147,8 @@ namespace PhanLop.UI.TourUI
                 // create Tour
                 Tour tour = new Tour();
                 TourModel model = bdsTourModel.Current as TourModel;
+                string tourTypeId = cbTourTypeName.SelectedValue.ToString();
+                
                 // get generated tour id
                 tourId = generateTourId(tourDep, tourDes, tourTypeId);
 
@@ -159,7 +158,7 @@ namespace PhanLop.UI.TourUI
                 tour.TourFeature = txtTourFeature.Text;
                 tour.TourDep = txtTourDep.Text;
                 tour.TourDes = txtTourDes.Text;
-                tour.TourTypeId = Int32.Parse(txtTourTypeId.Text);
+                tour.TourTypeId = Int32.Parse(tourTypeId);
                 tour.TourPriceId = Int32.Parse(txtTourPriceIdTour.Text.ToString());
                 tourServices.Update(tour);
 
@@ -181,15 +180,6 @@ namespace PhanLop.UI.TourUI
             }
         }
 
-        private void cbTourTypeName_SelectedValueChanged(object sender, EventArgs e)
-        {
-            if (cbTourTypeName.SelectedValue != null)
-            {
-                TourModel model = bdsTourModel.Current as TourModel;
-                txtTourTypeId.Text = model.TourTypeId;
-            }
-        }
-
         private void txtSearchTour_TextChanged(object sender, EventArgs e)
         {
             bdsTourModel.DataSource = tourServices.searchName(txtSearchTour.Text);
@@ -204,11 +194,11 @@ namespace PhanLop.UI.TourUI
 
             // map to tour's id and price
             txtTourPriceIdTour.Text = tourPrice.TourPriceId.ToString();
-            txtTourPriceTour.Text = formatMoney(tourPrice.Price);
+            txtTourPriceTour.Text = tourPrice.Price.ToString();
 
             // map to tour price
             txtTourPriceId.Text = tourPrice.TourPriceId.ToString();
-            txtTourPriceValue.Text = formatMoney(tourPrice.Price);
+            txtTourPriceValue.Text = tourPrice.Price.ToString();
             dtpBeginDateTourPrice.Value = tourPrice.StartDate;
             dtpEndDateTourPrice.Value = tourPrice.EndDate;
         }
@@ -225,7 +215,7 @@ namespace PhanLop.UI.TourUI
 
                 // create tour price and insert
                 TourPrice tourPrice = new TourPrice();
-                tourPrice.Price = moneyStringToNumber(tourPriceValue);
+                tourPrice.Price = FormatMoney.moneyStringToNumber(tourPriceValue);
                 tourPrice.StartDate = beginDate;
                 tourPrice.EndDate = endDate;
 
@@ -254,7 +244,7 @@ namespace PhanLop.UI.TourUI
 
                 // update tour price
                 TourPrice tourPrice = new TourPrice();
-                tourPrice.Price = moneyStringToNumber(tourPriceValue);
+                tourPrice.Price = FormatMoney.moneyStringToNumber(tourPriceValue);
                 tourPrice.TourPriceId = Int32.Parse(tourPriceId);
                 tourPrice.StartDate = beginDate;
                 tourPrice.EndDate = endDate;
@@ -324,7 +314,7 @@ namespace PhanLop.UI.TourUI
                     t.TourId = tm.Id;
                     tourDetailServices.Insert(t);
                 }
-                MessageBox.Show("Lưu thành công");
+                MessageBox.Show("Lưu thành công!");
             }
         }
 
@@ -344,8 +334,9 @@ namespace PhanLop.UI.TourUI
 
                     locationServices.Insert(location);
 
-                    //dtgLocation.DataSource = locationServices.GetAll();
+                    // reset
                     bdsLocation.DataSource = locationServices.GetAll();
+                    dtgLocation.Refresh();
 
                     MessageBox.Show("Thêm địa điểm thành công");
                 }
@@ -371,6 +362,8 @@ namespace PhanLop.UI.TourUI
                     locationServices.Update(row);
 
                     bdsLocation.DataSource = locationServices.GetAll();
+                    
+                    setSelectLastRow(dtgLocation);
 
                     MessageBox.Show("Sửa địa điểm thành công");
                 }
@@ -392,15 +385,6 @@ namespace PhanLop.UI.TourUI
         #endregion
 
         #region OTHER FUNCTIONS
-        private string formatMoney(double money)
-        {
-            return String.Format(culture, "{0:#,##0.00}", money);
-        }
-
-        private double moneyStringToNumber(string money)
-        {
-            return Convert.ToDouble(money, culture);
-        }
 
         private bool validateInputForTour()
         {
@@ -409,13 +393,12 @@ namespace PhanLop.UI.TourUI
             tourDep = txtTourDep.Text;
             tourDes = txtTourDes.Text;
             DateTime now = DateTime.Now;
-
-            DateTime end = DateTime.Parse(dtpEndDateTourPrice.Text);
-            MessageBox.Show(end.ToString());
+            
             DateTime start = DateTime.ParseExact(dtpBeginDateTourPrice.Text, "dd-MM-yyyy HH:mm", null);
+            DateTime end = DateTime.ParseExact(dtpEndDateTourPrice.Text, "dd-MM-yyyy HH:mm", null);
 
-            if (String.IsNullOrEmpty(tourName) || String.IsNullOrEmpty(tourFeature)
-                || String.IsNullOrEmpty(tourDep) || String.IsNullOrEmpty(tourDes))
+            if (String.IsNullOrEmpty(tourName) || String.IsNullOrEmpty(tourDep) || 
+                String.IsNullOrEmpty(tourDes))
             {
                 MessageBox.Show("Vui lòng nhập đầy đủ thông tin cho tour.");
                 return false;
@@ -432,22 +415,21 @@ namespace PhanLop.UI.TourUI
                 txtTourDes.Focus();
                 return false;
             }
-            else if (start < now )
+            else if (now > end)
             {
-                MessageBox.Show("Giá tour đã hết hạn vui lòng chọn lại.");
+                MessageBox.Show("Thời gian áp dụng giá tour đã hết hạn, vui lòng chọn lại.");
                 return false;
             }
 
-                return true;
+            return true;
         }
 
         private bool validateInputForTourPrice()
         {
             tourPriceValue = txtTourPriceValue.Text;
 
-            MessageBox.Show(dtpBeginDateTourPrice.Text);
-            DateTime start = DateTime.Parse(dtpBeginDateTourPrice.Text);
-            DateTime end = DateTime.Parse(dtpEndDateTourPrice.Text);
+            DateTime start = DateTime.ParseExact(dtpBeginDateTourPrice.Text, "dd-MM-yyyy HH:mm", null);
+            DateTime end = DateTime.ParseExact(dtpEndDateTourPrice.Text, "dd-MM-yyyy HH:mm", null);
 
             if (String.IsNullOrEmpty(tourPriceValue))
             {
@@ -461,11 +443,12 @@ namespace PhanLop.UI.TourUI
                 txtTourPriceValue.Focus();
                 return false;
             }
-            else if(end < start)
+            else if (end < start)
             {
-                MessageBox.Show("Thời gian không hợp lệ.");
+                MessageBox.Show("Thời gian kết thúc nhỏ hơn thời gian bắt đầu.");
                 return false;
             }
+
             return true;
         }
 
@@ -502,6 +485,11 @@ namespace PhanLop.UI.TourUI
                 dtgTourPrice.ClearSelection();
                 dtgTourPrice.Rows[lastIndex].Selected = true;
             }
+            else
+            {
+                dtgLocation.ClearSelection();
+                dtgLocation.Rows[lastIndex].Selected = true;
+            }
         }
 
         private string generateTourId(string tourDep, string tourDes, string tourTypeId)
@@ -515,8 +503,6 @@ namespace PhanLop.UI.TourUI
             // remove vietnamese letter(s) in these strings
             tourDep = RemoveVietNameseLetter.remove(tourDep);
             tourDes = RemoveVietNameseLetter.remove(tourDes);
-
-            tourTypeId = txtTourTypeId.Text;
 
             result = tourDep.ToUpper() + "-" + tourDes.ToUpper() + "-" + tourTypeId;
 

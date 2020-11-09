@@ -44,5 +44,10 @@ namespace PhanLop.UI.TourUI
             contentPanel.Controls.Clear();
             contentPanel.Controls.Add(new TourTypeUC());
         }
+
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
