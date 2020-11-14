@@ -102,10 +102,11 @@ namespace PhanLop.UI.ExpenseUI
             }
         }
 
-        private void cbExpenseTypeShow_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
+        //private void cbExpenseTypeShow_SelectedIndexChanged(object sender, EventArgs e)
+        //{
+        //    bdsExpenseType.Take(Int32.Parse(cbExpenseTypeShow.Text));
+        //    dtgExpenseType.Refresh();
+        //}
 
         private void txtSearchExpenseType_TextChanged(object sender, EventArgs e)
         {

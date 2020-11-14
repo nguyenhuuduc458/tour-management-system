@@ -226,6 +226,10 @@ namespace PhanLop.UI.TourGuideUI
                     t.GITName = g.GITName;
                     TourGuide tg = bdsTourGuide.Current as TourGuide;
                     t.TourGuideId = tg.Id;
+                    t.Duty = lbDuty.SelectedItem.ToString();
+
+                    bdsTourGuideWithGIT.Add(t);
+                    dtgGroupInclusiveTour.Refresh();
                 }
             }
         }
@@ -386,5 +390,9 @@ namespace PhanLop.UI.TourGuideUI
 
         #endregion
 
+        private void cbShow_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bdsTourGuide.Filter.Take(Int32.Parse(cbShow.Text));
+        }
     }
 }

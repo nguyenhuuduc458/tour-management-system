@@ -82,6 +82,7 @@
             this.tourDepDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tourDesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tourPriceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourPriceStringDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsTourModel = new System.Windows.Forms.BindingSource(this.components);
             this.lblTourList = new System.Windows.Forms.Label();
             this.showPanel = new System.Windows.Forms.Panel();
@@ -127,11 +128,10 @@
             this.lblLocationId = new System.Windows.Forms.Label();
             this.grpTourDetailList = new System.Windows.Forms.GroupBox();
             this.dtgTourDetail = new System.Windows.Forms.DataGridView();
-            this.locationNameDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.idDataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tourIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.locationIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.orderNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.locationIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsTourDetailModel = new System.Windows.Forms.BindingSource(this.components);
             this.grpLocationList = new System.Windows.Forms.GroupBox();
             this.searchLocationName = new System.Windows.Forms.Panel();
@@ -590,7 +590,8 @@
             this.tourFeatureDataGridViewTextBoxColumn,
             this.tourDepDataGridViewTextBoxColumn,
             this.tourDesDataGridViewTextBoxColumn,
-            this.tourPriceDataGridViewTextBoxColumn});
+            this.tourPriceDataGridViewTextBoxColumn,
+            this.tourPriceStringDataGridViewTextBoxColumn});
             this.dtgTour.DataSource = this.bdsTourModel;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
@@ -637,7 +638,7 @@
             // tourTypeIdIntDataGridViewTextBoxColumn
             // 
             this.tourTypeIdIntDataGridViewTextBoxColumn.DataPropertyName = "TourTypeIdInt";
-            this.tourTypeIdIntDataGridViewTextBoxColumn.HeaderText = "Mã loại tour INT";
+            this.tourTypeIdIntDataGridViewTextBoxColumn.HeaderText = "TourTypeIdInt";
             this.tourTypeIdIntDataGridViewTextBoxColumn.Name = "tourTypeIdIntDataGridViewTextBoxColumn";
             this.tourTypeIdIntDataGridViewTextBoxColumn.ReadOnly = true;
             this.tourTypeIdIntDataGridViewTextBoxColumn.Visible = false;
@@ -648,6 +649,7 @@
             this.tourTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã loại tour";
             this.tourTypeIdDataGridViewTextBoxColumn.Name = "tourTypeIdDataGridViewTextBoxColumn";
             this.tourTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
+            this.tourTypeIdDataGridViewTextBoxColumn.Visible = false;
             // 
             // tourTypeNameDataGridViewTextBoxColumn
             // 
@@ -659,7 +661,7 @@
             // tourPriceIdDataGridViewTextBoxColumn1
             // 
             this.tourPriceIdDataGridViewTextBoxColumn1.DataPropertyName = "TourPriceId";
-            this.tourPriceIdDataGridViewTextBoxColumn1.HeaderText = "Mã giá tour";
+            this.tourPriceIdDataGridViewTextBoxColumn1.HeaderText = "TourPriceId";
             this.tourPriceIdDataGridViewTextBoxColumn1.Name = "tourPriceIdDataGridViewTextBoxColumn1";
             this.tourPriceIdDataGridViewTextBoxColumn1.ReadOnly = true;
             this.tourPriceIdDataGridViewTextBoxColumn1.Visible = false;
@@ -670,7 +672,6 @@
             this.tourNameDataGridViewTextBoxColumn.HeaderText = "Tên tour";
             this.tourNameDataGridViewTextBoxColumn.Name = "tourNameDataGridViewTextBoxColumn";
             this.tourNameDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourNameDataGridViewTextBoxColumn.Visible = false;
             // 
             // tourFeatureDataGridViewTextBoxColumn
             // 
@@ -696,9 +697,16 @@
             // tourPriceDataGridViewTextBoxColumn
             // 
             this.tourPriceDataGridViewTextBoxColumn.DataPropertyName = "TourPrice";
-            this.tourPriceDataGridViewTextBoxColumn.HeaderText = "Giá";
+            this.tourPriceDataGridViewTextBoxColumn.HeaderText = "TourPrice";
             this.tourPriceDataGridViewTextBoxColumn.Name = "tourPriceDataGridViewTextBoxColumn";
             this.tourPriceDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // tourPriceStringDataGridViewTextBoxColumn
+            // 
+            this.tourPriceStringDataGridViewTextBoxColumn.DataPropertyName = "TourPriceString";
+            this.tourPriceStringDataGridViewTextBoxColumn.HeaderText = "TourPriceString";
+            this.tourPriceStringDataGridViewTextBoxColumn.Name = "tourPriceStringDataGridViewTextBoxColumn";
+            this.tourPriceStringDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // bdsTourModel
             // 
@@ -766,7 +774,7 @@
             this.tabControl.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.tabControl.Location = new System.Drawing.Point(0, 410);
             this.tabControl.Name = "tabControl";
-            this.tabControl.SelectedIndex = 0;
+            this.tabControl.SelectedIndex = 1;
             this.tabControl.Size = new System.Drawing.Size(1320, 225);
             this.tabControl.TabIndex = 11;
             this.tabControl.UseSelectable = true;
@@ -1456,11 +1464,10 @@
             this.dtgTourDetail.ColumnHeadersHeight = 35;
             this.dtgTourDetail.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dtgTourDetail.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.locationNameDataGridViewTextBoxColumn1,
             this.idDataGridViewTextBoxColumn2,
             this.tourIdDataGridViewTextBoxColumn,
-            this.locationIdDataGridViewTextBoxColumn1,
-            this.orderNumberDataGridViewTextBoxColumn});
+            this.orderNumberDataGridViewTextBoxColumn,
+            this.locationIdDataGridViewTextBoxColumn1});
             this.dtgTourDetail.DataSource = this.bdsTourDetailModel;
             dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
@@ -1490,13 +1497,6 @@
             this.dtgTourDetail.Size = new System.Drawing.Size(280, 137);
             this.dtgTourDetail.TabIndex = 4;
             // 
-            // locationNameDataGridViewTextBoxColumn1
-            // 
-            this.locationNameDataGridViewTextBoxColumn1.DataPropertyName = "LocationName";
-            this.locationNameDataGridViewTextBoxColumn1.HeaderText = "Tên địa điểm";
-            this.locationNameDataGridViewTextBoxColumn1.Name = "locationNameDataGridViewTextBoxColumn1";
-            this.locationNameDataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
             // idDataGridViewTextBoxColumn2
             // 
             this.idDataGridViewTextBoxColumn2.DataPropertyName = "Id";
@@ -1513,20 +1513,19 @@
             this.tourIdDataGridViewTextBoxColumn.ReadOnly = true;
             this.tourIdDataGridViewTextBoxColumn.Visible = false;
             // 
-            // locationIdDataGridViewTextBoxColumn1
-            // 
-            this.locationIdDataGridViewTextBoxColumn1.DataPropertyName = "LocationId";
-            this.locationIdDataGridViewTextBoxColumn1.HeaderText = "LocationId";
-            this.locationIdDataGridViewTextBoxColumn1.Name = "locationIdDataGridViewTextBoxColumn1";
-            this.locationIdDataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
             // orderNumberDataGridViewTextBoxColumn
             // 
             this.orderNumberDataGridViewTextBoxColumn.DataPropertyName = "OrderNumber";
             this.orderNumberDataGridViewTextBoxColumn.HeaderText = "Thứ tự";
             this.orderNumberDataGridViewTextBoxColumn.Name = "orderNumberDataGridViewTextBoxColumn";
             this.orderNumberDataGridViewTextBoxColumn.ReadOnly = true;
-            this.orderNumberDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // locationIdDataGridViewTextBoxColumn1
+            // 
+            this.locationIdDataGridViewTextBoxColumn1.DataPropertyName = "LocationId";
+            this.locationIdDataGridViewTextBoxColumn1.HeaderText = "LocationId";
+            this.locationIdDataGridViewTextBoxColumn1.Name = "locationIdDataGridViewTextBoxColumn1";
+            this.locationIdDataGridViewTextBoxColumn1.ReadOnly = true;
             // 
             // bdsTourDetailModel
             // 
@@ -1774,7 +1773,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn locationIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn locationNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.BindingSource bdsLocation;
-        private System.Windows.Forms.BindingSource bdsTourModel;
         private System.Windows.Forms.ComboBox cbTourTypeName;
         private System.Windows.Forms.BindingSource bdsTourType;
         private Bunifu.Framework.UI.BunifuThinButton2 btnSaveLocationOrderNumber;
@@ -1793,12 +1791,12 @@
         private System.Windows.Forms.TextBox txtLocationId;
         private System.Windows.Forms.DataGridView dtgTourDetail;
         private System.Windows.Forms.BindingSource bdsTourDetailModel;
-        private System.Windows.Forms.DataGridViewTextBoxColumn locationNameDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.TextBox txtSearchTour;
+        private System.Windows.Forms.BindingSource bdsTourModel;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn2;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn locationIdDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn orderNumberDataGridViewTextBoxColumn;
-        private System.Windows.Forms.TextBox txtSearchTour;
+        private System.Windows.Forms.DataGridViewTextBoxColumn locationIdDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourTypeIdIntDataGridViewTextBoxColumn;
@@ -1810,5 +1808,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn tourDepDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourDesDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourPriceDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourPriceStringDataGridViewTextBoxColumn;
     }
 }

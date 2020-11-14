@@ -72,10 +72,14 @@
     <Compile Include="Location.cs">
       <DependentUpon>TourManagement.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ExpenseDetailStatisticalModel.cs" />
+    <Compile Include="Models\ExpenseModel.cs" />
+    <Compile Include="Models\ExpenseStatisticalModel.cs" />
     <Compile Include="Models\GITModel.cs" />
     <Compile Include="Models\TourDetailModel.cs" />
     <Compile Include="Models\TourGuideWithGITModel.cs" />
     <Compile Include="Models\TourModel.cs" />
+    <Compile Include="Models\TourPriceModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tour.cs">
       <DependentUpon>TourManagement.tt</DependentUpon>
@@ -139,6 +143,12 @@
       <DependentUpon>TourManagement.edmx</DependentUpon>
       <LastGenOutput>TourManagement.cs</LastGenOutput>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Utils\Utils.csproj">
+      <Project>{432893A8-DF7F-44E5-B47F-98B728AF686A}</Project>
+      <Name>Utils</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -65,6 +65,7 @@
     <Compile Include="Repository\GITDetailRepository.cs" />
     <Compile Include="Repository\ExpenseTypeRepository.cs" />
     <Compile Include="Repository\ExpenseRepository.cs" />
+    <Compile Include="Repository\StatisticalRepository.cs" />
     <Compile Include="Repository\TourGuideWithGITRepository.cs" />
     <Compile Include="Repository\TourPriceRepository.cs" />
     <Compile Include="Repository\LocationRepository.cs" />
@@ -81,6 +82,10 @@
     <ProjectReference Include="..\DTO\DTO.csproj">
       <Project>{720d693c-6a10-464d-ba7e-bf83fdfa1304}</Project>
       <Name>DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Utils\Utils.csproj">
+      <Project>{432893A8-DF7F-44E5-B47F-98B728AF686A}</Project>
+      <Name>Utils</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

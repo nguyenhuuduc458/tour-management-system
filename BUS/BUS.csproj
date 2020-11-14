@@ -61,6 +61,7 @@
     <Compile Include="Services\GITDetailServices.cs" />
     <Compile Include="Services\ExpenseTypeServices.cs" />
     <Compile Include="Services\ExpenseServices.cs" />
+    <Compile Include="Services\StatisticalServices.cs" />
     <Compile Include="Services\TourGuideWithGITServices.cs" />
     <Compile Include="Services\TourGuideServices.cs" />
     <Compile Include="Services\TourDetailServices.cs" />
@@ -80,6 +81,10 @@
     <ProjectReference Include="..\DTO\DTO.csproj">
       <Project>{720d693c-6a10-464d-ba7e-bf83fdfa1304}</Project>
       <Name>DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Utils\Utils.csproj">
+      <Project>{432893A8-DF7F-44E5-B47F-98B728AF686A}</Project>
+      <Name>Utils</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

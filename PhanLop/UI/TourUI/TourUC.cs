@@ -109,7 +109,7 @@ namespace PhanLop.UI.TourUI
 
                 // get generated tour id
                 tourId = generateTourId(tourDep, tourDes, tourTypeId);
-                
+                tourId = tourId.Remove(tourId.Length - 2, 2);
                 // insert first in database
                 tour.TourId = tourId;
                 tour.TourName = txtTourName.Text;
@@ -123,7 +123,8 @@ namespace PhanLop.UI.TourUI
 
                 // then get the lastest inserted row id
                 int id = tour.Id;
-                tour.TourId = tourId.Remove(tour.TourId.Length - 2, 2) + "-" + id;    // combine the id with the previous tour id
+                string tourTypeString = tourTypeServices.GetById(Int32.Parse(tourTypeId)).TourTypeId;
+                tour.TourId = tourId + "-" + id + "-" + tourTypeString;    // combine the id with the previous tour id
                 
                 // and update
                 tourServices.Update(tour);

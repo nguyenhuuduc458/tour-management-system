@@ -40,8 +40,11 @@ namespace DTO.Models
         [Display(Name ="Điểm đến")]
         public string TourDes { get; set; }
 
-        [Display(Name = "Giá tour")]
+        [Display(Name = "Giá tour") ]
         public double TourPrice { get; set; }
+
+        [Display(Name = "Giá tour")]
+        public string TourPriceString { get; set; }
 
     }
 }
