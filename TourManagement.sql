@@ -9,6 +9,7 @@ CREATE DATABASE TourManagement
 USE TourManagement
 
 --Tables with no foreign keys
+
 CREATE TABLE TourType
 (
 	Id INT IDENTITY(1, 1),					-- Ordinal number
@@ -121,8 +122,8 @@ CREATE TABLE GroupInclusiveTour
 CREATE TABLE GITDetail
 (
 	Id INT IDENTITY(1, 1),
-	CustomerId INT NOT NULL UNIQUE,
-	GITId INT NOT NULL UNIQUE,
+	CustomerId INT NOT NULL,
+	GITId INT NOT NULL,
 	Note NVARCHAR(50),
 	PRIMARY KEY(Id),
 	CONSTRAINT FK_GITDetail_Customer FOREIGN KEY(CustomerId) REFERENCES dbo.Customer(Id),
@@ -143,14 +144,17 @@ CREATE TABLE Expense
 CREATE TABLE TourGuideWithGIT
 (
 	Id INT IDENTITY(1, 1),						-- Ordinal number
-	TourGuideId INT NOT NULL UNIQUE,
-	GITId INT NOT NULL UNIQUE,
+	TourGuideId INT NOT NULL,
+	GITId INT NOT NULL,
 	Duty NVARCHAR(50) NOT NULL, 
 	PRIMARY KEY(Id),
 	CONSTRAINT FK_TourGuideWithGIT_TourGuide FOREIGN KEY(TourGuideId) REFERENCES dbo.TourGuide(Id),
 	CONSTRAINT FK_TourGuideWithGIT_GIT FOREIGN KEY(GITId) REFERENCES dbo.GroupInclusiveTour(Id)
 )
 
+alter table TourGuideWithGIT
+alter column TourGuideId INT NOT NULL;
+drop table TourGuideWithGIT
 /*=====INSERT=====*/
 
 --TourType

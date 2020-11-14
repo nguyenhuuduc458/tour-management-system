@@ -1,4 +1,5 @@
-﻿using PhanLop.UI.ExpenseUI;
+﻿using PhanLop.UI.CustomerUI;
+using PhanLop.UI.ExpenseUI;
 using PhanLop.UI.GroupInclusiveTourUI;
 using PhanLop.UI.TourGuideUI;
 using PhanLop.UI.TourUI;
@@ -40,6 +41,14 @@ namespace PhanLop.UI
             this.Hide();
         }
 
+        private void btnCustomer_Click(object sender, EventArgs e)
+        {
+            CustomerFRM customerrFRM = new CustomerFRM();
+            customerrFRM.Show();
+            customerrFRM.Closed += formClosed;
+            this.Hide();
+        }
+
         private void btnGITFRM_Click(object sender, EventArgs e)
         {
             GroupInclusiveTourFRM gitFRM = new GroupInclusiveTourFRM();
@@ -68,5 +77,6 @@ namespace PhanLop.UI
         {
             this.Show();
         }
+
     }
 }

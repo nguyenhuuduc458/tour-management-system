@@ -10,6 +10,7 @@ using System.Linq.Expressions;
 using DAO.Repository;
 using DAO.Interface;
 using BUS.Services;
+using DTO.Models;
 
 namespace BUS.Services
 { 
@@ -43,9 +44,9 @@ namespace BUS.Services
         {
             return expenseRepository.GetAllByIdAndGITId(id, gitid);
         }
-        //public IEnumerable<Expense> GetByGITId(string gitId)
-        //{
-        //    return expenseRepository.GetByGITId(gitId);
-        //}
+        public IEnumerable<ExpenseModel> GetModelByGITId(int gitId)
+        {
+            return expenseRepository.GetModelByGITId(gitId);
+        }
     }
 }

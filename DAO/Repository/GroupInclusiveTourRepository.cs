@@ -50,5 +50,13 @@ namespace DAO.Repository
                          };
             return result.ToList();
         }
+
+        public IEnumerable<GroupInclusiveTour> getFromTo(DateTime start, DateTime end)
+        {
+            var results = from git in context.GroupInclusiveTours
+                          where git.StartDate >= start && git.EndDate <= end
+                          select git;
+            return results;
+        }
     }
 }

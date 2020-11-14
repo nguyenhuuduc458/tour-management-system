@@ -325,7 +325,6 @@
             this.cbExpenseTypeShow.Size = new System.Drawing.Size(61, 29);
             this.cbExpenseTypeShow.TabIndex = 25;
             this.cbExpenseTypeShow.UseSelectable = true;
-            this.cbExpenseTypeShow.SelectedIndexChanged += new System.EventHandler(this.cbExpenseTypeShow_SelectedIndexChanged);
             // 
             // lblExpenseTypeList
             // 

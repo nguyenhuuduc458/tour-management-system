@@ -1,10 +1,12 @@
 ﻿using DAO.Interface;
 using DTO;
+using DTO.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Utils;
 
 namespace DAO.Repository
 {
@@ -34,10 +36,40 @@ namespace DAO.Repository
         public IEnumerable<Expense> GetAllByIdAndGITId(int id, int gitid)
         {
             var result = from e in context.Expenses
+                         //join et in context.ExpenseTypes
+                         //on e.ExpenseTypeId equals et.Id
                          where (e.ExpenseId.ToString().Contains(id.ToString())
                          && e.GITId == gitid)
+                         //select new ExpenseModel
+                         //{
+                         //    ExpenseId = e.ExpenseId,
+                         //    Value = e.Value,
+                         //    ExpenseTypeId = e.ExpenseTypeId,
+                         //    GITId = e.GITId,
+                         //    ExpenseTypeName = et.ExpenseTypeName
+                         //    //ValueString = FormatMoney.format(e.Value)
+                         //};
                          select e;
             return result.ToList();
         }
+        public IEnumerable<ExpenseModel> GetModelByGITId(int gitid)
+        {
+            var result = from e in context.Expenses
+                         join et in context.ExpenseTypes
+                         on e.ExpenseTypeId equals et.Id
+                         where (e.ExpenseId.ToString().Contains(gitid.ToString())
+                         && e.GITId == gitid)
+                         select new ExpenseModel
+                         {
+                             ExpenseId = e.ExpenseId,
+                             Value = e.Value,
+                             ExpenseTypeId = e.ExpenseTypeId,
+                             GITId = e.GITId,
+                             ExpenseTypeName = et.ExpenseTypeName
+                             //ValueString = FormatMoney.format(e.Value)
+                         };
+            return result.ToList();
+        }
+
     }
 }

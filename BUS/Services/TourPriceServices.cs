@@ -9,6 +9,7 @@ using System.Linq.Expressions;
 //using DAO.UnitOfWork;
 using DAO.Repository;
 using DAO.Interface;
+using DTO.Models;
 
 namespace BUS.Services
 { 
@@ -29,6 +30,10 @@ namespace BUS.Services
                 instance = new TourPriceServices();
             }
             return instance;
+        }
+        public IEnumerable<TourPriceModel> getModel()
+        {
+            return tourPriceRepository.getModel();
         }
         public override IEnumerable<TourPrice> GetAll()
         {

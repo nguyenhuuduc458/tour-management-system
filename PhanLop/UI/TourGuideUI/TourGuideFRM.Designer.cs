@@ -148,7 +148,7 @@
             this.topPanel.ForeColor = System.Drawing.SystemColors.ControlText;
             this.topPanel.Location = new System.Drawing.Point(0, 0);
             this.topPanel.Name = "topPanel";
-            this.topPanel.Size = new System.Drawing.Size(1244, 50);
+            this.topPanel.Size = new System.Drawing.Size(1040, 50);
             this.topPanel.TabIndex = 0;
             // 
             // btnMinimize
@@ -174,7 +174,7 @@
             this.btnMinimize.IconVisible = true;
             this.btnMinimize.IconZoom = 90D;
             this.btnMinimize.IsTab = false;
-            this.btnMinimize.Location = new System.Drawing.Point(1176, 12);
+            this.btnMinimize.Location = new System.Drawing.Point(972, 12);
             this.btnMinimize.Margin = new System.Windows.Forms.Padding(4);
             this.btnMinimize.Name = "btnMinimize";
             this.btnMinimize.Normalcolor = System.Drawing.Color.Transparent;
@@ -212,7 +212,7 @@
             this.btnClose.IconVisible = true;
             this.btnClose.IconZoom = 90D;
             this.btnClose.IsTab = false;
-            this.btnClose.Location = new System.Drawing.Point(1207, 12);
+            this.btnClose.Location = new System.Drawing.Point(1003, 12);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4);
             this.btnClose.Name = "btnClose";
             this.btnClose.Normalcolor = System.Drawing.Color.Transparent;
@@ -272,7 +272,7 @@
             // cbShow
             // 
             this.cbShow.FormattingEnabled = true;
-            this.cbShow.ItemHeight = 23;
+            this.cbShow.ItemHeight = 24;
             this.cbShow.Items.AddRange(new object[] {
             "5",
             "10",
@@ -286,7 +286,7 @@
             "50"});
             this.cbShow.Location = new System.Drawing.Point(66, 3);
             this.cbShow.Name = "cbShow";
-            this.cbShow.Size = new System.Drawing.Size(61, 29);
+            this.cbShow.Size = new System.Drawing.Size(61, 30);
             this.cbShow.TabIndex = 25;
             this.cbShow.UseSelectable = true;
             // 
@@ -1066,7 +1066,7 @@
             // cbShowGIT
             // 
             this.cbShowGIT.FormattingEnabled = true;
-            this.cbShowGIT.ItemHeight = 23;
+            this.cbShowGIT.ItemHeight = 24;
             this.cbShowGIT.Items.AddRange(new object[] {
             "5",
             "10",
@@ -1080,7 +1080,7 @@
             "50"});
             this.cbShowGIT.Location = new System.Drawing.Point(66, 3);
             this.cbShowGIT.Name = "cbShowGIT";
-            this.cbShowGIT.Size = new System.Drawing.Size(61, 29);
+            this.cbShowGIT.Size = new System.Drawing.Size(61, 30);
             this.cbShowGIT.TabIndex = 25;
             this.cbShowGIT.UseSelectable = true;
             // 
@@ -1140,7 +1140,7 @@
             // cbShowTourGuideWithGIT
             // 
             this.cbShowTourGuideWithGIT.FormattingEnabled = true;
-            this.cbShowTourGuideWithGIT.ItemHeight = 23;
+            this.cbShowTourGuideWithGIT.ItemHeight = 24;
             this.cbShowTourGuideWithGIT.Items.AddRange(new object[] {
             "5",
             "10",
@@ -1154,7 +1154,7 @@
             "50"});
             this.cbShowTourGuideWithGIT.Location = new System.Drawing.Point(66, 3);
             this.cbShowTourGuideWithGIT.Name = "cbShowTourGuideWithGIT";
-            this.cbShowTourGuideWithGIT.Size = new System.Drawing.Size(61, 29);
+            this.cbShowTourGuideWithGIT.Size = new System.Drawing.Size(61, 30);
             this.cbShowTourGuideWithGIT.TabIndex = 25;
             this.cbShowTourGuideWithGIT.UseSelectable = true;
             // 
@@ -1255,9 +1255,11 @@
             this.lbDuty.FormattingEnabled = true;
             this.lbDuty.ItemHeight = 20;
             this.lbDuty.Items.AddRange(new object[] {
-            "Dẫn đi tham quan",
-            "Điều khiển xe",
-            "Quản lý đoàn"});
+            "Lái xe",
+            "Hướng dẫn viên",
+            "Phục vụ",
+            "Thông dịch viên",
+            "Tiền trạm"});
             this.lbDuty.Location = new System.Drawing.Point(3, 16);
             this.lbDuty.Name = "lbDuty";
             this.lbDuty.Size = new System.Drawing.Size(207, 209);
@@ -1293,7 +1295,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1244, 778);
+            this.ClientSize = new System.Drawing.Size(1040, 640);
             this.Controls.Add(this.btnReturn);
             this.Controls.Add(this.grpDutyList);
             this.Controls.Add(this.btnSaveTGWithGIT);

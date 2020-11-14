@@ -31,19 +31,17 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TourUC));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.cardTourInfo = new Bunifu.Framework.UI.BunifuCards();
             this.txtTourPriceTour = new System.Windows.Forms.TextBox();
             this.txtTourPriceIdTour = new System.Windows.Forms.TextBox();
@@ -73,6 +71,18 @@
             this.txtSearchTour = new System.Windows.Forms.TextBox();
             this.lblSearchTour = new System.Windows.Forms.Label();
             this.dtgTour = new System.Windows.Forms.DataGridView();
+            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourTypeIdIntDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourTypeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourPriceIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourFeatureDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourDepDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourDesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourPriceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourPriceStringDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsTourModel = new System.Windows.Forms.BindingSource(this.components);
             this.lblTourList = new System.Windows.Forms.Label();
             this.showPanel = new System.Windows.Forms.Panel();
@@ -82,6 +92,10 @@
             this.tabPrice = new MetroFramework.Controls.MetroTabPage();
             this.grpTourPriceList = new System.Windows.Forms.GroupBox();
             this.dtgTourPrice = new System.Windows.Forms.DataGridView();
+            this.tourPriceIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.priceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.endDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsTourPrice = new System.Windows.Forms.BindingSource(this.components);
             this.grpTourPriceInfo = new System.Windows.Forms.GroupBox();
             this.txtTourPriceValue = new System.Windows.Forms.TextBox();
@@ -114,11 +128,10 @@
             this.lblLocationId = new System.Windows.Forms.Label();
             this.grpTourDetailList = new System.Windows.Forms.GroupBox();
             this.dtgTourDetail = new System.Windows.Forms.DataGridView();
-            this.locationNameDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.idDataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tourIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.locationIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.orderNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.locationIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsTourDetailModel = new System.Windows.Forms.BindingSource(this.components);
             this.grpLocationList = new System.Windows.Forms.GroupBox();
             this.searchLocationName = new System.Windows.Forms.Panel();
@@ -129,21 +142,6 @@
             this.locationIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.locationNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsLocation = new System.Windows.Forms.BindingSource(this.components);
-            this.tourPriceIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.priceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.endDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourTypeIdIntDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourTypeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourPriceIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourFeatureDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourDepDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourDesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourPriceDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cardTourInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsTourType)).BeginInit();
             this.buttonPanelTour.SuspendLayout();
@@ -592,28 +590,29 @@
             this.tourFeatureDataGridViewTextBoxColumn,
             this.tourDepDataGridViewTextBoxColumn,
             this.tourDesDataGridViewTextBoxColumn,
-            this.tourPriceDataGridViewTextBoxColumn});
+            this.tourPriceDataGridViewTextBoxColumn,
+            this.tourPriceStringDataGridViewTextBoxColumn});
             this.dtgTour.DataSource = this.bdsTourModel;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgTour.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgTour.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtgTour.EnableHeadersVisualStyles = false;
             this.dtgTour.Location = new System.Drawing.Point(416, 25);
             this.dtgTour.Name = "dtgTour";
             this.dtgTour.ReadOnly = true;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgTour.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgTour.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dtgTour.RowHeadersVisible = false;
             this.dtgTour.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgTour.RowTemplate.Height = 25;
@@ -621,6 +620,93 @@
             this.dtgTour.Size = new System.Drawing.Size(890, 310);
             this.dtgTour.TabIndex = 2;
             this.dtgTour.CurrentCellChanged += new System.EventHandler(this.dtgTour_CurrentCellChanged);
+            // 
+            // idDataGridViewTextBoxColumn1
+            // 
+            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn1.HeaderText = "Số thứ tự";
+            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
+            this.idDataGridViewTextBoxColumn1.ReadOnly = true;
+            // 
+            // tourIdDataGridViewTextBoxColumn1
+            // 
+            this.tourIdDataGridViewTextBoxColumn1.DataPropertyName = "TourId";
+            this.tourIdDataGridViewTextBoxColumn1.HeaderText = "Mã tour";
+            this.tourIdDataGridViewTextBoxColumn1.Name = "tourIdDataGridViewTextBoxColumn1";
+            this.tourIdDataGridViewTextBoxColumn1.ReadOnly = true;
+            // 
+            // tourTypeIdIntDataGridViewTextBoxColumn
+            // 
+            this.tourTypeIdIntDataGridViewTextBoxColumn.DataPropertyName = "TourTypeIdInt";
+            this.tourTypeIdIntDataGridViewTextBoxColumn.HeaderText = "TourTypeIdInt";
+            this.tourTypeIdIntDataGridViewTextBoxColumn.Name = "tourTypeIdIntDataGridViewTextBoxColumn";
+            this.tourTypeIdIntDataGridViewTextBoxColumn.ReadOnly = true;
+            this.tourTypeIdIntDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // tourTypeIdDataGridViewTextBoxColumn
+            // 
+            this.tourTypeIdDataGridViewTextBoxColumn.DataPropertyName = "TourTypeId";
+            this.tourTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã loại tour";
+            this.tourTypeIdDataGridViewTextBoxColumn.Name = "tourTypeIdDataGridViewTextBoxColumn";
+            this.tourTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
+            this.tourTypeIdDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // tourTypeNameDataGridViewTextBoxColumn
+            // 
+            this.tourTypeNameDataGridViewTextBoxColumn.DataPropertyName = "TourTypeName";
+            this.tourTypeNameDataGridViewTextBoxColumn.HeaderText = "Tên loại tour";
+            this.tourTypeNameDataGridViewTextBoxColumn.Name = "tourTypeNameDataGridViewTextBoxColumn";
+            this.tourTypeNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // tourPriceIdDataGridViewTextBoxColumn1
+            // 
+            this.tourPriceIdDataGridViewTextBoxColumn1.DataPropertyName = "TourPriceId";
+            this.tourPriceIdDataGridViewTextBoxColumn1.HeaderText = "TourPriceId";
+            this.tourPriceIdDataGridViewTextBoxColumn1.Name = "tourPriceIdDataGridViewTextBoxColumn1";
+            this.tourPriceIdDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.tourPriceIdDataGridViewTextBoxColumn1.Visible = false;
+            // 
+            // tourNameDataGridViewTextBoxColumn
+            // 
+            this.tourNameDataGridViewTextBoxColumn.DataPropertyName = "TourName";
+            this.tourNameDataGridViewTextBoxColumn.HeaderText = "Tên tour";
+            this.tourNameDataGridViewTextBoxColumn.Name = "tourNameDataGridViewTextBoxColumn";
+            this.tourNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // tourFeatureDataGridViewTextBoxColumn
+            // 
+            this.tourFeatureDataGridViewTextBoxColumn.DataPropertyName = "TourFeature";
+            this.tourFeatureDataGridViewTextBoxColumn.HeaderText = "Đặc điểm";
+            this.tourFeatureDataGridViewTextBoxColumn.Name = "tourFeatureDataGridViewTextBoxColumn";
+            this.tourFeatureDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // tourDepDataGridViewTextBoxColumn
+            // 
+            this.tourDepDataGridViewTextBoxColumn.DataPropertyName = "TourDep";
+            this.tourDepDataGridViewTextBoxColumn.HeaderText = "Khởi hành";
+            this.tourDepDataGridViewTextBoxColumn.Name = "tourDepDataGridViewTextBoxColumn";
+            this.tourDepDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // tourDesDataGridViewTextBoxColumn
+            // 
+            this.tourDesDataGridViewTextBoxColumn.DataPropertyName = "TourDes";
+            this.tourDesDataGridViewTextBoxColumn.HeaderText = "Kết thúc";
+            this.tourDesDataGridViewTextBoxColumn.Name = "tourDesDataGridViewTextBoxColumn";
+            this.tourDesDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // tourPriceDataGridViewTextBoxColumn
+            // 
+            this.tourPriceDataGridViewTextBoxColumn.DataPropertyName = "TourPrice";
+            this.tourPriceDataGridViewTextBoxColumn.HeaderText = "TourPrice";
+            this.tourPriceDataGridViewTextBoxColumn.Name = "tourPriceDataGridViewTextBoxColumn";
+            this.tourPriceDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // tourPriceStringDataGridViewTextBoxColumn
+            // 
+            this.tourPriceStringDataGridViewTextBoxColumn.DataPropertyName = "TourPriceString";
+            this.tourPriceStringDataGridViewTextBoxColumn.HeaderText = "TourPriceString";
+            this.tourPriceStringDataGridViewTextBoxColumn.Name = "tourPriceStringDataGridViewTextBoxColumn";
+            this.tourPriceStringDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // bdsTourModel
             // 
@@ -688,7 +774,7 @@
             this.tabControl.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.tabControl.Location = new System.Drawing.Point(0, 410);
             this.tabControl.Name = "tabControl";
-            this.tabControl.SelectedIndex = 0;
+            this.tabControl.SelectedIndex = 1;
             this.tabControl.Size = new System.Drawing.Size(1320, 225);
             this.tabControl.TabIndex = 11;
             this.tabControl.UseSelectable = true;
@@ -732,15 +818,15 @@
             this.dtgTourPrice.BackgroundColor = System.Drawing.Color.White;
             this.dtgTourPrice.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgTourPrice.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle5.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgTourPrice.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgTourPrice.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dtgTourPrice.ColumnHeadersHeight = 35;
             this.dtgTourPrice.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dtgTourPrice.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -749,26 +835,26 @@
             this.startDateDataGridViewTextBoxColumn,
             this.endDateDataGridViewTextBoxColumn});
             this.dtgTourPrice.DataSource = this.bdsTourPrice;
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgTourPrice.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgTourPrice.DefaultCellStyle = dataGridViewCellStyle5;
             this.dtgTourPrice.EnableHeadersVisualStyles = false;
             this.dtgTourPrice.Location = new System.Drawing.Point(6, 19);
             this.dtgTourPrice.Name = "dtgTourPrice";
             this.dtgTourPrice.ReadOnly = true;
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgTourPrice.RowHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgTourPrice.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dtgTourPrice.RowHeadersVisible = false;
             this.dtgTourPrice.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgTourPrice.RowTemplate.Height = 25;
@@ -777,6 +863,34 @@
             this.dtgTourPrice.Size = new System.Drawing.Size(762, 137);
             this.dtgTourPrice.TabIndex = 3;
             this.dtgTourPrice.CurrentCellChanged += new System.EventHandler(this.dtgTourPrice_CurrentCellChanged);
+            // 
+            // tourPriceIdDataGridViewTextBoxColumn
+            // 
+            this.tourPriceIdDataGridViewTextBoxColumn.DataPropertyName = "TourPriceId";
+            this.tourPriceIdDataGridViewTextBoxColumn.HeaderText = "Mã giá";
+            this.tourPriceIdDataGridViewTextBoxColumn.Name = "tourPriceIdDataGridViewTextBoxColumn";
+            this.tourPriceIdDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // priceDataGridViewTextBoxColumn
+            // 
+            this.priceDataGridViewTextBoxColumn.DataPropertyName = "Price";
+            this.priceDataGridViewTextBoxColumn.HeaderText = "Giá trị";
+            this.priceDataGridViewTextBoxColumn.Name = "priceDataGridViewTextBoxColumn";
+            this.priceDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // startDateDataGridViewTextBoxColumn
+            // 
+            this.startDateDataGridViewTextBoxColumn.DataPropertyName = "StartDate";
+            this.startDateDataGridViewTextBoxColumn.HeaderText = "Thời gian bắt đầu";
+            this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
+            this.startDateDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // endDateDataGridViewTextBoxColumn
+            // 
+            this.endDateDataGridViewTextBoxColumn.DataPropertyName = "EndDate";
+            this.endDateDataGridViewTextBoxColumn.HeaderText = "Thời gian kết thúc";
+            this.endDateDataGridViewTextBoxColumn.Name = "endDateDataGridViewTextBoxColumn";
+            this.endDateDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // bdsTourPrice
             // 
@@ -1338,44 +1452,43 @@
             this.dtgTourDetail.BackgroundColor = System.Drawing.Color.White;
             this.dtgTourDetail.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgTourDetail.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle9.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgTourDetail.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle7.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgTourDetail.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.dtgTourDetail.ColumnHeadersHeight = 35;
             this.dtgTourDetail.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dtgTourDetail.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.locationNameDataGridViewTextBoxColumn1,
             this.idDataGridViewTextBoxColumn2,
             this.tourIdDataGridViewTextBoxColumn,
-            this.locationIdDataGridViewTextBoxColumn1,
-            this.orderNumberDataGridViewTextBoxColumn});
+            this.orderNumberDataGridViewTextBoxColumn,
+            this.locationIdDataGridViewTextBoxColumn1});
             this.dtgTourDetail.DataSource = this.bdsTourDetailModel;
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgTourDetail.DefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgTourDetail.DefaultCellStyle = dataGridViewCellStyle8;
             this.dtgTourDetail.EnableHeadersVisualStyles = false;
             this.dtgTourDetail.Location = new System.Drawing.Point(6, 19);
             this.dtgTourDetail.Name = "dtgTourDetail";
             this.dtgTourDetail.ReadOnly = true;
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgTourDetail.RowHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgTourDetail.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
             this.dtgTourDetail.RowHeadersVisible = false;
             this.dtgTourDetail.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgTourDetail.RowTemplate.Height = 25;
@@ -1383,13 +1496,6 @@
             this.dtgTourDetail.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtgTourDetail.Size = new System.Drawing.Size(280, 137);
             this.dtgTourDetail.TabIndex = 4;
-            // 
-            // locationNameDataGridViewTextBoxColumn1
-            // 
-            this.locationNameDataGridViewTextBoxColumn1.DataPropertyName = "LocationName";
-            this.locationNameDataGridViewTextBoxColumn1.HeaderText = "Tên địa điểm";
-            this.locationNameDataGridViewTextBoxColumn1.Name = "locationNameDataGridViewTextBoxColumn1";
-            this.locationNameDataGridViewTextBoxColumn1.ReadOnly = true;
             // 
             // idDataGridViewTextBoxColumn2
             // 
@@ -1407,20 +1513,19 @@
             this.tourIdDataGridViewTextBoxColumn.ReadOnly = true;
             this.tourIdDataGridViewTextBoxColumn.Visible = false;
             // 
-            // locationIdDataGridViewTextBoxColumn1
-            // 
-            this.locationIdDataGridViewTextBoxColumn1.DataPropertyName = "LocationId";
-            this.locationIdDataGridViewTextBoxColumn1.HeaderText = "LocationId";
-            this.locationIdDataGridViewTextBoxColumn1.Name = "locationIdDataGridViewTextBoxColumn1";
-            this.locationIdDataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
             // orderNumberDataGridViewTextBoxColumn
             // 
             this.orderNumberDataGridViewTextBoxColumn.DataPropertyName = "OrderNumber";
             this.orderNumberDataGridViewTextBoxColumn.HeaderText = "Thứ tự";
             this.orderNumberDataGridViewTextBoxColumn.Name = "orderNumberDataGridViewTextBoxColumn";
             this.orderNumberDataGridViewTextBoxColumn.ReadOnly = true;
-            this.orderNumberDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // locationIdDataGridViewTextBoxColumn1
+            // 
+            this.locationIdDataGridViewTextBoxColumn1.DataPropertyName = "LocationId";
+            this.locationIdDataGridViewTextBoxColumn1.HeaderText = "LocationId";
+            this.locationIdDataGridViewTextBoxColumn1.Name = "locationIdDataGridViewTextBoxColumn1";
+            this.locationIdDataGridViewTextBoxColumn1.ReadOnly = true;
             // 
             // bdsTourDetailModel
             // 
@@ -1482,15 +1587,15 @@
             this.dtgLocation.BackgroundColor = System.Drawing.Color.White;
             this.dtgLocation.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgLocation.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle12.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgLocation.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle10.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgLocation.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.dtgLocation.ColumnHeadersHeight = 35;
             this.dtgLocation.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dtgLocation.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -1498,26 +1603,26 @@
             this.locationIdDataGridViewTextBoxColumn,
             this.locationNameDataGridViewTextBoxColumn});
             this.dtgLocation.DataSource = this.bdsLocation;
-            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle13.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle13.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgLocation.DefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle11.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgLocation.DefaultCellStyle = dataGridViewCellStyle11;
             this.dtgLocation.EnableHeadersVisualStyles = false;
             this.dtgLocation.Location = new System.Drawing.Point(6, 19);
             this.dtgLocation.Name = "dtgLocation";
             this.dtgLocation.ReadOnly = true;
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgLocation.RowHeadersDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgLocation.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
             this.dtgLocation.RowHeadersVisible = false;
             this.dtgLocation.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgLocation.RowTemplate.Height = 25;
@@ -1551,119 +1656,6 @@
             // bdsLocation
             // 
             this.bdsLocation.DataSource = typeof(DTO.Location);
-            // 
-            // tourPriceIdDataGridViewTextBoxColumn
-            // 
-            this.tourPriceIdDataGridViewTextBoxColumn.DataPropertyName = "TourPriceId";
-            this.tourPriceIdDataGridViewTextBoxColumn.HeaderText = "Mã giá";
-            this.tourPriceIdDataGridViewTextBoxColumn.Name = "tourPriceIdDataGridViewTextBoxColumn";
-            this.tourPriceIdDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // priceDataGridViewTextBoxColumn
-            // 
-            this.priceDataGridViewTextBoxColumn.DataPropertyName = "Price";
-            dataGridViewCellStyle6.Format = "#,###";
-            dataGridViewCellStyle6.NullValue = null;
-            this.priceDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle6;
-            this.priceDataGridViewTextBoxColumn.HeaderText = "Giá trị";
-            this.priceDataGridViewTextBoxColumn.Name = "priceDataGridViewTextBoxColumn";
-            this.priceDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // startDateDataGridViewTextBoxColumn
-            // 
-            this.startDateDataGridViewTextBoxColumn.DataPropertyName = "StartDate";
-            this.startDateDataGridViewTextBoxColumn.HeaderText = "Thời gian bắt đầu";
-            this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
-            this.startDateDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // endDateDataGridViewTextBoxColumn
-            // 
-            this.endDateDataGridViewTextBoxColumn.DataPropertyName = "EndDate";
-            this.endDateDataGridViewTextBoxColumn.HeaderText = "Thời gian kết thúc";
-            this.endDateDataGridViewTextBoxColumn.Name = "endDateDataGridViewTextBoxColumn";
-            this.endDateDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // idDataGridViewTextBoxColumn1
-            // 
-            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn1.HeaderText = "Số thứ tự";
-            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
-            this.idDataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
-            // tourIdDataGridViewTextBoxColumn1
-            // 
-            this.tourIdDataGridViewTextBoxColumn1.DataPropertyName = "TourId";
-            this.tourIdDataGridViewTextBoxColumn1.HeaderText = "Mã tour";
-            this.tourIdDataGridViewTextBoxColumn1.Name = "tourIdDataGridViewTextBoxColumn1";
-            this.tourIdDataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
-            // tourTypeIdIntDataGridViewTextBoxColumn
-            // 
-            this.tourTypeIdIntDataGridViewTextBoxColumn.DataPropertyName = "TourTypeIdInt";
-            this.tourTypeIdIntDataGridViewTextBoxColumn.HeaderText = "Mã loại tour INT";
-            this.tourTypeIdIntDataGridViewTextBoxColumn.Name = "tourTypeIdIntDataGridViewTextBoxColumn";
-            this.tourTypeIdIntDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourTypeIdIntDataGridViewTextBoxColumn.Visible = false;
-            // 
-            // tourTypeIdDataGridViewTextBoxColumn
-            // 
-            this.tourTypeIdDataGridViewTextBoxColumn.DataPropertyName = "TourTypeId";
-            this.tourTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã loại tour";
-            this.tourTypeIdDataGridViewTextBoxColumn.Name = "tourTypeIdDataGridViewTextBoxColumn";
-            this.tourTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // tourTypeNameDataGridViewTextBoxColumn
-            // 
-            this.tourTypeNameDataGridViewTextBoxColumn.DataPropertyName = "TourTypeName";
-            this.tourTypeNameDataGridViewTextBoxColumn.HeaderText = "Tên loại tour";
-            this.tourTypeNameDataGridViewTextBoxColumn.Name = "tourTypeNameDataGridViewTextBoxColumn";
-            this.tourTypeNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // tourPriceIdDataGridViewTextBoxColumn1
-            // 
-            this.tourPriceIdDataGridViewTextBoxColumn1.DataPropertyName = "TourPriceId";
-            this.tourPriceIdDataGridViewTextBoxColumn1.HeaderText = "Mã giá tour";
-            this.tourPriceIdDataGridViewTextBoxColumn1.Name = "tourPriceIdDataGridViewTextBoxColumn1";
-            this.tourPriceIdDataGridViewTextBoxColumn1.ReadOnly = true;
-            this.tourPriceIdDataGridViewTextBoxColumn1.Visible = false;
-            // 
-            // tourNameDataGridViewTextBoxColumn
-            // 
-            this.tourNameDataGridViewTextBoxColumn.DataPropertyName = "TourName";
-            this.tourNameDataGridViewTextBoxColumn.HeaderText = "Tên tour";
-            this.tourNameDataGridViewTextBoxColumn.Name = "tourNameDataGridViewTextBoxColumn";
-            this.tourNameDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourNameDataGridViewTextBoxColumn.Visible = false;
-            // 
-            // tourFeatureDataGridViewTextBoxColumn
-            // 
-            this.tourFeatureDataGridViewTextBoxColumn.DataPropertyName = "TourFeature";
-            this.tourFeatureDataGridViewTextBoxColumn.HeaderText = "Đặc điểm";
-            this.tourFeatureDataGridViewTextBoxColumn.Name = "tourFeatureDataGridViewTextBoxColumn";
-            this.tourFeatureDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // tourDepDataGridViewTextBoxColumn
-            // 
-            this.tourDepDataGridViewTextBoxColumn.DataPropertyName = "TourDep";
-            this.tourDepDataGridViewTextBoxColumn.HeaderText = "Khởi hành";
-            this.tourDepDataGridViewTextBoxColumn.Name = "tourDepDataGridViewTextBoxColumn";
-            this.tourDepDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // tourDesDataGridViewTextBoxColumn
-            // 
-            this.tourDesDataGridViewTextBoxColumn.DataPropertyName = "TourDes";
-            this.tourDesDataGridViewTextBoxColumn.HeaderText = "Kết thúc";
-            this.tourDesDataGridViewTextBoxColumn.Name = "tourDesDataGridViewTextBoxColumn";
-            this.tourDesDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // tourPriceDataGridViewTextBoxColumn
-            // 
-            this.tourPriceDataGridViewTextBoxColumn.DataPropertyName = "TourPrice";
-            dataGridViewCellStyle2.Format = "#,###";
-            this.tourPriceDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
-            this.tourPriceDataGridViewTextBoxColumn.HeaderText = "Giá";
-            this.tourPriceDataGridViewTextBoxColumn.Name = "tourPriceDataGridViewTextBoxColumn";
-            this.tourPriceDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // TourUC
             // 
@@ -1772,12 +1764,15 @@
         private System.Windows.Forms.Label lblTourPriceIdTour;
         private System.Windows.Forms.Label lblPriceCurrencyTour;
         private System.Windows.Forms.Label lblTourTypeNameTour;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourPriceIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn priceDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn startDateDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn endDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.BindingSource bdsTourPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn locationIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn locationNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.BindingSource bdsLocation;
-        private System.Windows.Forms.BindingSource bdsTourModel;
         private System.Windows.Forms.ComboBox cbTourTypeName;
         private System.Windows.Forms.BindingSource bdsTourType;
         private Bunifu.Framework.UI.BunifuThinButton2 btnSaveLocationOrderNumber;
@@ -1796,16 +1791,12 @@
         private System.Windows.Forms.TextBox txtLocationId;
         private System.Windows.Forms.DataGridView dtgTourDetail;
         private System.Windows.Forms.BindingSource bdsTourDetailModel;
-        private System.Windows.Forms.DataGridViewTextBoxColumn locationNameDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.TextBox txtSearchTour;
+        private System.Windows.Forms.BindingSource bdsTourModel;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn2;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn locationIdDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn orderNumberDataGridViewTextBoxColumn;
-        private System.Windows.Forms.TextBox txtSearchTour;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourPriceIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn priceDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn startDateDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn endDateDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn locationIdDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourTypeIdIntDataGridViewTextBoxColumn;
@@ -1817,5 +1808,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn tourDepDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourDesDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourPriceDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourPriceStringDataGridViewTextBoxColumn;
     }
 }

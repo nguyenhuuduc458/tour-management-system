@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Utils;
 
 namespace DAO.Repository
 {
@@ -37,7 +38,8 @@ namespace DAO.Repository
                              TourPriceId = t.TourPriceId,
                              TourPrice = tp.Price,
                              TourTypeName = tt.TourTypeName,
-                             TourTypeIdInt = t.TourTypeId
+                             TourTypeIdInt = t.TourTypeId,
+                             //TourPriceString = FormatMoney.format(tp.Price)
                          };
             return result.ToList();
         } 

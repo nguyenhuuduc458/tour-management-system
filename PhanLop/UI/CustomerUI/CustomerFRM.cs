@@ -66,6 +66,11 @@ namespace PhanLop.UI.CustomerUI
             WindowState = FormWindowState.Minimized;
         }
 
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
         private void btnInsert_Click(object sender, EventArgs e)
         {
             if (validateInputForCustmer())
@@ -265,5 +270,6 @@ namespace PhanLop.UI.CustomerUI
             return result;
         }
         #endregion
+
     }
 }
