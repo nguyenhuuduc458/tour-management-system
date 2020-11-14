@@ -48,5 +48,10 @@ namespace BUS.Services
         {
             return expenseRepository.GetModelByGITId(gitId);
         }
+
+        public IEnumerable<Expense> GetAllByTourId(int id)
+        {
+            return expenseRepository.GetAllByTourId(id);
+        }
     }
 }

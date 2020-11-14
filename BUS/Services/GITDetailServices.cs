@@ -35,5 +35,10 @@ namespace BUS.Services
         {
             return gITDetailRepository.getCustomerIDfromGITID(gitID);
         }
+
+        public IEnumerable<GITDetail> getByGITId(int id)
+        {
+            return gITDetailRepository.getByGITId(id);
+        }
     }
 }

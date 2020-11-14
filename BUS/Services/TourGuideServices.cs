@@ -9,6 +9,7 @@ using System.Linq.Expressions;
 //using DAO.UnitOfWork;
 using DAO.Repository;
 using DAO.Interface;
+using DTO.Models.Statistical;
 
 namespace BUS.Services
 { 
@@ -47,5 +48,14 @@ namespace BUS.Services
             return tourGuide.FirstOrDefault() == null ? false : true;
         }
 
+        public IEnumerable<TourGuide> getFromTo(DateTime start, DateTime end)
+        {
+            return tourGuideRepository.getFromTo(start, end);
+        }
+
+        public IEnumerable<TourGuideDetailStatistical> getStatisticalModelFromToById(DateTime start, DateTime end, int tourGuideId)
+        {
+            return tourGuideRepository.getStatisticalModelFromToById(start, end, tourGuideId);
+        }
     }
 }

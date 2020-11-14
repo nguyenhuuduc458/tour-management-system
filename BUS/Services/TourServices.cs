@@ -55,5 +55,10 @@ namespace BUS.Services
                                  .Where(x => x.TourName.ToLower().Contains(request.ToLower()) 
                                  || x.TourId.ToLower().Contains(request.ToLower()));
         }
+
+        public List<Tour> getFromTo(DateTime start, DateTime end)
+        {
+            return tourRepository.GetIdFromTourId(start, end);
+        }
     }
 }

@@ -41,5 +41,10 @@ namespace BUS.Services
         {
             return tourGuideWithGITRepository.search(text);
         }
+
+        public List<TourGuideWithGIT> getByGITId(int id)
+        {
+            return tourGuideWithGITRepository.getGetByGITid(id);
+        }
     }
 }

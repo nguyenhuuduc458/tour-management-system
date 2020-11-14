@@ -50,5 +50,10 @@ namespace BUS.Services
         {
             return groupInclusiveTourRepository.getFromTo(start, end);
         }
+
+        public IEnumerable<GroupInclusiveTour> GetByTourId(int tourId)
+        {
+            return groupInclusiveTourRepository.GetByTourId(tourId);
+        }
     }
 }

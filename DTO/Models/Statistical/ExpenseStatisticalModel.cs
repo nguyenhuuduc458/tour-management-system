@@ -4,12 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DTO.Models
+namespace DTO.Models.Statistical
 {
     public class ExpenseStatisticalModel
     {
         public string GITName { get; set; }
-        public string ExpenseValueString { get; set; }
         public double ExpenseValue { get; set; }
         public void toString()
         {

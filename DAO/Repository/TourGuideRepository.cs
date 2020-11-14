@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DTO.Models.Statistical;
 
 namespace DAO.Repository
 {
@@ -15,6 +16,35 @@ namespace DAO.Repository
         public TourManagementEntities context
         {
             get { return Context as TourManagementEntities; }
+        }
+
+        public IEnumerable<TourGuide> getFromTo(DateTime start, DateTime end)
+        {
+            var results = from tg in context.TourGuides
+                          join tgwg in context.TourGuideWithGITs
+                          on tg.Id equals tgwg.TourGuideId
+                          join g in context.GroupInclusiveTours
+                          on tgwg.GITId equals g.Id
+                          where g.StartDate >= start && g.EndDate <= end
+                          select tg;
+            return results;
+        }
+
+        public IEnumerable<TourGuideDetailStatistical> getStatisticalModelFromToById(DateTime start, DateTime end, int tourGuideId)
+        {
+            var results = from tg in context.TourGuides
+                          join tgwg in context.TourGuideWithGITs
+                          on tg.Id equals tgwg.TourGuideId
+                          join g in context.GroupInclusiveTours
+                          on tgwg.GITId equals g.Id
+                          where g.StartDate >= start && g.EndDate <= end
+                          select new TourGuideDetailStatistical
+                          {
+                              GITName = g.GITName,
+                              GITId = g.Id,
+                              Duty = tgwg.Duty
+                          };
+            return results;
         }
 
         //public bool isICNumberExists(string icNumber)

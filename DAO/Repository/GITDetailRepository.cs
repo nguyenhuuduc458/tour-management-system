@@ -33,5 +33,13 @@ namespace DAO.Repository
                          select c;
             return result.ToList();
         }
+
+        public IEnumerable<GITDetail> getByGITId(int id)
+        {
+            var results = from g in context.GITDetails
+                          where g.GITId == id
+                          select g;
+            return results;
+        }
     }
 }

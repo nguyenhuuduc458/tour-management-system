@@ -38,5 +38,13 @@ namespace DAO.Repository
         {
             return null;
         }
+
+        public List<TourGuideWithGIT> getGetByGITid(int id)
+        {
+            var result = from tg in context.TourGuideWithGITs
+                         where tg.GITId == id
+                         select tg;
+            return result.ToList();
+        }
     }
 }

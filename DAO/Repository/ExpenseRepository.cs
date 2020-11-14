@@ -52,6 +52,17 @@ namespace DAO.Repository
                          select e;
             return result.ToList();
         }
+
+        public IEnumerable<Expense> GetAllByTourId(int id)
+        {
+            var result = from e in context.Expenses
+                         join git in context.GroupInclusiveTours
+                         on e.GITId equals git.Id
+                         where git.TourId == id
+                         select e;
+            return result;
+        }
+
         public IEnumerable<ExpenseModel> GetModelByGITId(int gitid)
         {
             var result = from e in context.Expenses

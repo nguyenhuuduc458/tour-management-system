@@ -50,6 +50,17 @@ namespace DAO.Repository
                          select t;
             return result.Single().Id;
         }
+
+        public List<Tour> GetIdFromTourId(DateTime start, DateTime end)
+        {
+            var result = from t in context.Tours
+                         join git in context.GroupInclusiveTours
+                         on t.Id equals git.TourId
+                         where git.StartDate >= start && git.EndDate <= end
+                         select t;
+            return result.ToList(); 
+        }
+
         public string GetTourIdFromId(int id)
         {
             var result = from t in context.Tours

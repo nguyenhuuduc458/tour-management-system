@@ -55,7 +55,7 @@ namespace PhanLop.UI.ExpenseUI
             if (expense != null)
             {
                 txtExpenseId.Text = expense.ExpenseId.ToString();
-                txtExpenseTypeId.Text = expense.ExpenseType.ExpenseTypeId;
+                txtExpenseTypeId.Text = expense.ExpenseType.Id.ToString();
                 cbExpenseTypeName.SelectedValue = expense.ExpenseType.ExpenseTypeName;
                 txtExpenseValue.Text = expense.Value.ToString();
 
@@ -71,8 +71,8 @@ namespace PhanLop.UI.ExpenseUI
             if (validateInputForExpense())
             {
                 Expense expense = new Expense();
-                //expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
-                expense.ExpenseTypeId = Int32.Parse(cbExpenseTypeName.SelectedValue.ToString());
+                expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
+                //expense.ExpenseTypeId = Int32.Parse(cbExpenseTypeName.SelectedValue.ToString());
                 expense.Value = FormatMoney.moneyStringToNumber(txtExpenseValue.Text);
                 expense.GITId = groupInclusiveTour.Id;
                 expenseServices.Insert(expense);

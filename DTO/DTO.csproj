@@ -72,14 +72,20 @@
     <Compile Include="Location.cs">
       <DependentUpon>TourManagement.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\ExpenseDetailStatisticalModel.cs" />
+    <Compile Include="Models\Statistical\ExpenseDetailStatisticalModel.cs" />
     <Compile Include="Models\ExpenseModel.cs" />
-    <Compile Include="Models\ExpenseStatisticalModel.cs" />
+    <Compile Include="Models\Statistical\ExpenseStatisticalModel.cs" />
     <Compile Include="Models\GITModel.cs" />
+    <Compile Include="Models\Statistical\GITOfTourModel.cs" />
+    <Compile Include="Models\Statistical\IncomeDetailModel.cs" />
+    <Compile Include="Models\Statistical\IncomeStatistical.cs" />
     <Compile Include="Models\TourDetailModel.cs" />
+    <Compile Include="Models\Statistical\TourGuideDetailStatistical.cs" />
+    <Compile Include="Models\Statistical\TourGuideStatistical.cs" />
     <Compile Include="Models\TourGuideWithGITModel.cs" />
     <Compile Include="Models\TourModel.cs" />
     <Compile Include="Models\TourPriceModel.cs" />
+    <Compile Include="Models\Statistical\TourStatisticalModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Tour.cs">
       <DependentUpon>TourManagement.tt</DependentUpon>

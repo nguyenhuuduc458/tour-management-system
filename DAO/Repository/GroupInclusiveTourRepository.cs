@@ -51,6 +51,14 @@ namespace DAO.Repository
             return result.ToList();
         }
 
+        public IEnumerable<GroupInclusiveTour> GetByTourId(int tourId)
+        {
+            var results = from g in context.GroupInclusiveTours
+                          where g.TourId == tourId
+                          select g;
+            return results;
+        }
+
         public IEnumerable<GroupInclusiveTour> getFromTo(DateTime start, DateTime end)
         {
             var results = from git in context.GroupInclusiveTours
