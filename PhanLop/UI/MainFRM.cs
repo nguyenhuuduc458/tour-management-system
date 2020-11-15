@@ -1,6 +1,7 @@
 ﻿using PhanLop.UI.CustomerUI;
 using PhanLop.UI.ExpenseUI;
 using PhanLop.UI.GroupInclusiveTourUI;
+using PhanLop.UI.StatisticUI;
 using PhanLop.UI.TourGuideUI;
 using PhanLop.UI.TourUI;
 using System;
@@ -70,6 +71,14 @@ namespace PhanLop.UI
             ExpenseFRM expenseFRM = new ExpenseFRM();
             expenseFRM.Show();
             expenseFRM.Closed += formClosed;
+            this.Hide();
+        }
+
+        private void btnStatistic_Click(object sender, EventArgs e)
+        {
+            StatisticFRM statisticFRM = new StatisticFRM();
+            statisticFRM.Show();
+            statisticFRM.Closed += formClosed;
             this.Hide();
         }
 

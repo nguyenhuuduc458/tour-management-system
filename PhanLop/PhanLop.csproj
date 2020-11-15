@@ -122,6 +122,24 @@
     <Compile Include="UI\MainFRM.Designer.cs">
       <DependentUpon>MainFRM.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\StatisticUI\IncomeStatisticUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\StatisticUI\IncomeStatisticUC.Designer.cs">
+      <DependentUpon>IncomeStatisticUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StatisticUI\ExpenseStatisticUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\StatisticUI\ExpenseStatisticUC.Designer.cs">
+      <DependentUpon>ExpenseStatisticUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StatisticUI\StatisticFRM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StatisticUI\StatisticFRM.Designer.cs">
+      <DependentUpon>StatisticFRM.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\TourGuideUI\TourGuideFRM.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -179,6 +197,15 @@
     <EmbeddedResource Include="UI\MainFRM.resx">
       <DependentUpon>MainFRM.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\StatisticUI\IncomeStatisticUC.resx">
+      <DependentUpon>IncomeStatisticUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StatisticUI\ExpenseStatisticUC.resx">
+      <DependentUpon>ExpenseStatisticUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StatisticUI\StatisticFRM.resx">
+      <DependentUpon>StatisticFRM.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\TourGuideUI\TourGuideFRM.resx">
       <DependentUpon>TourGuideFRM.cs</DependentUpon>
     </EmbeddedResource>
@@ -200,6 +227,10 @@
     <None Include="Properties\DataSources\DTO.GroupInclusiveTour.datasource" />
     <None Include="Properties\DataSources\DTO.Location.datasource" />
     <None Include="Properties\DataSources\DTO.Models.GITModel.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.Statistical.ExpenseDetailStatisticalModel.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.Statistical.ExpenseStatisticalModel.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.Statistical.IncomeDetailModel.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.Statistical.IncomeStatistical.datasource" />
     <None Include="Properties\DataSources\DTO.Models.TourDetailModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.TourGuideWithGITModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.TourModel.datasource" />

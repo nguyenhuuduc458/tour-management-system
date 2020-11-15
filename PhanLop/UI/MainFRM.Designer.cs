@@ -55,9 +55,8 @@
             this.topPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.topPanel.ForeColor = System.Drawing.SystemColors.ControlText;
             this.topPanel.Location = new System.Drawing.Point(0, 0);
-            this.topPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.topPanel.Name = "topPanel";
-            this.topPanel.Size = new System.Drawing.Size(693, 62);
+            this.topPanel.Size = new System.Drawing.Size(520, 50);
             this.topPanel.TabIndex = 0;
             // 
             // btnMinimize
@@ -83,14 +82,14 @@
             this.btnMinimize.IconVisible = true;
             this.btnMinimize.IconZoom = 90D;
             this.btnMinimize.IsTab = false;
-            this.btnMinimize.Location = new System.Drawing.Point(611, 15);
-            this.btnMinimize.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnMinimize.Location = new System.Drawing.Point(458, 12);
+            this.btnMinimize.Margin = new System.Windows.Forms.Padding(4);
             this.btnMinimize.Name = "btnMinimize";
             this.btnMinimize.Normalcolor = System.Drawing.Color.Transparent;
             this.btnMinimize.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
             this.btnMinimize.OnHoverTextColor = System.Drawing.Color.DimGray;
             this.btnMinimize.selected = false;
-            this.btnMinimize.Size = new System.Drawing.Size(33, 31);
+            this.btnMinimize.Size = new System.Drawing.Size(25, 25);
             this.btnMinimize.TabIndex = 3;
             this.btnMinimize.Text = "-";
             this.btnMinimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -121,14 +120,14 @@
             this.btnClose.IconVisible = true;
             this.btnClose.IconZoom = 90D;
             this.btnClose.IsTab = false;
-            this.btnClose.Location = new System.Drawing.Point(652, 15);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnClose.Location = new System.Drawing.Point(489, 12);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4);
             this.btnClose.Name = "btnClose";
             this.btnClose.Normalcolor = System.Drawing.Color.Transparent;
             this.btnClose.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.btnClose.OnHoverTextColor = System.Drawing.Color.White;
             this.btnClose.selected = false;
-            this.btnClose.Size = new System.Drawing.Size(33, 31);
+            this.btnClose.Size = new System.Drawing.Size(25, 25);
             this.btnClose.TabIndex = 0;
             this.btnClose.Text = "X";
             this.btnClose.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -142,10 +141,9 @@
             this.lblFRM.BackColor = System.Drawing.Color.Transparent;
             this.lblFRM.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFRM.ForeColor = System.Drawing.Color.DimGray;
-            this.lblFRM.Location = new System.Drawing.Point(16, 22);
-            this.lblFRM.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblFRM.Location = new System.Drawing.Point(12, 18);
             this.lblFRM.Name = "lblFRM";
-            this.lblFRM.Size = new System.Drawing.Size(228, 20);
+            this.lblFRM.Size = new System.Drawing.Size(183, 16);
             this.lblFRM.TabIndex = 2;
             this.lblFRM.Text = "QUẢN LÝ TOUR DU LỊCH";
             this.lblFRM.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -170,10 +168,10 @@
             this.btnTourFRM.ImageZoom = 40;
             this.btnTourFRM.LabelPosition = 36;
             this.btnTourFRM.LabelText = "TOUR DU LỊCH";
-            this.btnTourFRM.Location = new System.Drawing.Point(53, 185);
-            this.btnTourFRM.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
+            this.btnTourFRM.Location = new System.Drawing.Point(40, 150);
+            this.btnTourFRM.Margin = new System.Windows.Forms.Padding(6);
             this.btnTourFRM.Name = "btnTourFRM";
-            this.btnTourFRM.Size = new System.Drawing.Size(161, 129);
+            this.btnTourFRM.Size = new System.Drawing.Size(121, 105);
             this.btnTourFRM.TabIndex = 1;
             this.btnTourFRM.Click += new System.EventHandler(this.btnTourFRM_Click);
             // 
@@ -183,10 +181,9 @@
             this.lblTitle.BackColor = System.Drawing.Color.Transparent;
             this.lblTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.DimGray;
-            this.lblTitle.Location = new System.Drawing.Point(212, 102);
-            this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTitle.Location = new System.Drawing.Point(159, 83);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(270, 31);
+            this.lblTitle.Size = new System.Drawing.Size(210, 25);
             this.lblTitle.TabIndex = 3;
             this.lblTitle.Text = "BẢNG ĐIỀU KHIỂN";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -204,10 +201,10 @@
             this.btnGITFRM.ImageZoom = 40;
             this.btnGITFRM.LabelPosition = 36;
             this.btnGITFRM.LabelText = "ĐOÀN KHÁCH";
-            this.btnGITFRM.Location = new System.Drawing.Point(483, 185);
-            this.btnGITFRM.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
+            this.btnGITFRM.Location = new System.Drawing.Point(362, 150);
+            this.btnGITFRM.Margin = new System.Windows.Forms.Padding(6);
             this.btnGITFRM.Name = "btnGITFRM";
-            this.btnGITFRM.Size = new System.Drawing.Size(161, 129);
+            this.btnGITFRM.Size = new System.Drawing.Size(121, 105);
             this.btnGITFRM.TabIndex = 4;
             this.btnGITFRM.Click += new System.EventHandler(this.btnGITFRM_Click);
             // 
@@ -224,10 +221,10 @@
             this.btnTourGuideFRM.ImageZoom = 40;
             this.btnTourGuideFRM.LabelPosition = 36;
             this.btnTourGuideFRM.LabelText = "NHÂN VIÊN";
-            this.btnTourGuideFRM.Location = new System.Drawing.Point(53, 346);
-            this.btnTourGuideFRM.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
+            this.btnTourGuideFRM.Location = new System.Drawing.Point(40, 281);
+            this.btnTourGuideFRM.Margin = new System.Windows.Forms.Padding(6);
             this.btnTourGuideFRM.Name = "btnTourGuideFRM";
-            this.btnTourGuideFRM.Size = new System.Drawing.Size(161, 129);
+            this.btnTourGuideFRM.Size = new System.Drawing.Size(121, 105);
             this.btnTourGuideFRM.TabIndex = 5;
             this.btnTourGuideFRM.Click += new System.EventHandler(this.btnTourGuideFRM_Click);
             // 
@@ -244,10 +241,10 @@
             this.btnExpenseFRM.ImageZoom = 35;
             this.btnExpenseFRM.LabelPosition = 38;
             this.btnExpenseFRM.LabelText = "CHI PHÍ";
-            this.btnExpenseFRM.Location = new System.Drawing.Point(269, 346);
-            this.btnExpenseFRM.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
+            this.btnExpenseFRM.Location = new System.Drawing.Point(202, 281);
+            this.btnExpenseFRM.Margin = new System.Windows.Forms.Padding(6);
             this.btnExpenseFRM.Name = "btnExpenseFRM";
-            this.btnExpenseFRM.Size = new System.Drawing.Size(161, 129);
+            this.btnExpenseFRM.Size = new System.Drawing.Size(121, 105);
             this.btnExpenseFRM.TabIndex = 6;
             this.btnExpenseFRM.Click += new System.EventHandler(this.btnExpenseFRM_Click);
             // 
@@ -264,11 +261,12 @@
             this.btnStatistic.ImageZoom = 35;
             this.btnStatistic.LabelPosition = 38;
             this.btnStatistic.LabelText = "THỐNG KÊ";
-            this.btnStatistic.Location = new System.Drawing.Point(483, 346);
-            this.btnStatistic.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
+            this.btnStatistic.Location = new System.Drawing.Point(362, 281);
+            this.btnStatistic.Margin = new System.Windows.Forms.Padding(6);
             this.btnStatistic.Name = "btnStatistic";
-            this.btnStatistic.Size = new System.Drawing.Size(161, 129);
+            this.btnStatistic.Size = new System.Drawing.Size(121, 105);
             this.btnStatistic.TabIndex = 7;
+            this.btnStatistic.Click += new System.EventHandler(this.btnStatistic_Click);
             // 
             // btnCustomer
             // 
@@ -283,19 +281,19 @@
             this.btnCustomer.ImageZoom = 40;
             this.btnCustomer.LabelPosition = 36;
             this.btnCustomer.LabelText = "KHÁCH HÀNG";
-            this.btnCustomer.Location = new System.Drawing.Point(269, 185);
-            this.btnCustomer.Margin = new System.Windows.Forms.Padding(8, 7, 8, 7);
+            this.btnCustomer.Location = new System.Drawing.Point(202, 150);
+            this.btnCustomer.Margin = new System.Windows.Forms.Padding(6);
             this.btnCustomer.Name = "btnCustomer";
-            this.btnCustomer.Size = new System.Drawing.Size(161, 129);
+            this.btnCustomer.Size = new System.Drawing.Size(121, 105);
             this.btnCustomer.TabIndex = 8;
             this.btnCustomer.Click += new System.EventHandler(this.btnCustomer_Click);
             // 
             // MainFRM
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(693, 521);
+            this.ClientSize = new System.Drawing.Size(520, 423);
             this.Controls.Add(this.btnCustomer);
             this.Controls.Add(this.btnStatistic);
             this.Controls.Add(this.btnExpenseFRM);
@@ -305,7 +303,6 @@
             this.Controls.Add(this.btnTourFRM);
             this.Controls.Add(this.topPanel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "MainFRM";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản lý tour du lịch";
