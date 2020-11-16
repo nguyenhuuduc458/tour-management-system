@@ -55,7 +55,8 @@ namespace PhanLop.UI.ExpenseUI
             if (expense != null)
             {
                 txtExpenseId.Text = expense.ExpenseId.ToString();
-                txtExpenseTypeId.Text = expense.ExpenseType.Id.ToString();
+                
+                txtExpenseTypeId.Text = expense.ExpenseType.ExpenseTypeId;
                 cbExpenseTypeName.SelectedValue = expense.ExpenseType.ExpenseTypeName;
                 txtExpenseValue.Text = expense.Value.ToString();
 
@@ -71,8 +72,10 @@ namespace PhanLop.UI.ExpenseUI
             if (validateInputForExpense())
             {
                 Expense expense = new Expense();
+                //MessageBox.Show(cbExpenseTypeName.SelectedValue.ToString());
+                //Actually is from TypeId
                 expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
-                //expense.ExpenseTypeId = Int32.Parse(cbExpenseTypeName.SelectedValue.ToString());
+                //expense.ExpenseTypeId = 1;
                 expense.Value = FormatMoney.moneyStringToNumber(txtExpenseValue.Text);
                 expense.GITId = groupInclusiveTour.Id;
                 expenseServices.Insert(expense);
@@ -81,15 +84,15 @@ namespace PhanLop.UI.ExpenseUI
                 bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
                 dtgExpenseList.Refresh();
 
-                // set datagridview to select the last row
-                int totalRows = dtgExpenseList.RowCount;
-                int lastIndex = totalRows - 1;
+                //// set datagridview to select the last row
+                //int totalRows = dtgExpenseList.RowCount;
+                //int lastIndex = totalRows - 1;
 
-                if (totalRows > 0 && lastIndex > 0)
-                {
-                    dtgExpenseList.ClearSelection();
-                    dtgExpenseList.Rows[lastIndex].Selected = true;
-                }
+                //if (totalRows > 0 && lastIndex > 0)
+                //{
+                //    dtgExpenseList.ClearSelection();
+                //    dtgExpenseList.Rows[lastIndex].Selected = true;
+                //}
 
                 MessageBox.Show("Thêm chi phí theo đoàn khách thành công!");
             }

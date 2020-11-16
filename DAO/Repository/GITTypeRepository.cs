@@ -17,7 +17,13 @@ namespace DAO.Repository
         {
             get { return Context as TourManagementEntities; }
         }
-
+        public int GetIdFromName(string name)
+        {
+            var result = from g in context.GITTypes
+                         where g.GITTypeId.Equals(name)
+                         select g;
+            return result.FirstOrDefault().Id;
+        }
         public GITType GetById(string id)
         {
             Expression<Func<GITType, bool>> predicate = m => m.GITTypeId.Equals(id);

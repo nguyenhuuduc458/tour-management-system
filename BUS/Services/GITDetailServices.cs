@@ -10,6 +10,7 @@ using System.Linq.Expressions;
 using DAO.Repository;
 using DAO.Interface;
 using BUS.Services;
+using DTO.Models;
 
 namespace BUS.Services
 { 
@@ -31,7 +32,15 @@ namespace BUS.Services
             }
             return instance;
         }
-        public IEnumerable<GITDetail> getCustomerIDfromGITID(int gitID)
+        public IEnumerable<GITDetailModel> searchCustomerIDfromGITID(int gitID, string value)
+        {
+            return gITDetailRepository.searchCustomerIDfromGITID(gitID, value);
+        }
+        public bool isExists(int gitID, int customerId)
+        {
+            return gITDetailRepository.isExists(gitID, customerId);
+        }
+        public IEnumerable<GITDetailModel> getCustomerIDfromGITID(int gitID)
         {
             return gITDetailRepository.getCustomerIDfromGITID(gitID);
         }

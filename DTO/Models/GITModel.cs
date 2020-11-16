@@ -9,5 +9,6 @@ namespace DTO.Models
     public class GITModel : GroupInclusiveTour
     {
         public string TourName { get; set; }
+        public string TourIdName { get; set; }
     }
 }

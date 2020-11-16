@@ -1,5 +1,6 @@
 ﻿using DAO.Interface;
 using DTO;
+using DTO.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +17,15 @@ namespace DAO.Repository
         {
             get { return Context as TourManagementEntities; }
         }
-        public IEnumerable<GITDetail> getCustomerIDfromGITID(int gitID)
+        public bool isExists(int gitID, int customerId)
+        {
+            var result = from g in context.GITDetails
+                         where g.CustomerId == customerId
+                         && g.GITId == gitID
+                         select g;
+            return result.FirstOrDefault() == null?false:true;
+        }
+        public IEnumerable<GITDetailModel> searchCustomerIDfromGITID(int gitID, string value)
         {
             //var result = from c in context.Customers
             //             join g in (from tmp in context.GITDetails
@@ -30,7 +39,35 @@ namespace DAO.Repository
             //             };
             var result = from c in context.GITDetails
                          where c.GITId == gitID
-                         select c;
+                         && c.Customer.CustomerId.Contains(value)
+                         select new GITDetailModel
+                         {
+                             Id = c.Id,
+                             CustomerId = c.Customer.CustomerId,
+                             Note = c.Note
+                         };
+            return result.ToList();
+        }
+        public IEnumerable<GITDetailModel> getCustomerIDfromGITID(int gitID)
+        {
+            //var result = from c in context.Customers
+            //             join g in (from tmp in context.GITDetails
+            //                        where tmp.GITId == gitID
+            //                        select tmp)
+            //             on c.CustomerId equals g.CustomerId
+            //             select new Customer
+            //             {
+            //                 CustomerId = c.CustomerId,
+
+            //             };
+            var result = from c in context.GITDetails
+                         where c.GITId == gitID
+                         select new GITDetailModel
+                         {
+                             Id = c.Id,
+                             CustomerId = c.Customer.CustomerId,
+                             Note = c.Note
+                         };
             return result.ToList();
         }
 

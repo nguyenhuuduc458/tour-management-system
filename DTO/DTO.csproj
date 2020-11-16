@@ -73,6 +73,7 @@
       <DependentUpon>TourManagement.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Statistical\ExpenseDetailStatisticalModel.cs" />
+    <Compile Include="Models\GITDetailModel.cs" />
     <Compile Include="Models\ExpenseModel.cs" />
     <Compile Include="Models\Statistical\ExpenseStatisticalModel.cs" />
     <Compile Include="Models\GITModel.cs" />
