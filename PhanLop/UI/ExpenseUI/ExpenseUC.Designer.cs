@@ -33,10 +33,10 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.cardExpenseInfo = new Bunifu.Framework.UI.BunifuCards();
             this.lblPriceCurrencyTotal = new System.Windows.Forms.Label();
             this.txtTotal = new System.Windows.Forms.TextBox();
@@ -62,6 +62,10 @@
             this.txtSearchExpense = new System.Windows.Forms.TextBox();
             this.lblSearchExpense = new System.Windows.Forms.Label();
             this.dtgExpenseList = new System.Windows.Forms.DataGridView();
+            this.gITIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.expenseIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.expenseTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.valueDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblExpenseList = new System.Windows.Forms.Label();
             this.showExpensePanel = new System.Windows.Forms.Panel();
             this.lblExpenseShow = new System.Windows.Forms.Label();
@@ -81,10 +85,6 @@
             this.showGITPanel = new System.Windows.Forms.Panel();
             this.lblShowExpense = new System.Windows.Forms.Label();
             this.cbShowGIT = new MetroFramework.Controls.MetroComboBox();
-            this.gITIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.expenseIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.expenseTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.valueDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cardExpenseInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsExpenseType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsExpense)).BeginInit();
@@ -493,6 +493,37 @@
             this.dtgExpenseList.TabIndex = 2;
             this.dtgExpenseList.CurrentCellChanged += new System.EventHandler(this.dtgExpenseList_CurrentCellChanged);
             // 
+            // gITIdDataGridViewTextBoxColumn1
+            // 
+            this.gITIdDataGridViewTextBoxColumn1.DataPropertyName = "GITId";
+            this.gITIdDataGridViewTextBoxColumn1.HeaderText = "GITId";
+            this.gITIdDataGridViewTextBoxColumn1.Name = "gITIdDataGridViewTextBoxColumn1";
+            this.gITIdDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.gITIdDataGridViewTextBoxColumn1.Visible = false;
+            // 
+            // expenseIdDataGridViewTextBoxColumn
+            // 
+            this.expenseIdDataGridViewTextBoxColumn.DataPropertyName = "ExpenseId";
+            this.expenseIdDataGridViewTextBoxColumn.HeaderText = "Mã chi phí";
+            this.expenseIdDataGridViewTextBoxColumn.Name = "expenseIdDataGridViewTextBoxColumn";
+            this.expenseIdDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // expenseTypeIdDataGridViewTextBoxColumn
+            // 
+            this.expenseTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ExpenseTypeId";
+            this.expenseTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã loại chi phí";
+            this.expenseTypeIdDataGridViewTextBoxColumn.Name = "expenseTypeIdDataGridViewTextBoxColumn";
+            this.expenseTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // valueDataGridViewTextBoxColumn
+            // 
+            this.valueDataGridViewTextBoxColumn.DataPropertyName = "Value";
+            dataGridViewCellStyle2.Format = "#,###";
+            this.valueDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
+            this.valueDataGridViewTextBoxColumn.HeaderText = "Giá trị";
+            this.valueDataGridViewTextBoxColumn.Name = "valueDataGridViewTextBoxColumn";
+            this.valueDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
             // lblExpenseList
             // 
             this.lblExpenseList.AutoSize = true;
@@ -736,37 +767,6 @@
             this.cbShowGIT.TabIndex = 25;
             this.cbShowGIT.UseSelectable = true;
             this.cbShowGIT.SelectedIndexChanged += new System.EventHandler(this.cbShowGIT_SelectedIndexChanged);
-            // 
-            // gITIdDataGridViewTextBoxColumn1
-            // 
-            this.gITIdDataGridViewTextBoxColumn1.DataPropertyName = "GITId";
-            this.gITIdDataGridViewTextBoxColumn1.HeaderText = "GITId";
-            this.gITIdDataGridViewTextBoxColumn1.Name = "gITIdDataGridViewTextBoxColumn1";
-            this.gITIdDataGridViewTextBoxColumn1.ReadOnly = true;
-            this.gITIdDataGridViewTextBoxColumn1.Visible = false;
-            // 
-            // expenseIdDataGridViewTextBoxColumn
-            // 
-            this.expenseIdDataGridViewTextBoxColumn.DataPropertyName = "ExpenseId";
-            this.expenseIdDataGridViewTextBoxColumn.HeaderText = "Mã chi phí";
-            this.expenseIdDataGridViewTextBoxColumn.Name = "expenseIdDataGridViewTextBoxColumn";
-            this.expenseIdDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // expenseTypeIdDataGridViewTextBoxColumn
-            // 
-            this.expenseTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ExpenseTypeId";
-            this.expenseTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã loại chi phí";
-            this.expenseTypeIdDataGridViewTextBoxColumn.Name = "expenseTypeIdDataGridViewTextBoxColumn";
-            this.expenseTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // valueDataGridViewTextBoxColumn
-            // 
-            this.valueDataGridViewTextBoxColumn.DataPropertyName = "Value";
-            dataGridViewCellStyle2.Format = "#,###";
-            this.valueDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
-            this.valueDataGridViewTextBoxColumn.HeaderText = "Giá trị";
-            this.valueDataGridViewTextBoxColumn.Name = "valueDataGridViewTextBoxColumn";
-            this.valueDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // ExpenseUC
             // 

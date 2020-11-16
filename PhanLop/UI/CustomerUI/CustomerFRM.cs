@@ -201,7 +201,12 @@ namespace PhanLop.UI.CustomerUI
 
         private void txtSearchCustomer_OnValueChanged(object sender, EventArgs e)
         {
-            bdsCustomer.DataSource = customerServices.searchByName(txtSearchCustomer.Text);
+            if (txtSearchCustomer.Text == "")
+                bdsCustomer.DataSource = customerServices.GetAll();
+            else
+            {
+                bdsCustomer.DataSource = customerServices.searchByName(txtSearchCustomer.Text);
+            }
         }
 
         #region OTHER FUNCTIONS

@@ -30,7 +30,10 @@ namespace BUS.Services
             }
             return instance;
         }
-
+        public int GetIdFromName(string name)
+        {
+            return gitTypeRepository.GetIdFromName(name);
+        }
         public IEnumerable<GITType> searchName(string request)
         {
             return gitTypeRepository.GetAll()

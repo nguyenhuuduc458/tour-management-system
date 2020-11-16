@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using BUS.Services;
 using DTO;
 using Utils;
+using DTO.Models;
 
 namespace PhanLop.UI.GroupInclusiveTourUI
 {
@@ -42,7 +43,8 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         public void loadData()
         {
             bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
-            dtgCustomer.DataSource = customerServices.GetAll();
+            
+            bdsCustomer.DataSource = customerServices.GetAll();
 
             bdsTourModel.DataSource = tourServices.GetAll();
             cbTourId.DataSource = bdsTourModel;
@@ -66,7 +68,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                 dtpEndDate.Value = groupInclusiveTour.EndDate;
 
                 // load customers from GITID
-                dtgCustomersGIT.DataSource = gitDetailServices.getCustomerIDfromGITID(groupInclusiveTour.Id);
+                bdsGITDetail.DataSource = gitDetailServices.getCustomerIDfromGITID(groupInclusiveTour.Id);
             }
 
         }
@@ -86,14 +88,33 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                 addGIT.GITId = generateGITID(addGIT.GITName,
                                              addGIT.StartDate,
                                              addGIT.EndDate);
-
+                addGIT.GITTypeId = gitTypeServices.GetIdFromName(cbGITTypeId.SelectedValue.ToString());
                 // check if exists inserted GIT in database
                 if (groupInclusiveTourServices.isGITIDExist(addGIT.GITId))
                 {
                     MessageBox.Show("Đoàn khách du lịch đã tồn tại, vui lòng kiểm tra lại hoặc đổi tên đoàn mới.");
                     return;
                 }
-
+                //check tour date
+                TourPrice tourPrice = tourServices.GetById(addGIT.TourId).TourPrice;
+                int resStart = DateTime.Compare(addGIT.StartDate, tourPrice.StartDate);
+                int resEnd = DateTime.Compare(addGIT.EndDate, tourPrice.EndDate);
+                int resErr = DateTime.Compare(addGIT.StartDate, addGIT.EndDate);
+                if (resErr>0)
+                {
+                    MessageBox.Show("Thời gian bắt đầu sớm hơn so với thời gian kết thúc, vui lòng kiểm tra lại!");
+                    return;
+                }
+                if (resStart<0)
+                {
+                    MessageBox.Show("Thời gian bắt đầu sớm hơn so với giá tour áp dụng, vui lòng kiểm tra lại!");
+                    return;
+                }
+                if (resEnd>0)
+                {
+                    MessageBox.Show("Thời gian kết thúc trễ hơn so với giá tour áp dụng, vui lòng kiểm tra lại!");
+                    return;
+                }
                 groupInclusiveTourServices.Insert(addGIT);
 
                 // reset
@@ -162,8 +183,6 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         private void btnClear_Click(object sender, EventArgs e)
         {
             txtGITName.Text = "";
-            dtpStartDate.Value = DateTimePicker.MinimumDateTime;
-            dtpEndDate.Value = DateTimePicker.MaximumDateTime;
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -187,7 +206,11 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         #region CUSTOMER
         private void txtSearchCustomer_TextChanged(object sender, EventArgs e)
         {
-
+            if (txtSearchCustomer.Text == "")
+                bdsCustomer.DataSource = customerServices.GetAll();
+            else
+            bdsCustomer.DataSource = customerServices.searchByName(txtSearchCustomer.Text);
+            dtgCustomer.Refresh();
         }
 
         private void cbShowCustomer_SelectedIndexChanged(object sender, EventArgs e)
@@ -201,7 +224,8 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
         private void txtSearchGITDetail_TextChanged(object sender, EventArgs e)
         {
-
+            GroupInclusiveTour git = bdsGIT.Current as GroupInclusiveTour;
+            bdsGITDetail.DataSource = gitDetailServices.searchCustomerIDfromGITID(git.Id, txtSearchGITDetail.Text);
         }
 
         private void cbShowGITDetail_SelectedIndexChanged(object sender, EventArgs e)
@@ -210,12 +234,32 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         }
         private void btnInsertGITDetail_Click(object sender, EventArgs e)
         {
-
+            Customer customer = bdsCustomer.Current as Customer;
+            GroupInclusiveTour git = bdsGIT.Current as GroupInclusiveTour;
+            if (customer != null && git !=null && !gitDetailServices.isExists(git.Id,customer.Id))
+            { 
+                GITDetail gitDetail = new GITDetail();
+                gitDetail.CustomerId = customer.Id;
+                gitDetail.GITId = git.Id;
+                gitDetail.Note = "";
+                gitDetailServices.Insert(gitDetail);
+                bdsGITDetail.DataSource = gitDetailServices.getCustomerIDfromGITID(git.Id);
+                dtgGIT.Refresh();
+                MessageBox.Show("Thêm khách vào đoàn thành công.");
+            }
         }
 
         private void btnDeleteGITDetail_Click(object sender, EventArgs e)
         {
-
+            GITDetailModel gitDetailModel = bdsGITDetail.Current as GITDetailModel;
+            if (gitDetailModel != null)
+            {
+                GITDetail gitDetail = gitDetailServices.GetById(gitDetailModel.Id);
+                gitDetailServices.Delete(gitDetail);
+                MessageBox.Show("Xóa khách trong đoàn thành công.");
+                GroupInclusiveTour git = bdsGIT.Current as GroupInclusiveTour;
+                bdsGITDetail.DataSource = gitDetailServices.getCustomerIDfromGITID(git.Id);
+            }
         }
 
         private void btnSaveGITDetail_Click(object sender, EventArgs e)
@@ -271,5 +315,10 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         }
 
         #endregion
+
+        private void dtgCustomer_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

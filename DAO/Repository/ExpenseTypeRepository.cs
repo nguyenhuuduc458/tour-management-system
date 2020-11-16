@@ -19,7 +19,7 @@ namespace DAO.Repository
         public int GetIdFromName(string name)
         {
             var result = from e in context.ExpenseTypes
-                         where e.ExpenseTypeName == name
+                         where e.ExpenseTypeId == name
                          select e;
             return result.Single().Id;
         }

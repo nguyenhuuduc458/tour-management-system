@@ -29,7 +29,7 @@ namespace DAO.Repository
         public IEnumerable<GroupInclusiveTour> SearchByName(string name)
         {
             var result = from git in context.GroupInclusiveTours
-                         where git.GITId.Contains(name)
+                         where git.GITId.Contains(name) || git.GITName.Contains(name)
                          select git;
             return result.ToList();
         }
