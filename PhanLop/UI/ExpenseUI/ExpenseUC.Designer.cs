@@ -61,11 +61,11 @@
             this.txtSearchExpense = new System.Windows.Forms.TextBox();
             this.lblSearchExpense = new System.Windows.Forms.Label();
             this.dtgExpenseList = new System.Windows.Forms.DataGridView();
+            this.expenseTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Value = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsExpenseModel = new System.Windows.Forms.BindingSource(this.components);
             this.lblExpenseList = new System.Windows.Forms.Label();
-            this.showExpensePanel = new System.Windows.Forms.Panel();
-            this.lblExpenseShow = new System.Windows.Forms.Label();
-            this.cbShowExpense = new MetroFramework.Controls.MetroComboBox();
             this.lblGroupInclusiveTourList = new System.Windows.Forms.Label();
             this.dtgGITList = new System.Windows.Forms.DataGridView();
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -78,12 +78,6 @@
             this.searchGITPanel = new System.Windows.Forms.Panel();
             this.txtSearchGIT = new System.Windows.Forms.TextBox();
             this.lblSearchGIT = new System.Windows.Forms.Label();
-            this.showGITPanel = new System.Windows.Forms.Panel();
-            this.lblShowExpense = new System.Windows.Forms.Label();
-            this.cbShowGIT = new MetroFramework.Controls.MetroComboBox();
-            this.expenseTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Value = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cardExpenseInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsExpenseType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsExpense)).BeginInit();
@@ -91,11 +85,9 @@
             this.searchExpensePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgExpenseList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsExpenseModel)).BeginInit();
-            this.showExpensePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgGITList)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGIT)).BeginInit();
             this.searchGITPanel.SuspendLayout();
-            this.showGITPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // cardExpenseInfo
@@ -468,6 +460,8 @@
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.Format = "N2";
+            dataGridViewCellStyle2.NullValue = null;
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
@@ -492,6 +486,27 @@
             this.dtgExpenseList.TabIndex = 2;
             this.dtgExpenseList.CurrentCellChanged += new System.EventHandler(this.dtgExpenseList_CurrentCellChanged);
             // 
+            // expenseTypeIdDataGridViewTextBoxColumn
+            // 
+            this.expenseTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ExpenseId";
+            this.expenseTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã chi phí";
+            this.expenseTypeIdDataGridViewTextBoxColumn.Name = "expenseTypeIdDataGridViewTextBoxColumn";
+            this.expenseTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // Column1
+            // 
+            this.Column1.DataPropertyName = "ExpenseTypeName";
+            this.Column1.HeaderText = "Nội dung chi phí";
+            this.Column1.Name = "Column1";
+            this.Column1.ReadOnly = true;
+            // 
+            // Value
+            // 
+            this.Value.DataPropertyName = "Value";
+            this.Value.HeaderText = "Giá trị";
+            this.Value.Name = "Value";
+            this.Value.ReadOnly = true;
+            // 
             // bdsExpenseModel
             // 
             this.bdsExpenseModel.DataSource = typeof(DTO.Models.ExpenseModel);
@@ -506,50 +521,6 @@
             this.lblExpenseList.TabIndex = 3;
             this.lblExpenseList.Text = "Danh sách các chi phí theo đoàn khách";
             this.lblExpenseList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // showExpensePanel
-            // 
-            this.showExpensePanel.Controls.Add(this.lblExpenseShow);
-            this.showExpensePanel.Controls.Add(this.cbShowExpense);
-            this.showExpensePanel.Location = new System.Drawing.Point(812, 569);
-            this.showExpensePanel.Name = "showExpensePanel";
-            this.showExpensePanel.Size = new System.Drawing.Size(135, 37);
-            this.showExpensePanel.TabIndex = 10;
-            // 
-            // lblExpenseShow
-            // 
-            this.lblExpenseShow.AutoSize = true;
-            this.lblExpenseShow.BackColor = System.Drawing.Color.Transparent;
-            this.lblExpenseShow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblExpenseShow.ForeColor = System.Drawing.Color.Black;
-            this.lblExpenseShow.Location = new System.Drawing.Point(7, 11);
-            this.lblExpenseShow.Name = "lblExpenseShow";
-            this.lblExpenseShow.Size = new System.Drawing.Size(51, 13);
-            this.lblExpenseShow.TabIndex = 24;
-            this.lblExpenseShow.Text = "Hiển thị";
-            this.lblExpenseShow.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // cbShowExpense
-            // 
-            this.cbShowExpense.FormattingEnabled = true;
-            this.cbShowExpense.ItemHeight = 23;
-            this.cbShowExpense.Items.AddRange(new object[] {
-            "5",
-            "10",
-            "15",
-            "20",
-            "25",
-            "30",
-            "35",
-            "40",
-            "45",
-            "50"});
-            this.cbShowExpense.Location = new System.Drawing.Point(66, 3);
-            this.cbShowExpense.Name = "cbShowExpense";
-            this.cbShowExpense.Size = new System.Drawing.Size(61, 29);
-            this.cbShowExpense.TabIndex = 25;
-            this.cbShowExpense.UseSelectable = true;
-            this.cbShowExpense.SelectedIndexChanged += new System.EventHandler(this.cbShowExpense_SelectedIndexChanged);
             // 
             // lblGroupInclusiveTourList
             // 
@@ -696,80 +667,13 @@
             this.lblSearchGIT.Text = "Tìm kiếm";
             this.lblSearchGIT.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // showGITPanel
-            // 
-            this.showGITPanel.Controls.Add(this.lblShowExpense);
-            this.showGITPanel.Controls.Add(this.cbShowGIT);
-            this.showGITPanel.Location = new System.Drawing.Point(812, 287);
-            this.showGITPanel.Name = "showGITPanel";
-            this.showGITPanel.Size = new System.Drawing.Size(135, 37);
-            this.showGITPanel.TabIndex = 22;
-            // 
-            // lblShowExpense
-            // 
-            this.lblShowExpense.AutoSize = true;
-            this.lblShowExpense.BackColor = System.Drawing.Color.Transparent;
-            this.lblShowExpense.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblShowExpense.ForeColor = System.Drawing.Color.Black;
-            this.lblShowExpense.Location = new System.Drawing.Point(7, 11);
-            this.lblShowExpense.Name = "lblShowExpense";
-            this.lblShowExpense.Size = new System.Drawing.Size(51, 13);
-            this.lblShowExpense.TabIndex = 24;
-            this.lblShowExpense.Text = "Hiển thị";
-            this.lblShowExpense.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // cbShowGIT
-            // 
-            this.cbShowGIT.FormattingEnabled = true;
-            this.cbShowGIT.ItemHeight = 23;
-            this.cbShowGIT.Items.AddRange(new object[] {
-            "5",
-            "10",
-            "15",
-            "20",
-            "25",
-            "30",
-            "35",
-            "40",
-            "45",
-            "50"});
-            this.cbShowGIT.Location = new System.Drawing.Point(66, 3);
-            this.cbShowGIT.Name = "cbShowGIT";
-            this.cbShowGIT.Size = new System.Drawing.Size(61, 29);
-            this.cbShowGIT.TabIndex = 25;
-            this.cbShowGIT.UseSelectable = true;
-            this.cbShowGIT.SelectedIndexChanged += new System.EventHandler(this.cbShowGIT_SelectedIndexChanged);
-            // 
-            // expenseTypeIdDataGridViewTextBoxColumn
-            // 
-            this.expenseTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ExpenseId";
-            this.expenseTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã chi phí";
-            this.expenseTypeIdDataGridViewTextBoxColumn.Name = "expenseTypeIdDataGridViewTextBoxColumn";
-            this.expenseTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // Column1
-            // 
-            this.Column1.DataPropertyName = "ExpenseTypeName";
-            this.Column1.HeaderText = "Nội dung chi phí";
-            this.Column1.Name = "Column1";
-            this.Column1.ReadOnly = true;
-            // 
-            // Value
-            // 
-            this.Value.DataPropertyName = "Value";
-            this.Value.HeaderText = "Giá trị";
-            this.Value.Name = "Value";
-            this.Value.ReadOnly = true;
-            // 
             // ExpenseUC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.showGITPanel);
             this.Controls.Add(this.searchGITPanel);
             this.Controls.Add(this.lblGroupInclusiveTourList);
             this.Controls.Add(this.dtgGITList);
-            this.Controls.Add(this.showExpensePanel);
             this.Controls.Add(this.searchExpensePanel);
             this.Controls.Add(this.buttonPanelExpense);
             this.Controls.Add(this.lblExpenseList);
@@ -788,14 +692,10 @@
             this.searchExpensePanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgExpenseList)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsExpenseModel)).EndInit();
-            this.showExpensePanel.ResumeLayout(false);
-            this.showExpensePanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgGITList)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGIT)).EndInit();
             this.searchGITPanel.ResumeLayout(false);
             this.searchGITPanel.PerformLayout();
-            this.showGITPanel.ResumeLayout(false);
-            this.showGITPanel.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -817,9 +717,6 @@
         private System.Windows.Forms.Label lblSearchExpense;
         private System.Windows.Forms.DataGridView dtgExpenseList;
         private System.Windows.Forms.Label lblExpenseList;
-        private System.Windows.Forms.Panel showExpensePanel;
-        private System.Windows.Forms.Label lblExpenseShow;
-        private MetroFramework.Controls.MetroComboBox cbShowExpense;
         private System.Windows.Forms.Label lblPriceCurrency;
         private System.Windows.Forms.Label lblExpenseTypeName;
         private System.Windows.Forms.ComboBox cbExpenseTypeName;
@@ -832,9 +729,6 @@
         private System.Windows.Forms.BindingSource bdsGIT;
         private System.Windows.Forms.Panel searchGITPanel;
         private System.Windows.Forms.Label lblSearchGIT;
-        private System.Windows.Forms.Panel showGITPanel;
-        private System.Windows.Forms.Label lblShowExpense;
-        private MetroFramework.Controls.MetroComboBox cbShowGIT;
         private System.Windows.Forms.Label lblPriceCurrencyTotal;
         private System.Windows.Forms.TextBox txtTotal;
         private System.Windows.Forms.Label lblTotalValue;

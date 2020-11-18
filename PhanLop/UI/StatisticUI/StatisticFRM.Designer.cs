@@ -37,8 +37,8 @@
             this.lblStatisticInfo = new System.Windows.Forms.Label();
             this.cardTourInfo = new Bunifu.Framework.UI.BunifuCards();
             this.btnIncomeStatistic = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.btnTourStatistic = new Bunifu.Framework.UI.BunifuThinButton2();
             this.btnTourGuideStatistic = new Bunifu.Framework.UI.BunifuThinButton2();
+            this.btnTourStatistic = new Bunifu.Framework.UI.BunifuThinButton2();
             this.topPanel.SuspendLayout();
             this.cardTourInfo.SuspendLayout();
             this.SuspendLayout();
@@ -58,7 +58,7 @@
             this.topPanel.ForeColor = System.Drawing.SystemColors.ControlText;
             this.topPanel.Location = new System.Drawing.Point(0, 0);
             this.topPanel.Name = "topPanel";
-            this.topPanel.Size = new System.Drawing.Size(897, 50);
+            this.topPanel.Size = new System.Drawing.Size(933, 50);
             this.topPanel.TabIndex = 0;
             // 
             // btnMinimize
@@ -84,7 +84,7 @@
             this.btnMinimize.IconVisible = true;
             this.btnMinimize.IconZoom = 90D;
             this.btnMinimize.IsTab = false;
-            this.btnMinimize.Location = new System.Drawing.Point(829, 12);
+            this.btnMinimize.Location = new System.Drawing.Point(865, 12);
             this.btnMinimize.Name = "btnMinimize";
             this.btnMinimize.Normalcolor = System.Drawing.Color.Transparent;
             this.btnMinimize.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
@@ -121,7 +121,7 @@
             this.btnClose.IconVisible = true;
             this.btnClose.IconZoom = 90D;
             this.btnClose.IsTab = false;
-            this.btnClose.Location = new System.Drawing.Point(860, 12);
+            this.btnClose.Location = new System.Drawing.Point(896, 12);
             this.btnClose.Name = "btnClose";
             this.btnClose.Normalcolor = System.Drawing.Color.Transparent;
             this.btnClose.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
@@ -158,9 +158,9 @@
             // contentPanel
             // 
             this.contentPanel.Dock = System.Windows.Forms.DockStyle.Right;
-            this.contentPanel.Location = new System.Drawing.Point(236, 50);
+            this.contentPanel.Location = new System.Drawing.Point(253, 50);
             this.contentPanel.Name = "contentPanel";
-            this.contentPanel.Size = new System.Drawing.Size(661, 688);
+            this.contentPanel.Size = new System.Drawing.Size(680, 688);
             this.contentPanel.TabIndex = 3;
             // 
             // btnExpenseStatistic
@@ -170,7 +170,7 @@
             this.btnExpenseStatistic.ActiveFillColor = System.Drawing.Color.White;
             this.btnExpenseStatistic.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
             this.btnExpenseStatistic.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            this.btnExpenseStatistic.BackColor = System.Drawing.Color.Transparent;
+            this.btnExpenseStatistic.BackColor = System.Drawing.Color.White;
             this.btnExpenseStatistic.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnExpenseStatistic.BackgroundImage")));
             this.btnExpenseStatistic.ButtonText = "Chi phí";
             this.btnExpenseStatistic.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -181,7 +181,7 @@
             this.btnExpenseStatistic.IdleFillColor = System.Drawing.Color.White;
             this.btnExpenseStatistic.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnExpenseStatistic.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnExpenseStatistic.Location = new System.Drawing.Point(20, 69);
+            this.btnExpenseStatistic.Location = new System.Drawing.Point(39, 71);
             this.btnExpenseStatistic.Name = "btnExpenseStatistic";
             this.btnExpenseStatistic.Size = new System.Drawing.Size(157, 46);
             this.btnExpenseStatistic.TabIndex = 0;
@@ -240,7 +240,7 @@
             this.cardTourInfo.Name = "cardTourInfo";
             this.cardTourInfo.RightSahddow = true;
             this.cardTourInfo.ShadowDepth = 20;
-            this.cardTourInfo.Size = new System.Drawing.Size(198, 239);
+            this.cardTourInfo.Size = new System.Drawing.Size(232, 239);
             this.cardTourInfo.TabIndex = 20;
             // 
             // btnIncomeStatistic
@@ -261,37 +261,12 @@
             this.btnIncomeStatistic.IdleFillColor = System.Drawing.Color.White;
             this.btnIncomeStatistic.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnIncomeStatistic.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnIncomeStatistic.Location = new System.Drawing.Point(20, 17);
+            this.btnIncomeStatistic.Location = new System.Drawing.Point(39, 19);
             this.btnIncomeStatistic.Name = "btnIncomeStatistic";
             this.btnIncomeStatistic.Size = new System.Drawing.Size(157, 46);
             this.btnIncomeStatistic.TabIndex = 1;
             this.btnIncomeStatistic.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnIncomeStatistic.Click += new System.EventHandler(this.btnIncomeStatistic_Click);
-            // 
-            // btnTourStatistic
-            // 
-            this.btnTourStatistic.ActiveBorderThickness = 1;
-            this.btnTourStatistic.ActiveCornerRadius = 5;
-            this.btnTourStatistic.ActiveFillColor = System.Drawing.Color.White;
-            this.btnTourStatistic.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            this.btnTourStatistic.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            this.btnTourStatistic.BackColor = System.Drawing.Color.White;
-            this.btnTourStatistic.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnTourStatistic.BackgroundImage")));
-            this.btnTourStatistic.ButtonText = "Tour du lịch";
-            this.btnTourStatistic.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnTourStatistic.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTourStatistic.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnTourStatistic.IdleBorderThickness = 1;
-            this.btnTourStatistic.IdleCornerRadius = 5;
-            this.btnTourStatistic.IdleFillColor = System.Drawing.Color.White;
-            this.btnTourStatistic.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnTourStatistic.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnTourStatistic.Location = new System.Drawing.Point(20, 121);
-            this.btnTourStatistic.Name = "btnTourStatistic";
-            this.btnTourStatistic.Size = new System.Drawing.Size(157, 46);
-            this.btnTourStatistic.TabIndex = 2;
-            this.btnTourStatistic.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.btnTourStatistic.Click += new System.EventHandler(this.btnTourStatistic_Click);
             // 
             // btnTourGuideStatistic
             // 
@@ -311,18 +286,43 @@
             this.btnTourGuideStatistic.IdleFillColor = System.Drawing.Color.White;
             this.btnTourGuideStatistic.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnTourGuideStatistic.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnTourGuideStatistic.Location = new System.Drawing.Point(20, 173);
+            this.btnTourGuideStatistic.Location = new System.Drawing.Point(39, 175);
             this.btnTourGuideStatistic.Name = "btnTourGuideStatistic";
             this.btnTourGuideStatistic.Size = new System.Drawing.Size(157, 46);
             this.btnTourGuideStatistic.TabIndex = 3;
             this.btnTourGuideStatistic.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnTourGuideStatistic.Click += new System.EventHandler(this.btnTourGuideStatistic_Click);
             // 
+            // btnTourStatistic
+            // 
+            this.btnTourStatistic.ActiveBorderThickness = 1;
+            this.btnTourStatistic.ActiveCornerRadius = 5;
+            this.btnTourStatistic.ActiveFillColor = System.Drawing.Color.White;
+            this.btnTourStatistic.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            this.btnTourStatistic.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            this.btnTourStatistic.BackColor = System.Drawing.Color.White;
+            this.btnTourStatistic.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnTourStatistic.BackgroundImage")));
+            this.btnTourStatistic.ButtonText = "Tour du lịch";
+            this.btnTourStatistic.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTourStatistic.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTourStatistic.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnTourStatistic.IdleBorderThickness = 1;
+            this.btnTourStatistic.IdleCornerRadius = 5;
+            this.btnTourStatistic.IdleFillColor = System.Drawing.Color.White;
+            this.btnTourStatistic.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnTourStatistic.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            this.btnTourStatistic.Location = new System.Drawing.Point(39, 123);
+            this.btnTourStatistic.Name = "btnTourStatistic";
+            this.btnTourStatistic.Size = new System.Drawing.Size(157, 46);
+            this.btnTourStatistic.TabIndex = 2;
+            this.btnTourStatistic.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.btnTourStatistic.Click += new System.EventHandler(this.btnTourStatistic_Click);
+            // 
             // StatisticFRM
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(897, 738);
+            this.ClientSize = new System.Drawing.Size(933, 738);
             this.Controls.Add(this.lblStatisticInfo);
             this.Controls.Add(this.cardTourInfo);
             this.Controls.Add(this.btnReturn);

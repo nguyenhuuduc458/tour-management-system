@@ -26,8 +26,6 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         #region CUSTOM VARIABLES
         private string tourId;
         private string gitName;
-        private DateTime startDate;
-        private DateTime endDate;
         #endregion
 
         public GITUC()
@@ -282,11 +280,6 @@ namespace PhanLop.UI.GroupInclusiveTourUI
             }
         }
 
-        private void btnSaveGITDetail_Click(object sender, EventArgs e)
-        {
-
-        }
-
         #endregion
 
         #region OTHER FUNCTIONS
@@ -335,10 +328,5 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         }
 
         #endregion
-
-        private void dtgCustomer_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
     }
 }

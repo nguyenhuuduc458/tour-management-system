@@ -9,7 +9,7 @@ namespace Utils
 {
     public class FormatMoney
     {
-        private static CultureInfo culture = new CultureInfo("vi-VN");
+        private static CultureInfo culture = new CultureInfo("en-US");
 
         public static string format(double money)
         {

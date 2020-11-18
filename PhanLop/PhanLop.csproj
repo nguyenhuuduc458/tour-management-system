@@ -122,6 +122,18 @@
     <Compile Include="UI\MainFRM.Designer.cs">
       <DependentUpon>MainFRM.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\StatisticUI\TourStatisticUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\StatisticUI\TourStatisticUC.Designer.cs">
+      <DependentUpon>TourStatisticUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StatisticUI\TourGuideStatisticUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UI\StatisticUI\TourGuideStatisticUC.Designer.cs">
+      <DependentUpon>TourGuideStatisticUC.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\StatisticUI\IncomeStatisticUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -197,6 +209,12 @@
     <EmbeddedResource Include="UI\MainFRM.resx">
       <DependentUpon>MainFRM.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UI\StatisticUI\TourStatisticUC.resx">
+      <DependentUpon>TourStatisticUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StatisticUI\TourGuideStatisticUC.resx">
+      <DependentUpon>TourGuideStatisticUC.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UI\StatisticUI\IncomeStatisticUC.resx">
       <DependentUpon>IncomeStatisticUC.cs</DependentUpon>
     </EmbeddedResource>
@@ -230,8 +248,12 @@
     <None Include="Properties\DataSources\DTO.Models.GITModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.Statistical.ExpenseDetailStatisticalModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.Statistical.ExpenseStatisticalModel.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.Statistical.GITOfTourModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.Statistical.IncomeDetailModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.Statistical.IncomeStatistical.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.Statistical.TourGuideDetailStatistical.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.Statistical.TourGuideStatistical.datasource" />
+    <None Include="Properties\DataSources\DTO.Models.Statistical.TourStatisticalModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.TourDetailModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.TourGuideWithGITModel.datasource" />
     <None Include="Properties\DataSources\DTO.Models.TourModel.datasource" />

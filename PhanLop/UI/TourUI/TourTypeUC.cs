@@ -111,16 +111,6 @@ namespace PhanLop.UI.TourUI
             dtgTourType.Refresh();
         }
 
-        private void cbTourTypeShow_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cbTourTypeShow.SelectedIndex.ToString() != null)
-            {
-                int index = cbTourTypeShow.SelectedIndex;
-                int rows = Int32.Parse(cbTourTypeShow.Items[index].ToString());
-                //bdsTourType.DataSource = tourTypeServices.;
-            }
-        }
-
         private bool validateInput()
         {
             tourTypeId = txtTourTypeId.Text;

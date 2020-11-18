@@ -199,7 +199,7 @@ namespace PhanLop.UI.CustomerUI
             }
         }
 
-        private void txtSearchCustomer_OnValueChanged(object sender, EventArgs e)
+        private void txtSearchCustomer_TextChanged(object sender, EventArgs e)
         {
             if (txtSearchCustomer.Text == "")
                 bdsCustomer.DataSource = customerServices.GetAll();

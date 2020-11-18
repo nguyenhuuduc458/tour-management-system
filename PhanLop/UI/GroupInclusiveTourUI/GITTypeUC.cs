@@ -110,18 +110,6 @@ namespace PhanLop.UI.GroupInclusiveTourUI
             dtgGITType.Refresh();
         }
 
-        private void cbGITTypeShow_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cbGITTypeShow.SelectedIndex.ToString() != null)
-            {
-                int index = cbGITTypeShow.SelectedIndex;
-                int rows = Int32.Parse(cbGITTypeShow.Items[index].ToString());
-
-                bdsGITType.DataSource = gitTypeServices.GetAll().Take(rows);
-                dtgGITType.DataSource = bdsGITType;
-            }
-        }
-
         private bool validateInput()
         {
             gitTypeId = txtGITTypeId.Text;

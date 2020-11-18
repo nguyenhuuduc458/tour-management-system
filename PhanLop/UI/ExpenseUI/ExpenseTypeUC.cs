@@ -25,7 +25,6 @@ namespace PhanLop.UI.ExpenseUI
         string expenseTypeName;
         #endregion
 
-
         public ExpenseTypeUC()
         {
             InitializeComponent();
@@ -101,12 +100,6 @@ namespace PhanLop.UI.ExpenseUI
                 txtExpenseTypeName.Text = et.ExpenseTypeName;
             }
         }
-
-        //private void cbExpenseTypeShow_SelectedIndexChanged(object sender, EventArgs e)
-        //{
-        //    bdsExpenseType.Take(Int32.Parse(cbExpenseTypeShow.Text));
-        //    dtgExpenseType.Refresh();
-        //}
 
         private void txtSearchExpenseType_TextChanged(object sender, EventArgs e)
         {

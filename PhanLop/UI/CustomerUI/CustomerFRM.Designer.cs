@@ -34,12 +34,8 @@
             this.btnClose = new Bunifu.Framework.UI.BunifuFlatButton();
             this.lblFRM = new System.Windows.Forms.Label();
             this.bunifuDragControl1 = new Bunifu.Framework.UI.BunifuDragControl(this.components);
-            this.showPanel = new System.Windows.Forms.Panel();
-            this.lblShowTourGuide = new System.Windows.Forms.Label();
-            this.cbShowTourGuide = new MetroFramework.Controls.MetroComboBox();
             this.searchPanel = new System.Windows.Forms.Panel();
             this.lblSearchTourGuide = new System.Windows.Forms.Label();
-            this.txtSearchCustomer = new Bunifu.Framework.UI.BunifuMetroTextbox();
             this.buttonPanelTour = new System.Windows.Forms.Panel();
             this.btnInsert = new Bunifu.Framework.UI.BunifuThinButton2();
             this.btnDelete = new Bunifu.Framework.UI.BunifuFlatButton();
@@ -73,8 +69,8 @@
             this.lblGender = new System.Windows.Forms.Label();
             this.lblCustomerId = new System.Windows.Forms.Label();
             this.btnReturn = new Bunifu.Framework.UI.BunifuThinButton2();
+            this.txtSearchCustomer = new System.Windows.Forms.TextBox();
             this.topPanel.SuspendLayout();
-            this.showPanel.SuspendLayout();
             this.searchPanel.SuspendLayout();
             this.buttonPanelTour.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgCustomer)).BeginInit();
@@ -96,9 +92,8 @@
             this.topPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.topPanel.ForeColor = System.Drawing.SystemColors.ControlText;
             this.topPanel.Location = new System.Drawing.Point(0, 0);
-            this.topPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.topPanel.Name = "topPanel";
-            this.topPanel.Size = new System.Drawing.Size(1580, 62);
+            this.topPanel.Size = new System.Drawing.Size(1175, 50);
             this.topPanel.TabIndex = 0;
             // 
             // btnMinimize
@@ -124,14 +119,14 @@
             this.btnMinimize.IconVisible = true;
             this.btnMinimize.IconZoom = 90D;
             this.btnMinimize.IsTab = false;
-            this.btnMinimize.Location = new System.Drawing.Point(1489, 15);
-            this.btnMinimize.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnMinimize.Location = new System.Drawing.Point(1107, 12);
+            this.btnMinimize.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnMinimize.Name = "btnMinimize";
             this.btnMinimize.Normalcolor = System.Drawing.Color.Transparent;
             this.btnMinimize.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
             this.btnMinimize.OnHoverTextColor = System.Drawing.Color.DimGray;
             this.btnMinimize.selected = false;
-            this.btnMinimize.Size = new System.Drawing.Size(33, 31);
+            this.btnMinimize.Size = new System.Drawing.Size(25, 25);
             this.btnMinimize.TabIndex = 3;
             this.btnMinimize.Text = "-";
             this.btnMinimize.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -162,14 +157,14 @@
             this.btnClose.IconVisible = true;
             this.btnClose.IconZoom = 90D;
             this.btnClose.IsTab = false;
-            this.btnClose.Location = new System.Drawing.Point(1531, 15);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnClose.Location = new System.Drawing.Point(1138, 12);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnClose.Name = "btnClose";
             this.btnClose.Normalcolor = System.Drawing.Color.Transparent;
             this.btnClose.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.btnClose.OnHoverTextColor = System.Drawing.Color.White;
             this.btnClose.selected = false;
-            this.btnClose.Size = new System.Drawing.Size(33, 31);
+            this.btnClose.Size = new System.Drawing.Size(25, 25);
             this.btnClose.TabIndex = 0;
             this.btnClose.Text = "X";
             this.btnClose.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -183,10 +178,9 @@
             this.lblFRM.BackColor = System.Drawing.Color.Transparent;
             this.lblFRM.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFRM.ForeColor = System.Drawing.Color.DimGray;
-            this.lblFRM.Location = new System.Drawing.Point(16, 22);
-            this.lblFRM.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblFRM.Location = new System.Drawing.Point(12, 18);
             this.lblFRM.Name = "lblFRM";
-            this.lblFRM.Size = new System.Drawing.Size(156, 20);
+            this.lblFRM.Size = new System.Drawing.Size(122, 16);
             this.lblFRM.TabIndex = 2;
             this.lblFRM.Text = "KHÁCH DU LỊCH";
             this.lblFRM.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -198,60 +192,13 @@
             this.bunifuDragControl1.TargetControl = this.topPanel;
             this.bunifuDragControl1.Vertical = true;
             // 
-            // showPanel
-            // 
-            this.showPanel.Controls.Add(this.lblShowTourGuide);
-            this.showPanel.Controls.Add(this.cbShowTourGuide);
-            this.showPanel.Location = new System.Drawing.Point(1387, 544);
-            this.showPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.showPanel.Name = "showPanel";
-            this.showPanel.Size = new System.Drawing.Size(180, 46);
-            this.showPanel.TabIndex = 17;
-            // 
-            // lblShowTourGuide
-            // 
-            this.lblShowTourGuide.AutoSize = true;
-            this.lblShowTourGuide.BackColor = System.Drawing.Color.Transparent;
-            this.lblShowTourGuide.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblShowTourGuide.ForeColor = System.Drawing.Color.Black;
-            this.lblShowTourGuide.Location = new System.Drawing.Point(9, 14);
-            this.lblShowTourGuide.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblShowTourGuide.Name = "lblShowTourGuide";
-            this.lblShowTourGuide.Size = new System.Drawing.Size(64, 17);
-            this.lblShowTourGuide.TabIndex = 24;
-            this.lblShowTourGuide.Text = "Hiển thị";
-            this.lblShowTourGuide.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // cbShowTourGuide
-            // 
-            this.cbShowTourGuide.FormattingEnabled = true;
-            this.cbShowTourGuide.ItemHeight = 23;
-            this.cbShowTourGuide.Items.AddRange(new object[] {
-            "5",
-            "10",
-            "15",
-            "20",
-            "25",
-            "30",
-            "35",
-            "40",
-            "45",
-            "50"});
-            this.cbShowTourGuide.Location = new System.Drawing.Point(88, 4);
-            this.cbShowTourGuide.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.cbShowTourGuide.Name = "cbShowTourGuide";
-            this.cbShowTourGuide.Size = new System.Drawing.Size(80, 29);
-            this.cbShowTourGuide.TabIndex = 25;
-            this.cbShowTourGuide.UseSelectable = true;
-            // 
             // searchPanel
             // 
-            this.searchPanel.Controls.Add(this.lblSearchTourGuide);
             this.searchPanel.Controls.Add(this.txtSearchCustomer);
-            this.searchPanel.Location = new System.Drawing.Point(539, 544);
-            this.searchPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.searchPanel.Controls.Add(this.lblSearchTourGuide);
+            this.searchPanel.Location = new System.Drawing.Point(404, 442);
             this.searchPanel.Name = "searchPanel";
-            this.searchPanel.Size = new System.Drawing.Size(309, 46);
+            this.searchPanel.Size = new System.Drawing.Size(232, 37);
             this.searchPanel.TabIndex = 16;
             // 
             // lblSearchTourGuide
@@ -260,34 +207,12 @@
             this.lblSearchTourGuide.BackColor = System.Drawing.Color.Transparent;
             this.lblSearchTourGuide.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblSearchTourGuide.ForeColor = System.Drawing.Color.Black;
-            this.lblSearchTourGuide.Location = new System.Drawing.Point(13, 14);
-            this.lblSearchTourGuide.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSearchTourGuide.Location = new System.Drawing.Point(10, 11);
             this.lblSearchTourGuide.Name = "lblSearchTourGuide";
-            this.lblSearchTourGuide.Size = new System.Drawing.Size(72, 17);
+            this.lblSearchTourGuide.Size = new System.Drawing.Size(57, 13);
             this.lblSearchTourGuide.TabIndex = 20;
             this.lblSearchTourGuide.Text = "Tìm kiếm";
             this.lblSearchTourGuide.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // txtSearchCustomer
-            // 
-            this.txtSearchCustomer.BackColor = System.Drawing.Color.White;
-            this.txtSearchCustomer.BorderColorFocused = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.txtSearchCustomer.BorderColorIdle = System.Drawing.Color.Black;
-            this.txtSearchCustomer.BorderColorMouseHover = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.txtSearchCustomer.BorderThickness = 1;
-            this.txtSearchCustomer.characterCasing = System.Windows.Forms.CharacterCasing.Normal;
-            this.txtSearchCustomer.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.txtSearchCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchCustomer.ForeColor = System.Drawing.Color.Black;
-            this.txtSearchCustomer.isPassword = false;
-            this.txtSearchCustomer.Location = new System.Drawing.Point(96, 6);
-            this.txtSearchCustomer.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
-            this.txtSearchCustomer.MaxLength = 32767;
-            this.txtSearchCustomer.Name = "txtSearchCustomer";
-            this.txtSearchCustomer.Size = new System.Drawing.Size(197, 30);
-            this.txtSearchCustomer.TabIndex = 19;
-            this.txtSearchCustomer.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.txtSearchCustomer.OnValueChanged += new System.EventHandler(this.txtSearchCustomer_OnValueChanged);
             // 
             // buttonPanelTour
             // 
@@ -295,10 +220,9 @@
             this.buttonPanelTour.Controls.Add(this.btnDelete);
             this.buttonPanelTour.Controls.Add(this.btnUpdate);
             this.buttonPanelTour.Controls.Add(this.btnClear);
-            this.buttonPanelTour.Location = new System.Drawing.Point(9, 460);
-            this.buttonPanelTour.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonPanelTour.Location = new System.Drawing.Point(7, 374);
             this.buttonPanelTour.Name = "buttonPanelTour";
-            this.buttonPanelTour.Size = new System.Drawing.Size(524, 62);
+            this.buttonPanelTour.Size = new System.Drawing.Size(393, 50);
             this.buttonPanelTour.TabIndex = 15;
             // 
             // btnInsert
@@ -319,10 +243,10 @@
             this.btnInsert.IdleFillColor = System.Drawing.Color.White;
             this.btnInsert.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsert.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnInsert.Location = new System.Drawing.Point(8, 4);
-            this.btnInsert.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnInsert.Location = new System.Drawing.Point(6, 3);
+            this.btnInsert.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnInsert.Name = "btnInsert";
-            this.btnInsert.Size = new System.Drawing.Size(116, 57);
+            this.btnInsert.Size = new System.Drawing.Size(87, 46);
             this.btnInsert.TabIndex = 4;
             this.btnInsert.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnInsert.Click += new System.EventHandler(this.btnInsert_Click);
@@ -350,14 +274,14 @@
             this.btnDelete.IconVisible = true;
             this.btnDelete.IconZoom = 90D;
             this.btnDelete.IsTab = false;
-            this.btnDelete.Location = new System.Drawing.Point(401, 10);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnDelete.Location = new System.Drawing.Point(301, 8);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Normalcolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.btnDelete.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(80)))), ((int)(((byte)(92)))));
             this.btnDelete.OnHoverTextColor = System.Drawing.Color.White;
             this.btnDelete.selected = false;
-            this.btnDelete.Size = new System.Drawing.Size(116, 44);
+            this.btnDelete.Size = new System.Drawing.Size(87, 36);
             this.btnDelete.TabIndex = 7;
             this.btnDelete.Text = "Xóa";
             this.btnDelete.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -383,10 +307,10 @@
             this.btnUpdate.IdleFillColor = System.Drawing.Color.White;
             this.btnUpdate.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnUpdate.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnUpdate.Location = new System.Drawing.Point(132, 4);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnUpdate.Location = new System.Drawing.Point(99, 3);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(137, 57);
+            this.btnUpdate.Size = new System.Drawing.Size(103, 46);
             this.btnUpdate.TabIndex = 5;
             this.btnUpdate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
@@ -409,10 +333,10 @@
             this.btnClear.IdleFillColor = System.Drawing.Color.White;
             this.btnClear.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnClear.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnClear.Location = new System.Drawing.Point(277, 4);
-            this.btnClear.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnClear.Location = new System.Drawing.Point(208, 3);
+            this.btnClear.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(116, 57);
+            this.btnClear.Size = new System.Drawing.Size(87, 46);
             this.btnClear.TabIndex = 6;
             this.btnClear.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
@@ -421,10 +345,9 @@
             // 
             this.lblCustomerList.AutoSize = true;
             this.lblCustomerList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblCustomerList.Location = new System.Drawing.Point(552, 135);
-            this.lblCustomerList.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCustomerList.Location = new System.Drawing.Point(414, 110);
             this.lblCustomerList.Name = "lblCustomerList";
-            this.lblCustomerList.Size = new System.Drawing.Size(216, 17);
+            this.lblCustomerList.Size = new System.Drawing.Size(174, 13);
             this.lblCustomerList.TabIndex = 14;
             this.lblCustomerList.Text = "Danh sách các khách du lịch";
             this.lblCustomerList.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -468,8 +391,7 @@
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dtgCustomer.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtgCustomer.EnableHeadersVisualStyles = false;
-            this.dtgCustomer.Location = new System.Drawing.Point(556, 155);
-            this.dtgCustomer.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dtgCustomer.Location = new System.Drawing.Point(417, 126);
             this.dtgCustomer.Name = "dtgCustomer";
             this.dtgCustomer.ReadOnly = true;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -484,7 +406,7 @@
             this.dtgCustomer.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgCustomer.RowTemplate.Height = 25;
             this.dtgCustomer.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgCustomer.Size = new System.Drawing.Size(999, 382);
+            this.dtgCustomer.Size = new System.Drawing.Size(749, 310);
             this.dtgCustomer.TabIndex = 13;
             this.dtgCustomer.CurrentCellChanged += new System.EventHandler(this.dtgCustomer_CurrentCellChanged);
             // 
@@ -553,10 +475,9 @@
             // 
             this.lblCustomerInfo.AutoSize = true;
             this.lblCustomerInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblCustomerInfo.Location = new System.Drawing.Point(16, 135);
-            this.lblCustomerInfo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCustomerInfo.Location = new System.Drawing.Point(12, 110);
             this.lblCustomerInfo.Name = "lblCustomerInfo";
-            this.lblCustomerInfo.Size = new System.Drawing.Size(178, 17);
+            this.lblCustomerInfo.Size = new System.Drawing.Size(142, 13);
             this.lblCustomerInfo.TabIndex = 12;
             this.lblCustomerInfo.Text = "Thông tin khách du lịch";
             this.lblCustomerInfo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -582,12 +503,11 @@
             this.cardCustomerInfo.Controls.Add(this.lblGender);
             this.cardCustomerInfo.Controls.Add(this.lblCustomerId);
             this.cardCustomerInfo.LeftSahddow = false;
-            this.cardCustomerInfo.Location = new System.Drawing.Point(20, 155);
-            this.cardCustomerInfo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cardCustomerInfo.Location = new System.Drawing.Point(15, 126);
             this.cardCustomerInfo.Name = "cardCustomerInfo";
             this.cardCustomerInfo.RightSahddow = true;
             this.cardCustomerInfo.ShadowDepth = 20;
-            this.cardCustomerInfo.Size = new System.Drawing.Size(509, 298);
+            this.cardCustomerInfo.Size = new System.Drawing.Size(382, 242);
             this.cardCustomerInfo.TabIndex = 11;
             // 
             // dtpBirthday
@@ -596,10 +516,9 @@
             this.dtpBirthday.CustomFormat = "dd-MM-yyyy";
             this.dtpBirthday.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpBirthday.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpBirthday.Location = new System.Drawing.Point(268, 162);
-            this.dtpBirthday.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dtpBirthday.Location = new System.Drawing.Point(201, 132);
             this.dtpBirthday.Name = "dtpBirthday";
-            this.dtpBirthday.Size = new System.Drawing.Size(193, 29);
+            this.dtpBirthday.Size = new System.Drawing.Size(146, 24);
             this.dtpBirthday.TabIndex = 39;
             // 
             // lblBirthday
@@ -608,10 +527,9 @@
             this.lblBirthday.BackColor = System.Drawing.Color.Transparent;
             this.lblBirthday.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblBirthday.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblBirthday.Location = new System.Drawing.Point(264, 142);
-            this.lblBirthday.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblBirthday.Location = new System.Drawing.Point(198, 115);
             this.lblBirthday.Name = "lblBirthday";
-            this.lblBirthday.Size = new System.Drawing.Size(80, 17);
+            this.lblBirthday.Size = new System.Drawing.Size(63, 13);
             this.lblBirthday.TabIndex = 38;
             this.lblBirthday.Text = "Ngày sinh";
             this.lblBirthday.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -624,20 +542,18 @@
             this.cbGender.Items.AddRange(new object[] {
             "Nam",
             "Nữ"});
-            this.cbGender.Location = new System.Drawing.Point(43, 161);
-            this.cbGender.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbGender.Location = new System.Drawing.Point(32, 131);
             this.cbGender.Name = "cbGender";
-            this.cbGender.Size = new System.Drawing.Size(193, 32);
+            this.cbGender.Size = new System.Drawing.Size(146, 26);
             this.cbGender.TabIndex = 37;
             this.cbGender.ValueMember = "TourTypeId";
             // 
             // txtLastName
             // 
             this.txtLastName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLastName.Location = new System.Drawing.Point(268, 101);
-            this.txtLastName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtLastName.Location = new System.Drawing.Point(201, 82);
             this.txtLastName.Name = "txtLastName";
-            this.txtLastName.Size = new System.Drawing.Size(193, 29);
+            this.txtLastName.Size = new System.Drawing.Size(146, 24);
             this.txtLastName.TabIndex = 36;
             // 
             // lblLastName
@@ -646,10 +562,9 @@
             this.lblLastName.BackColor = System.Drawing.Color.Transparent;
             this.lblLastName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblLastName.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblLastName.Location = new System.Drawing.Point(264, 81);
-            this.lblLastName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblLastName.Location = new System.Drawing.Point(198, 66);
             this.lblLastName.Name = "lblLastName";
-            this.lblLastName.Size = new System.Drawing.Size(36, 17);
+            this.lblLastName.Size = new System.Drawing.Size(29, 13);
             this.lblLastName.TabIndex = 35;
             this.lblLastName.Text = "Tên";
             this.lblLastName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -657,38 +572,34 @@
             // txtFirstName
             // 
             this.txtFirstName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFirstName.Location = new System.Drawing.Point(43, 101);
-            this.txtFirstName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtFirstName.Location = new System.Drawing.Point(32, 82);
             this.txtFirstName.Name = "txtFirstName";
-            this.txtFirstName.Size = new System.Drawing.Size(193, 29);
+            this.txtFirstName.Size = new System.Drawing.Size(146, 24);
             this.txtFirstName.TabIndex = 34;
             // 
             // txtPhoneNumber
             // 
             this.txtPhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPhoneNumber.Location = new System.Drawing.Point(43, 222);
-            this.txtPhoneNumber.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtPhoneNumber.Location = new System.Drawing.Point(32, 180);
             this.txtPhoneNumber.Name = "txtPhoneNumber";
-            this.txtPhoneNumber.Size = new System.Drawing.Size(193, 29);
+            this.txtPhoneNumber.Size = new System.Drawing.Size(146, 24);
             this.txtPhoneNumber.TabIndex = 29;
             // 
             // txtICNumber
             // 
             this.txtICNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtICNumber.Location = new System.Drawing.Point(268, 222);
-            this.txtICNumber.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtICNumber.Location = new System.Drawing.Point(201, 180);
             this.txtICNumber.Name = "txtICNumber";
-            this.txtICNumber.Size = new System.Drawing.Size(193, 29);
+            this.txtICNumber.Size = new System.Drawing.Size(146, 24);
             this.txtICNumber.TabIndex = 27;
             // 
             // txtCustomerId
             // 
             this.txtCustomerId.Enabled = false;
             this.txtCustomerId.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCustomerId.Location = new System.Drawing.Point(43, 38);
-            this.txtCustomerId.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtCustomerId.Location = new System.Drawing.Point(32, 31);
             this.txtCustomerId.Name = "txtCustomerId";
-            this.txtCustomerId.Size = new System.Drawing.Size(419, 29);
+            this.txtCustomerId.Size = new System.Drawing.Size(315, 24);
             this.txtCustomerId.TabIndex = 26;
             // 
             // lblFirstName
@@ -697,10 +608,9 @@
             this.lblFirstName.BackColor = System.Drawing.Color.Transparent;
             this.lblFirstName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblFirstName.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblFirstName.Location = new System.Drawing.Point(39, 81);
-            this.lblFirstName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblFirstName.Location = new System.Drawing.Point(29, 66);
             this.lblFirstName.Name = "lblFirstName";
-            this.lblFirstName.Size = new System.Drawing.Size(28, 17);
+            this.lblFirstName.Size = new System.Drawing.Size(23, 13);
             this.lblFirstName.TabIndex = 21;
             this.lblFirstName.Text = "Họ";
             this.lblFirstName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -711,10 +621,9 @@
             this.lblICNumber.BackColor = System.Drawing.Color.Transparent;
             this.lblICNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblICNumber.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblICNumber.Location = new System.Drawing.Point(264, 202);
-            this.lblICNumber.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblICNumber.Location = new System.Drawing.Point(198, 164);
             this.lblICNumber.Name = "lblICNumber";
-            this.lblICNumber.Size = new System.Drawing.Size(76, 17);
+            this.lblICNumber.Size = new System.Drawing.Size(62, 13);
             this.lblICNumber.TabIndex = 9;
             this.lblICNumber.Text = "Số CMND";
             this.lblICNumber.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -725,10 +634,9 @@
             this.lblPhoneNumber.BackColor = System.Drawing.Color.Transparent;
             this.lblPhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblPhoneNumber.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblPhoneNumber.Location = new System.Drawing.Point(39, 202);
-            this.lblPhoneNumber.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblPhoneNumber.Location = new System.Drawing.Point(29, 164);
             this.lblPhoneNumber.Name = "lblPhoneNumber";
-            this.lblPhoneNumber.Size = new System.Drawing.Size(104, 17);
+            this.lblPhoneNumber.Size = new System.Drawing.Size(83, 13);
             this.lblPhoneNumber.TabIndex = 6;
             this.lblPhoneNumber.Text = "Số điện thoại";
             this.lblPhoneNumber.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -739,10 +647,9 @@
             this.lblGender.BackColor = System.Drawing.Color.Transparent;
             this.lblGender.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblGender.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblGender.Location = new System.Drawing.Point(39, 142);
-            this.lblGender.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblGender.Location = new System.Drawing.Point(29, 115);
             this.lblGender.Name = "lblGender";
-            this.lblGender.Size = new System.Drawing.Size(69, 17);
+            this.lblGender.Size = new System.Drawing.Size(56, 13);
             this.lblGender.TabIndex = 4;
             this.lblGender.Text = "Giới tính";
             this.lblGender.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -753,10 +660,9 @@
             this.lblCustomerId.BackColor = System.Drawing.Color.Transparent;
             this.lblCustomerId.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblCustomerId.ForeColor = System.Drawing.Color.DarkGray;
-            this.lblCustomerId.Location = new System.Drawing.Point(39, 18);
-            this.lblCustomerId.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCustomerId.Location = new System.Drawing.Point(29, 15);
             this.lblCustomerId.Name = "lblCustomerId";
-            this.lblCustomerId.Size = new System.Drawing.Size(130, 17);
+            this.lblCustomerId.Size = new System.Drawing.Size(105, 13);
             this.lblCustomerId.TabIndex = 2;
             this.lblCustomerId.Text = "Mã khách du lịch";
             this.lblCustomerId.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -779,21 +685,29 @@
             this.btnReturn.IdleFillColor = System.Drawing.Color.White;
             this.btnReturn.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnReturn.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnReturn.Location = new System.Drawing.Point(17, 70);
-            this.btnReturn.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnReturn.Location = new System.Drawing.Point(13, 57);
+            this.btnReturn.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnReturn.Name = "btnReturn";
-            this.btnReturn.Size = new System.Drawing.Size(180, 57);
+            this.btnReturn.Size = new System.Drawing.Size(135, 46);
             this.btnReturn.TabIndex = 18;
             this.btnReturn.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
             // 
+            // txtSearchCustomer
+            // 
+            this.txtSearchCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchCustomer.Location = new System.Drawing.Point(73, 4);
+            this.txtSearchCustomer.Name = "txtSearchCustomer";
+            this.txtSearchCustomer.Size = new System.Drawing.Size(156, 24);
+            this.txtSearchCustomer.TabIndex = 22;
+            this.txtSearchCustomer.TextChanged += new System.EventHandler(this.txtSearchCustomer_TextChanged);
+            // 
             // CustomerFRM
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1580, 738);
+            this.ClientSize = new System.Drawing.Size(1175, 600);
             this.Controls.Add(this.btnReturn);
-            this.Controls.Add(this.showPanel);
             this.Controls.Add(this.searchPanel);
             this.Controls.Add(this.buttonPanelTour);
             this.Controls.Add(this.lblCustomerList);
@@ -802,15 +716,12 @@
             this.Controls.Add(this.cardCustomerInfo);
             this.Controls.Add(this.topPanel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "CustomerFRM";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "CustomerFRM";
             this.Load += new System.EventHandler(this.CustomerFRM_Load);
             this.topPanel.ResumeLayout(false);
             this.topPanel.PerformLayout();
-            this.showPanel.ResumeLayout(false);
-            this.showPanel.PerformLayout();
             this.searchPanel.ResumeLayout(false);
             this.searchPanel.PerformLayout();
             this.buttonPanelTour.ResumeLayout(false);
@@ -831,12 +742,8 @@
         private System.Windows.Forms.Label lblFRM;
         private Bunifu.Framework.UI.BunifuFlatButton btnClose;
         private Bunifu.Framework.UI.BunifuFlatButton btnMinimize;
-        private System.Windows.Forms.Panel showPanel;
-        private System.Windows.Forms.Label lblShowTourGuide;
-        private MetroFramework.Controls.MetroComboBox cbShowTourGuide;
         private System.Windows.Forms.Panel searchPanel;
         private System.Windows.Forms.Label lblSearchTourGuide;
-        private Bunifu.Framework.UI.BunifuMetroTextbox txtSearchCustomer;
         private System.Windows.Forms.Panel buttonPanelTour;
         private Bunifu.Framework.UI.BunifuThinButton2 btnInsert;
         private Bunifu.Framework.UI.BunifuFlatButton btnDelete;
@@ -870,5 +777,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn birthdayDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn phoneNumberDataGridViewTextBoxColumn;
         private Bunifu.Framework.UI.BunifuThinButton2 btnReturn;
+        private System.Windows.Forms.TextBox txtSearchCustomer;
     }
 }

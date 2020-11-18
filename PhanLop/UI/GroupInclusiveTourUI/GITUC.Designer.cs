@@ -59,11 +59,7 @@
             this.lastNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.firstNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.customerIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnSaveGITDetail = new Bunifu.Framework.UI.BunifuThinButton2();
             this.btnDeleteGITDetail = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.lblShowGITDetail = new System.Windows.Forms.Label();
-            this.cbShowGITDetail = new MetroFramework.Controls.MetroComboBox();
-            this.showGITDetailPanel = new System.Windows.Forms.Panel();
             this.txtSearchGITDetail = new System.Windows.Forms.TextBox();
             this.lblSearchGITDetail = new System.Windows.Forms.Label();
             this.searchGITDetailPanel = new System.Windows.Forms.Panel();
@@ -74,16 +70,11 @@
             this.customerIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.noteDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gITIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cbShowCustomer = new MetroFramework.Controls.MetroComboBox();
-            this.showCustomerPanel = new System.Windows.Forms.Panel();
-            this.lblShowCustomer = new System.Windows.Forms.Label();
             this.lblGITName = new System.Windows.Forms.Label();
             this.bunifuElipse1 = new Bunifu.Framework.UI.BunifuElipse(this.components);
             this.lblCustomerList = new System.Windows.Forms.Label();
             this.bunifuDragControl1 = new Bunifu.Framework.UI.BunifuDragControl(this.components);
             this.btnInsertGITDetail = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.lblShowTourGuide = new System.Windows.Forms.Label();
-            this.cbShowGIT = new MetroFramework.Controls.MetroComboBox();
             this.txtSearchGIT = new System.Windows.Forms.TextBox();
             this.lblSearchTourGuide = new System.Windows.Forms.Label();
             this.btnInsert = new Bunifu.Framework.UI.BunifuThinButton2();
@@ -102,30 +93,26 @@
             this.bdsGITType = new System.Windows.Forms.BindingSource(this.components);
             this.lblGITTypeId = new System.Windows.Forms.Label();
             this.lblGITId = new System.Windows.Forms.Label();
-            this.showPanel = new System.Windows.Forms.Panel();
             this.dtgGIT = new System.Windows.Forms.DataGridView();
-            this.bdsGITModel = new System.Windows.Forms.BindingSource(this.components);
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tourIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gITNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.endDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bdsGITModel = new System.Windows.Forms.BindingSource(this.components);
             this.searchCustomerPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsCustomer)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsTourModel)).BeginInit();
-            this.showGITDetailPanel.SuspendLayout();
             this.searchGITDetailPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGITDetail)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtgCustomersGIT)).BeginInit();
-            this.showCustomerPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgCustomer)).BeginInit();
             this.buttonPanelTour.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGIT)).BeginInit();
             this.searchPanel.SuspendLayout();
             this.cardGITInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGITType)).BeginInit();
-            this.showPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgGIT)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGITModel)).BeginInit();
             this.SuspendLayout();
@@ -229,7 +216,7 @@
             // dtpEndDate
             // 
             this.dtpEndDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpEndDate.CustomFormat = "dd-MM-yyyy HH:mm";
+            this.dtpEndDate.CustomFormat = "dd-MM-yyyy";
             this.dtpEndDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpEndDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpEndDate.Location = new System.Drawing.Point(197, 219);
@@ -253,7 +240,7 @@
             // dtpStartDate
             // 
             this.dtpStartDate.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpStartDate.CustomFormat = "dd-MM-yyyy HH:mm";
+            this.dtpStartDate.CustomFormat = "dd-MM-yyyy";
             this.dtpStartDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpStartDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpStartDate.Location = new System.Drawing.Point(28, 219);
@@ -315,32 +302,6 @@
             this.customerIdDataGridViewTextBoxColumn.Name = "customerIdDataGridViewTextBoxColumn";
             this.customerIdDataGridViewTextBoxColumn.ReadOnly = true;
             // 
-            // btnSaveGITDetail
-            // 
-            this.btnSaveGITDetail.ActiveBorderThickness = 1;
-            this.btnSaveGITDetail.ActiveCornerRadius = 5;
-            this.btnSaveGITDetail.ActiveFillColor = System.Drawing.Color.White;
-            this.btnSaveGITDetail.ActiveForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            this.btnSaveGITDetail.ActiveLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            this.btnSaveGITDetail.BackColor = System.Drawing.SystemColors.Control;
-            this.btnSaveGITDetail.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnSaveGITDetail.BackgroundImage")));
-            this.btnSaveGITDetail.ButtonText = "Lưu";
-            this.btnSaveGITDetail.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSaveGITDetail.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSaveGITDetail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnSaveGITDetail.IdleBorderThickness = 1;
-            this.btnSaveGITDetail.IdleCornerRadius = 5;
-            this.btnSaveGITDetail.IdleFillColor = System.Drawing.Color.White;
-            this.btnSaveGITDetail.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnSaveGITDetail.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnSaveGITDetail.Location = new System.Drawing.Point(713, 550);
-            this.btnSaveGITDetail.Margin = new System.Windows.Forms.Padding(4);
-            this.btnSaveGITDetail.Name = "btnSaveGITDetail";
-            this.btnSaveGITDetail.Size = new System.Drawing.Size(152, 46);
-            this.btnSaveGITDetail.TabIndex = 49;
-            this.btnSaveGITDetail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.btnSaveGITDetail.Click += new System.EventHandler(this.btnSaveGITDetail_Click);
-            // 
             // btnDeleteGITDetail
             // 
             this.btnDeleteGITDetail.ActiveBorderThickness = 1;
@@ -359,57 +320,13 @@
             this.btnDeleteGITDetail.IdleFillColor = System.Drawing.Color.White;
             this.btnDeleteGITDetail.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnDeleteGITDetail.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnDeleteGITDetail.Location = new System.Drawing.Point(713, 499);
+            this.btnDeleteGITDetail.Location = new System.Drawing.Point(713, 523);
             this.btnDeleteGITDetail.Margin = new System.Windows.Forms.Padding(4);
             this.btnDeleteGITDetail.Name = "btnDeleteGITDetail";
             this.btnDeleteGITDetail.Size = new System.Drawing.Size(152, 46);
             this.btnDeleteGITDetail.TabIndex = 48;
             this.btnDeleteGITDetail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnDeleteGITDetail.Click += new System.EventHandler(this.btnDeleteGITDetail_Click);
-            // 
-            // lblShowGITDetail
-            // 
-            this.lblShowGITDetail.AutoSize = true;
-            this.lblShowGITDetail.BackColor = System.Drawing.Color.Transparent;
-            this.lblShowGITDetail.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblShowGITDetail.ForeColor = System.Drawing.Color.Black;
-            this.lblShowGITDetail.Location = new System.Drawing.Point(7, 11);
-            this.lblShowGITDetail.Name = "lblShowGITDetail";
-            this.lblShowGITDetail.Size = new System.Drawing.Size(51, 13);
-            this.lblShowGITDetail.TabIndex = 24;
-            this.lblShowGITDetail.Text = "Hiển thị";
-            this.lblShowGITDetail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // cbShowGITDetail
-            // 
-            this.cbShowGITDetail.FormattingEnabled = true;
-            this.cbShowGITDetail.ItemHeight = 23;
-            this.cbShowGITDetail.Items.AddRange(new object[] {
-            "5",
-            "10",
-            "15",
-            "20",
-            "25",
-            "30",
-            "35",
-            "40",
-            "45",
-            "50"});
-            this.cbShowGITDetail.Location = new System.Drawing.Point(66, 3);
-            this.cbShowGITDetail.Name = "cbShowGITDetail";
-            this.cbShowGITDetail.Size = new System.Drawing.Size(61, 29);
-            this.cbShowGITDetail.TabIndex = 25;
-            this.cbShowGITDetail.UseSelectable = true;
-            this.cbShowGITDetail.TextChanged += new System.EventHandler(this.cbShowGITDetail_SelectedIndexChanged);
-            // 
-            // showGITDetailPanel
-            // 
-            this.showGITDetailPanel.Controls.Add(this.lblShowGITDetail);
-            this.showGITDetailPanel.Controls.Add(this.cbShowGITDetail);
-            this.showGITDetailPanel.Location = new System.Drawing.Point(1158, 625);
-            this.showGITDetailPanel.Name = "showGITDetailPanel";
-            this.showGITDetailPanel.Size = new System.Drawing.Size(135, 37);
-            this.showGITDetailPanel.TabIndex = 46;
             // 
             // txtSearchGITDetail
             // 
@@ -537,50 +454,6 @@
             this.gITIdDataGridViewTextBoxColumn1.ReadOnly = true;
             this.gITIdDataGridViewTextBoxColumn1.Visible = false;
             // 
-            // cbShowCustomer
-            // 
-            this.cbShowCustomer.FormattingEnabled = true;
-            this.cbShowCustomer.ItemHeight = 23;
-            this.cbShowCustomer.Items.AddRange(new object[] {
-            "5",
-            "10",
-            "15",
-            "20",
-            "25",
-            "30",
-            "35",
-            "40",
-            "45",
-            "50"});
-            this.cbShowCustomer.Location = new System.Drawing.Point(66, 3);
-            this.cbShowCustomer.Name = "cbShowCustomer";
-            this.cbShowCustomer.Size = new System.Drawing.Size(61, 29);
-            this.cbShowCustomer.TabIndex = 25;
-            this.cbShowCustomer.UseSelectable = true;
-            this.cbShowCustomer.SelectedIndexChanged += new System.EventHandler(this.cbShowCustomer_SelectedIndexChanged);
-            // 
-            // showCustomerPanel
-            // 
-            this.showCustomerPanel.Controls.Add(this.lblShowCustomer);
-            this.showCustomerPanel.Controls.Add(this.cbShowCustomer);
-            this.showCustomerPanel.Location = new System.Drawing.Point(579, 625);
-            this.showCustomerPanel.Name = "showCustomerPanel";
-            this.showCustomerPanel.Size = new System.Drawing.Size(135, 37);
-            this.showCustomerPanel.TabIndex = 42;
-            // 
-            // lblShowCustomer
-            // 
-            this.lblShowCustomer.AutoSize = true;
-            this.lblShowCustomer.BackColor = System.Drawing.Color.Transparent;
-            this.lblShowCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblShowCustomer.ForeColor = System.Drawing.Color.Black;
-            this.lblShowCustomer.Location = new System.Drawing.Point(7, 11);
-            this.lblShowCustomer.Name = "lblShowCustomer";
-            this.lblShowCustomer.Size = new System.Drawing.Size(51, 13);
-            this.lblShowCustomer.TabIndex = 24;
-            this.lblShowCustomer.Text = "Hiển thị";
-            this.lblShowCustomer.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // lblGITName
             // 
             this.lblGITName.AutoSize = true;
@@ -635,48 +508,13 @@
             this.btnInsertGITDetail.IdleFillColor = System.Drawing.Color.White;
             this.btnInsertGITDetail.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsertGITDetail.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnInsertGITDetail.Location = new System.Drawing.Point(713, 445);
+            this.btnInsertGITDetail.Location = new System.Drawing.Point(713, 469);
             this.btnInsertGITDetail.Margin = new System.Windows.Forms.Padding(4);
             this.btnInsertGITDetail.Name = "btnInsertGITDetail";
             this.btnInsertGITDetail.Size = new System.Drawing.Size(152, 46);
             this.btnInsertGITDetail.TabIndex = 47;
             this.btnInsertGITDetail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnInsertGITDetail.Click += new System.EventHandler(this.btnInsertGITDetail_Click);
-            // 
-            // lblShowTourGuide
-            // 
-            this.lblShowTourGuide.AutoSize = true;
-            this.lblShowTourGuide.BackColor = System.Drawing.Color.Transparent;
-            this.lblShowTourGuide.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblShowTourGuide.ForeColor = System.Drawing.Color.Black;
-            this.lblShowTourGuide.Location = new System.Drawing.Point(7, 11);
-            this.lblShowTourGuide.Name = "lblShowTourGuide";
-            this.lblShowTourGuide.Size = new System.Drawing.Size(51, 13);
-            this.lblShowTourGuide.TabIndex = 24;
-            this.lblShowTourGuide.Text = "Hiển thị";
-            this.lblShowTourGuide.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // cbShowGIT
-            // 
-            this.cbShowGIT.FormattingEnabled = true;
-            this.cbShowGIT.ItemHeight = 23;
-            this.cbShowGIT.Items.AddRange(new object[] {
-            "5",
-            "10",
-            "15",
-            "20",
-            "25",
-            "30",
-            "35",
-            "40",
-            "45",
-            "50"});
-            this.cbShowGIT.Location = new System.Drawing.Point(66, 3);
-            this.cbShowGIT.Name = "cbShowGIT";
-            this.cbShowGIT.Size = new System.Drawing.Size(61, 29);
-            this.cbShowGIT.TabIndex = 25;
-            this.cbShowGIT.UseSelectable = true;
-            this.cbShowGIT.SelectedIndexChanged += new System.EventHandler(this.cbShowGIT_SelectedIndexChanged);
             // 
             // txtSearchGIT
             // 
@@ -879,7 +717,6 @@
             this.dtgCustomer.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtgCustomer.Size = new System.Drawing.Size(694, 208);
             this.dtgCustomer.TabIndex = 39;
-            this.dtgCustomer.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtgCustomer_CellContentClick);
             // 
             // lblGITList
             // 
@@ -995,15 +832,6 @@
             this.lblGITId.Text = "Mã đoàn khách du lịch";
             this.lblGITId.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // showPanel
-            // 
-            this.showPanel.Controls.Add(this.lblShowTourGuide);
-            this.showPanel.Controls.Add(this.cbShowGIT);
-            this.showPanel.Location = new System.Drawing.Point(1158, 342);
-            this.showPanel.Name = "showPanel";
-            this.showPanel.Size = new System.Drawing.Size(135, 37);
-            this.showPanel.TabIndex = 38;
-            // 
             // dtgGIT
             // 
             this.dtgGIT.AllowUserToAddRows = false;
@@ -1060,10 +888,6 @@
             this.dtgGIT.TabIndex = 34;
             this.dtgGIT.CurrentCellChanged += new System.EventHandler(this.dtgGIT_CurrentCellChanged);
             // 
-            // bdsGITModel
-            // 
-            this.bdsGITModel.DataSource = typeof(DTO.Models.GITModel);
-            // 
             // idDataGridViewTextBoxColumn
             // 
             this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
@@ -1106,18 +930,19 @@
             this.endDateDataGridViewTextBoxColumn.Name = "endDateDataGridViewTextBoxColumn";
             this.endDateDataGridViewTextBoxColumn.ReadOnly = true;
             // 
+            // bdsGITModel
+            // 
+            this.bdsGITModel.DataSource = typeof(DTO.Models.GITModel);
+            // 
             // GITUC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.searchCustomerPanel);
-            this.Controls.Add(this.btnSaveGITDetail);
             this.Controls.Add(this.btnDeleteGITDetail);
-            this.Controls.Add(this.showGITDetailPanel);
             this.Controls.Add(this.searchGITDetailPanel);
             this.Controls.Add(this.lblGITDetailList);
             this.Controls.Add(this.dtgCustomersGIT);
-            this.Controls.Add(this.showCustomerPanel);
             this.Controls.Add(this.lblCustomerList);
             this.Controls.Add(this.btnInsertGITDetail);
             this.Controls.Add(this.dtgCustomer);
@@ -1126,7 +951,6 @@
             this.Controls.Add(this.searchPanel);
             this.Controls.Add(this.lblGITInfo);
             this.Controls.Add(this.cardGITInfo);
-            this.Controls.Add(this.showPanel);
             this.Controls.Add(this.dtgGIT);
             this.Name = "GITUC";
             this.Size = new System.Drawing.Size(1300, 683);
@@ -1135,14 +959,10 @@
             this.searchCustomerPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsCustomer)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsTourModel)).EndInit();
-            this.showGITDetailPanel.ResumeLayout(false);
-            this.showGITDetailPanel.PerformLayout();
             this.searchGITDetailPanel.ResumeLayout(false);
             this.searchGITDetailPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGITDetail)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtgCustomersGIT)).EndInit();
-            this.showCustomerPanel.ResumeLayout(false);
-            this.showCustomerPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgCustomer)).EndInit();
             this.buttonPanelTour.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.bdsGIT)).EndInit();
@@ -1151,8 +971,6 @@
             this.cardGITInfo.ResumeLayout(false);
             this.cardGITInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGITType)).EndInit();
-            this.showPanel.ResumeLayout(false);
-            this.showPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgGIT)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGITModel)).EndInit();
             this.ResumeLayout(false);
@@ -1182,20 +1000,13 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn lastNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn firstNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn customerIdDataGridViewTextBoxColumn;
-        private Bunifu.Framework.UI.BunifuThinButton2 btnSaveGITDetail;
         private Bunifu.Framework.UI.BunifuThinButton2 btnDeleteGITDetail;
-        private System.Windows.Forms.Label lblShowGITDetail;
-        private MetroFramework.Controls.MetroComboBox cbShowGITDetail;
-        private System.Windows.Forms.Panel showGITDetailPanel;
         private System.Windows.Forms.TextBox txtSearchGITDetail;
         private System.Windows.Forms.Label lblSearchGITDetail;
         private System.Windows.Forms.Panel searchGITDetailPanel;
         private System.Windows.Forms.Label lblGITDetailList;
         private System.Windows.Forms.BindingSource bdsGITDetail;
         private System.Windows.Forms.DataGridView dtgCustomersGIT;
-        private MetroFramework.Controls.MetroComboBox cbShowCustomer;
-        private System.Windows.Forms.Panel showCustomerPanel;
-        private System.Windows.Forms.Label lblShowCustomer;
         private System.Windows.Forms.Label lblGITName;
         private Bunifu.Framework.UI.BunifuElipse bunifuElipse1;
         private System.Windows.Forms.Label lblCustomerList;
@@ -1214,9 +1025,6 @@
         private System.Windows.Forms.Label lblGITInfo;
         private Bunifu.Framework.UI.BunifuCards cardGITInfo;
         private System.Windows.Forms.Label lblGITId;
-        private System.Windows.Forms.Panel showPanel;
-        private System.Windows.Forms.Label lblShowTourGuide;
-        private MetroFramework.Controls.MetroComboBox cbShowGIT;
         private System.Windows.Forms.DataGridView dtgGIT;
         private System.Windows.Forms.BindingSource bdsGIT;
         private Bunifu.Framework.UI.BunifuDragControl bunifuDragControl1;

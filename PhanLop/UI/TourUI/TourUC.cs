@@ -81,7 +81,7 @@ namespace PhanLop.UI.TourUI
             txtTourDep.Text = t.TourDep;
             txtTourDes.Text = t.TourDes;
             txtTourPriceIdTour.Text = t.TourPriceId.ToString();
-            txtTourPriceTour.Text = t.TourPrice.ToString();
+            txtTourPriceTour.Text = FormatMoney.format(t.TourPrice);
 
             bdsTourDetailModel.DataSource = tourDetailServices.getTDByTourId(t.Id);
             dtgTourDetail.Refresh();
@@ -171,16 +171,6 @@ namespace PhanLop.UI.TourUI
             }
         }
 
-        private void cbTourShow_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cbTourShow.SelectedIndex.ToString() != null)
-            {
-                int index = cbTourShow.SelectedIndex;
-                int rows = Int32.Parse(cbTourShow.Items[index].ToString());
-                bdsTourModel.DataSource = tourServices.getModel().Take(rows);
-            }
-        }
-
         private void txtSearchTour_TextChanged(object sender, EventArgs e)
         {
             bdsTourModel.DataSource = tourServices.searchName(txtSearchTour.Text);
@@ -199,7 +189,7 @@ namespace PhanLop.UI.TourUI
 
             // map to tour price
             txtTourPriceId.Text = tourPrice.TourPriceId.ToString();
-            txtTourPriceValue.Text = tourPrice.Price.ToString();
+            txtTourPriceValue.Text = FormatMoney.format(tourPrice.Price);
             dtpBeginDateTourPrice.Value = tourPrice.StartDate;
             dtpEndDateTourPrice.Value = tourPrice.EndDate;
         }

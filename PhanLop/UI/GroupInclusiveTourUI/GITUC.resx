@@ -124,17 +124,6 @@
     <value>141, 17</value>
   </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btnSaveGITDetail.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAAJgAAAAuCAYAAADUUdBJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE5SURBVHhe7dyxKoVhAMZxN2A0uQN3YDEpnQswKhcgK4u4
-        AQuDgclmUGe0WMwikkRHdDrRGfRFkqJXn3PiAr7zbL9fPcv7rv/e8R2rqqqYpSYwi05gFp3ALDqBWXQC
-        s+j+Amsf98rc0nUZnzk1a7S6o93D7n9gB0e90lq+KSfnrwWaqjta3OiUzf2HQWDTi1fl4u59eA3NVW9f
-        ZbJ1NgisftZg1OquBEaMwIgSGFECI0pgRAmMKIERJTCiBEaUwIgSGFECI0pgRAmMKIERJTCiBEaUwIgS
-        GFECI0pgRAmMKIERJTCiBEaUwIgSGFECI+ovsKn5y/L49Dk8huY+Pr/LxOzwd531nfuyst0dXkFze+1+
-        WVi7HQRWb3Wr8/ukmY1idVzP/Zf/wMwSE5hFJzCLTmAWncAsuKr8AKet+7vR4mDDAAAAAElFTkSuQmCC
-</value>
-  </data>
   <data name="btnDeleteGITDetail.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAJgAAAAuCAYAAADUUdBJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8

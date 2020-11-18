@@ -48,9 +48,6 @@
             this.searchTourPanel = new System.Windows.Forms.Panel();
             this.txtSearchTourType = new System.Windows.Forms.TextBox();
             this.lblSearchTourType = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.lblTourShow = new System.Windows.Forms.Label();
-            this.cbTourTypeShow = new MetroFramework.Controls.MetroComboBox();
             this.lblTourTypeList = new System.Windows.Forms.Label();
             this.dtgTourType = new System.Windows.Forms.DataGridView();
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -60,7 +57,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.bdsTourType)).BeginInit();
             this.buttonPanelTour.SuspendLayout();
             this.searchTourPanel.SuspendLayout();
-            this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgTourType)).BeginInit();
             this.SuspendLayout();
             // 
@@ -296,50 +292,6 @@
             this.lblSearchTourType.Text = "Tìm kiếm";
             this.lblSearchTourType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.lblTourShow);
-            this.panel1.Controls.Add(this.cbTourTypeShow);
-            this.panel1.Location = new System.Drawing.Point(831, 523);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(135, 37);
-            this.panel1.TabIndex = 10;
-            // 
-            // lblTourShow
-            // 
-            this.lblTourShow.AutoSize = true;
-            this.lblTourShow.BackColor = System.Drawing.Color.Transparent;
-            this.lblTourShow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblTourShow.ForeColor = System.Drawing.Color.Black;
-            this.lblTourShow.Location = new System.Drawing.Point(7, 11);
-            this.lblTourShow.Name = "lblTourShow";
-            this.lblTourShow.Size = new System.Drawing.Size(51, 13);
-            this.lblTourShow.TabIndex = 24;
-            this.lblTourShow.Text = "Hiển thị";
-            this.lblTourShow.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // cbTourTypeShow
-            // 
-            this.cbTourTypeShow.FormattingEnabled = true;
-            this.cbTourTypeShow.ItemHeight = 23;
-            this.cbTourTypeShow.Items.AddRange(new object[] {
-            "5",
-            "10",
-            "15",
-            "20",
-            "25",
-            "30",
-            "35",
-            "40",
-            "45",
-            "50"});
-            this.cbTourTypeShow.Location = new System.Drawing.Point(66, 3);
-            this.cbTourTypeShow.Name = "cbTourTypeShow";
-            this.cbTourTypeShow.Size = new System.Drawing.Size(61, 29);
-            this.cbTourTypeShow.TabIndex = 25;
-            this.cbTourTypeShow.UseSelectable = true;
-            this.cbTourTypeShow.SelectedIndexChanged += new System.EventHandler(this.cbTourTypeShow_SelectedIndexChanged);
-            // 
             // lblTourTypeList
             // 
             this.lblTourTypeList.AutoSize = true;
@@ -431,7 +383,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.lblTourTypeList);
             this.Controls.Add(this.dtgTourType);
-            this.Controls.Add(this.panel1);
             this.Controls.Add(this.searchTourPanel);
             this.Controls.Add(this.buttonPanelTour);
             this.Controls.Add(this.lblTourTypeInfo);
@@ -445,8 +396,6 @@
             this.buttonPanelTour.ResumeLayout(false);
             this.searchTourPanel.ResumeLayout(false);
             this.searchTourPanel.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgTourType)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -465,9 +414,6 @@
         private System.Windows.Forms.Panel buttonPanelTour;
         private System.Windows.Forms.Panel searchTourPanel;
         private System.Windows.Forms.Label lblSearchTourType;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label lblTourShow;
-        private MetroFramework.Controls.MetroComboBox cbTourTypeShow;
         private System.Windows.Forms.Label lblTourTypeName;
         private System.Windows.Forms.BindingSource bdsTourType;
         private System.Windows.Forms.TextBox txtTourTypeId;

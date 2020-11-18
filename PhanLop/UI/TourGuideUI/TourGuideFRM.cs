@@ -205,10 +205,6 @@ namespace PhanLop.UI.TourGuideUI
             dtpBirthday.Text = "";
         }
 
-        private void cbShow_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            bdsTourGuide.Filter.Take(Int32.Parse(cbShow.Text));
-        }
         private void addTGWithGITtoDTG()
         {
             List<GroupInclusiveTour> list = new List<GroupInclusiveTour>();
@@ -291,35 +287,6 @@ namespace PhanLop.UI.TourGuideUI
             dtgTourGuideWithGIT.DataSource = tourGuideWithGITServices.getByTourGuideId(entity.TourGuideId);
             dtgTourGuideWithGIT.Refresh();
 
-        }
-
-        private void btnSaveTGWithGIT_Click(object sender, EventArgs e)
-        {
-            //TourGuide tg = bdsTourGuide.Current as TourGuide;
-
-            //List<TourGuideWithGITModel> old = tourGuideWithGITServices.getByTourGuideId(tg.Id);
-
-            //foreach (TourGuideWithGITModel t in old)
-            //{
-            //    TourGuideWithGIT entity = new TourGuideWithGIT();
-            //    entity.Id = t.Id;
-            //    tourGuideWithGITServices.Delete(entity);
-            //}
-
-            //if (dtgTourGuideWithGIT.Rows != null)
-            //{
-            //    foreach (DataGridViewRow r in dtgTourGuideWithGIT.Rows)
-            //    {
-            //        TourGuideWithGIT t = new TourGuideWithGIT();
-
-            //        t.GITId = Int32.Parse( r.Cells[3].Value.ToString());
-            //        t.Duty = r.Cells[4].Value.ToString();
-            //        t.TourGuideId = Int32.Parse(r.Cells[2].Value.ToString());
-
-            //        tourGuideWithGITServices.Insert(t);
-            //    }
-            //    MessageBox.Show("Lưu thành công!");
-            //}
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)

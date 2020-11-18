@@ -17,6 +17,7 @@ namespace PhanLop.UI.StatisticUI
         StatisticalServices service = StatisticalServices.getInstance();
         List<IncomeStatistical> listICOrigin = new List<IncomeStatistical>();
         List<IncomeDetailModel> listICDetail = new List<IncomeDetailModel>();
+
         public IncomeStatisticUC()
         {
             InitializeComponent();
@@ -24,7 +25,14 @@ namespace PhanLop.UI.StatisticUI
 
         private void IncomeStatisticUC_Load(object sender, EventArgs e)
         {
+            DateTime now = DateTime.Now;
+            var startDate = new DateTime(now.Year, now.Month, 1);   // get the first day of the current month
+            var endDate = startDate.AddMonths(1).AddDays(-1);       // get the last day of the current month
 
+            dtpFrom.Value = startDate;
+            dtpTo.Value = endDate;
+
+            btnStatistic_Click(sender, e);
         }
 
         private void txtSearchTourIncome_TextChanged(object sender, EventArgs e)
@@ -72,7 +80,7 @@ namespace PhanLop.UI.StatisticUI
             }
         }
 
-        private void btn_ThongKe_Click(object sender, EventArgs e)
+        private void btnStatistic_Click(object sender, EventArgs e)
         {
             DateTime start = DateTime.ParseExact(dtpFrom.Text, "dd-MM-yyyy", null);
             DateTime end = DateTime.ParseExact(dtpTo.Text, "dd-MM-yyyy", null);

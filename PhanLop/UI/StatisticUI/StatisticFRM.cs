@@ -35,7 +35,7 @@ namespace PhanLop.UI.StatisticUI
 
         private void StatisticFRM_Load(object sender, EventArgs e)
         {
-
+            btnIncomeStatistic_Click(sender, e);
         }
 
         private void btnExpenseStatistic_Click(object sender, EventArgs e)
@@ -50,12 +50,12 @@ namespace PhanLop.UI.StatisticUI
 
         private void btnTourStatistic_Click(object sender, EventArgs e)
         {
-
+            loadUserControl(contentPanel, new TourStatisticUC());
         }
 
         private void btnTourGuideStatistic_Click(object sender, EventArgs e)
         {
-
+            loadUserControl(contentPanel, new TourGuideStatisticUC());
         }
 
         private void loadUserControl(Panel panel, Control control)

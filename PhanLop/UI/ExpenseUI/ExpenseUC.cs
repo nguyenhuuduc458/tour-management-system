@@ -90,19 +90,20 @@ namespace PhanLop.UI.ExpenseUI
                     expense.GITId = groupInclusiveTour.Id;
                     expenseServices.Insert(expense);
                 }
+
                 // reset
                 bdsExpenseModel.DataSource = expenseServices.GetModelByGITId(groupInclusiveTour.Id);
                 dtgExpenseList.Refresh();
 
-                //// set datagridview to select the last row
-                //int totalRows = dtgExpenseList.RowCount;
-                //int lastIndex = totalRows - 1;
+                // set datagridview to select the last row
+                int totalRows = dtgExpenseList.RowCount;
+                int lastIndex = totalRows - 1;
 
-                //if (totalRows > 0 && lastIndex > 0)
-                //{
-                //    dtgExpenseList.ClearSelection();
-                //    dtgExpenseList.Rows[lastIndex].Selected = true;
-                //}
+                if (totalRows > 0 && lastIndex > 0)
+                {
+                    dtgExpenseList.ClearSelection();
+                    dtgExpenseList.Rows[lastIndex].Selected = true;
+                }
 
                 MessageBox.Show("Thêm chi phí theo đoàn khách thành công!");
             }
@@ -154,11 +155,6 @@ namespace PhanLop.UI.ExpenseUI
             }
         }
 
-        private void cbShowExpense_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void txtSearchExpense_TextChanged(object sender, EventArgs e)
         {
             if (txtSearchExpense.Text != "")
@@ -186,11 +182,6 @@ namespace PhanLop.UI.ExpenseUI
             {
                 bdsExpenseModel.DataSource = expenseServices.GetModelByGITId(groupInclusiveTour.Id);
             }
-        }
-
-        private void cbShowGIT_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
         }
 
         private void txtSearchGIT_TextChanged(object sender, EventArgs e)
