@@ -544,5 +544,19 @@ namespace PhanLop.UI.TourUI
             }
         }
         #endregion
+
+        private void txtTourPriceIdTour_TextChanged(object sender, EventArgs e)
+        {
+            int tourPriceId = Int32.Parse(txtTourPriceIdTour.Text);
+            dtgTourPrice.ClearSelection();
+            foreach(DataGridViewRow r in dtgTourPrice.Rows)
+            {
+                if(Int32.Parse(r.Cells[0].Value.ToString()) == tourPriceId )
+                {
+                    dtgTourPrice.Rows[r.Index].Selected = true;
+                    break;
+                }
+            }
+        }
     }
 }

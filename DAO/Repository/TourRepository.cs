@@ -58,7 +58,7 @@ namespace DAO.Repository
                          on t.Id equals git.TourId
                          where git.StartDate >= start && git.EndDate <= end
                          select t;
-            return result.ToList(); 
+            return result.GroupBy(x => x.Id).Select(x => x.FirstOrDefault()).ToList(); 
         }
 
         public string GetTourIdFromId(int id)

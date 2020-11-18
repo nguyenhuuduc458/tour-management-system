@@ -56,7 +56,7 @@ namespace PhanLop.UI.ExpenseUI
             {
                 txtExpenseId.Text = expense.ExpenseId.ToString();
                 
-                txtExpenseTypeId.Text = expense.ExpenseType.ExpenseTypeId;
+                txtExpenseTypeId.Text = expense.ExpenseTypeId.ToString();
                 cbExpenseTypeName.SelectedValue = expense.ExpenseType.ExpenseTypeName;
                 txtExpenseValue.Text = expense.Value.ToString();
 

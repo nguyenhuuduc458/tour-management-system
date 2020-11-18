@@ -14,12 +14,19 @@ namespace DTO
     
     public partial class ExpenseType
     {
+        private string v;
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public ExpenseType()
         {
             this.Expenses = new HashSet<Expense>();
         }
-    
+
+        public ExpenseType(string v)
+        {
+            this.ExpenseTypeName = v;
+        }
+
         public int Id { get; set; }
         public string ExpenseTypeId { get; set; }
         public string ExpenseTypeName { get; set; }

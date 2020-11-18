@@ -68,8 +68,8 @@ namespace DAO.Repository
             var result = from e in context.Expenses
                          join et in context.ExpenseTypes
                          on e.ExpenseTypeId equals et.Id
-                         where (e.ExpenseId.ToString().Contains(gitid.ToString())
-                         && e.GITId == gitid)
+                         where (/*e.ExpenseId.ToString().Contains(gitid.ToString())
+                         &&*/ e.GITId == gitid)
                          select new ExpenseModel
                          {
                              ExpenseId = e.ExpenseId,

@@ -204,8 +204,11 @@ namespace PhanLop.UI.TourGuideUI
             cbGender.Text = "";
             dtpBirthday.Text = "";
         }
-        #endregion 
 
+        private void cbShow_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bdsTourGuide.Filter.Take(Int32.Parse(cbShow.Text));
+        }
         private void addTGWithGITtoDTG()
         {
             List<GroupInclusiveTour> list = new List<GroupInclusiveTour>();
@@ -221,60 +224,102 @@ namespace PhanLop.UI.TourGuideUI
             {
                 if (!isExistGIT(g.Id))
                 {
-                    TourGuideWithGITModel t = new TourGuideWithGITModel();
-                    t.GITId = g.Id;
-                    t.GITName = g.GITName;
-                    TourGuide tg = bdsTourGuide.Current as TourGuide;
-                    t.TourGuideId = tg.Id;
-                    t.Duty = lbDuty.SelectedItem.ToString();
+                    TourGuide t = bdsTourGuide.Current as TourGuide;
 
-                    bdsTourGuideWithGIT.Add(t);
-                    dtgGroupInclusiveTour.Refresh();
+                    int flag = tourGuideWithGITServices.checkValidateForTourGuideWithGIT(t.Id, g.Id);
+
+                    if (flag != g.Id)
+                    {
+                        GroupInclusiveTour tmp = groupInclusiveTourServices.GetById(g.Id);
+                        GroupInclusiveTour old = groupInclusiveTourServices.GetById(flag);
+                        MessageBox.Show("Nhân viên " + txtFirstName.Text + " " + txtLastName.Text + " đã có nhiệm vụ trong đoàn " + tmp.GITName
+                                        + " trong thời gian " + tmp.StartDate + "-" + tmp.EndDate + " nên không thể nhận phụ trách đoàn " +
+                                        old.GITName + " do có thời gian trùng (" + old.StartDate + "-" + old.EndDate + ")");
+                    }
+                    else
+                    {
+                        //TourGuideWithGITModel t = new TourGuideWithGITModel();
+                        //t.GITId = g.Id;
+                        //t.GITName = g.GITName;
+                        //t.TourGuideId = tg.Id;
+                        //t.Duty = lbDuty.SelectedItem.ToString();
+
+                        TourGuideWithGIT entity = new TourGuideWithGIT();
+                        entity.GITId = g.Id;
+                        entity.TourGuideId = t.Id;
+                        entity.Duty = lbDuty.SelectedItem.ToString();
+
+                        tourGuideWithGITServices.Insert(entity);
+                        bdsTourGuideWithGIT.DataSource = tourGuideWithGITServices.getByTourGuideId(entity.TourGuideId);
+                        dtgTourGuideWithGIT.Refresh();
+                        MessageBox.Show("Thêm thành công");
+                    }
+                }
+                else
+                {
+                    GroupInclusiveTour temp = bdsGroupInclusiveTour.Current as GroupInclusiveTour;
+                    MessageBox.Show("Không thành công. Nhân viên đã có nhiệm vụ trong đoàn " + temp.GITName);
                 }
             }
         }
+
+        #endregion 
+
 
         #region TOUR GUIDE WITH GIT
 
         private void btnInsertTGWithGIT_Click(object sender, EventArgs e)
         {
+
             if (checkLbDuty())
                 addTGWithGITtoDTG();
         }   
 
         private void btnDeleteTGWithGIT_Click(object sender, EventArgs e)
         {
-            foreach (DataGridViewRow r in dtgTourGuideWithGIT.SelectedRows)
-                dtgTourGuideWithGIT.Rows.Remove(r);
+            //foreach (DataGridViewRow r in dtgTourGuideWithGIT.SelectedRows)
+            //    dtgTourGuideWithGIT.Rows.Remove(r);
+            TourGuideWithGITModel model = bdsTourGuideWithGIT.Current as TourGuideWithGITModel;
+            TourGuideWithGIT entity = new TourGuideWithGIT();
+
+            entity.Duty = model.Duty;
+            entity.Id = model.Id;
+            entity.TourGuideId = model.TourGuideId;
+            entity.GITId = model.GITId;
+            tourGuideWithGITServices.Delete(entity);
+            MessageBox.Show("Xóa thành công");
+            dtgTourGuideWithGIT.DataSource = tourGuideWithGITServices.getByTourGuideId(entity.TourGuideId);
+            dtgTourGuideWithGIT.Refresh();
+
         }
 
         private void btnSaveTGWithGIT_Click(object sender, EventArgs e)
         {
-            TourGuide tg = bdsTourGuide.Current as TourGuide;
+            //TourGuide tg = bdsTourGuide.Current as TourGuide;
 
-            List<TourGuideWithGITModel> old = tourGuideWithGITServices.getByTourGuideId(tg.Id);
+            //List<TourGuideWithGITModel> old = tourGuideWithGITServices.getByTourGuideId(tg.Id);
 
-            foreach (TourGuideWithGITModel t in old)
-            {
-                TourGuideWithGIT entity = new TourGuideWithGIT();
-                entity.Id = t.Id;
-                tourGuideWithGITServices.Delete(entity);
-            }
+            //foreach (TourGuideWithGITModel t in old)
+            //{
+            //    TourGuideWithGIT entity = new TourGuideWithGIT();
+            //    entity.Id = t.Id;
+            //    tourGuideWithGITServices.Delete(entity);
+            //}
 
-            if (dtgTourGuideWithGIT.Rows != null)
-            {
-                foreach (DataGridViewRow r in dtgTourGuideWithGIT.Rows)
-                {
-                    TourGuideWithGIT t = new TourGuideWithGIT();
+            //if (dtgTourGuideWithGIT.Rows != null)
+            //{
+            //    foreach (DataGridViewRow r in dtgTourGuideWithGIT.Rows)
+            //    {
+            //        TourGuideWithGIT t = new TourGuideWithGIT();
 
-                    t.GITId = Int32.Parse( r.Cells[3].Value.ToString());
-                    t.Duty = r.Cells[4].Value.ToString();
-                    t.TourGuideId = Int32.Parse(r.Cells[2].Value.ToString());
+            //        t.GITId = Int32.Parse( r.Cells[3].Value.ToString());
+            //        t.Duty = r.Cells[4].Value.ToString();
+            //        t.TourGuideId = Int32.Parse(r.Cells[2].Value.ToString());
 
-                    tourGuideWithGITServices.Insert(t);
-                }
-                MessageBox.Show("Lưu thành công!");
-            }
+            //        tourGuideWithGITServices.Insert(t);
+            //    }
+            //    MessageBox.Show("Lưu thành công!");
+            //}
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
@@ -382,7 +427,8 @@ namespace PhanLop.UI.TourGuideUI
 
         private bool isExistGIT(int id)
         {
-            foreach (TourGuideWithGIT t in bdsTourGuideWithGIT)
+            TourGuide tg = bdsTourGuide.Current as TourGuide;
+            foreach (TourGuideWithGIT t in tourGuideWithGITServices.getByTourGuideId(tg.Id))
                 if (t.GITId == id)
                     return true;
             return false;
@@ -390,9 +436,5 @@ namespace PhanLop.UI.TourGuideUI
 
         #endregion
 
-        private void cbShow_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            bdsTourGuide.Filter.Take(Int32.Parse(cbShow.Text));
-        }
     }
 }

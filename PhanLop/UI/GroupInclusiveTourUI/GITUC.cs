@@ -234,19 +234,25 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         }
         private void btnInsertGITDetail_Click(object sender, EventArgs e)
         {
-            Customer customer = bdsCustomer.Current as Customer;
+            //Customer customer = bdsCustomer.Current as Customer;
             GroupInclusiveTour git = bdsGIT.Current as GroupInclusiveTour;
-            if (customer != null && git !=null && !gitDetailServices.isExists(git.Id,customer.Id))
-            { 
-                GITDetail gitDetail = new GITDetail();
-                gitDetail.CustomerId = customer.Id;
-                gitDetail.GITId = git.Id;
-                gitDetail.Note = "";
-                gitDetailServices.Insert(gitDetail);
-                bdsGITDetail.DataSource = gitDetailServices.getCustomerIDfromGITID(git.Id);
-                dtgGIT.Refresh();
-                MessageBox.Show("Thêm khách vào đoàn thành công.");
+            foreach (DataGridViewRow r in dtgCustomer.SelectedRows)
+            {
+                //Customer customer = r as Customer;
+                if (r != null && git != null && !gitDetailServices.isExists(git.Id, Int32.Parse(r.Cells[0].Value.ToString())))
+                {
+                    GITDetail gitDetail = new GITDetail();
+                    gitDetail.CustomerId = Int32.Parse(r.Cells[0].Value.ToString());
+                    gitDetail.GITId = git.Id;
+                    gitDetail.Note = "";
+                    gitDetailServices.Insert(gitDetail);
+                    
+                }
             }
+            bdsGITDetail.DataSource = gitDetailServices.getCustomerIDfromGITID(git.Id);
+            dtgGIT.Refresh();
+            MessageBox.Show("Thêm khách vào đoàn thành công.");
+
         }
 
         private void btnDeleteGITDetail_Click(object sender, EventArgs e)
