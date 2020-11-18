@@ -40,15 +40,26 @@ namespace BUS.Services
         {
             return expenseRepository.GetSumValueByETIdAndGITId(ETId, GITId);
         }
+        public double GetSumValueByGITId(int ETId, int GITId)
+        {
+            return expenseRepository.GetSumValueByGITId(ETId, GITId);
+        }
         public IEnumerable<Expense> GetAllByIdAndGITId(int id, int gitid)
         {
             return expenseRepository.GetAllByIdAndGITId(id, gitid);
+        }
+        public IEnumerable<ExpenseModel> GetModelByIdAndGITId(int id, int gitid)
+        {
+            return expenseRepository.GetModelByIdAndGITId(id, gitid);
         }
         public IEnumerable<ExpenseModel> GetModelByGITId(int gitId)
         {
             return expenseRepository.GetModelByGITId(gitId);
         }
-
+        public Expense GetByETIdAndGITId(int ETId, int GITId)
+        {
+            return expenseRepository.GetByETIdAndGITId(ETId, GITId);
+        }
         public IEnumerable<Expense> GetAllByTourId(int id)
         {
             return expenseRepository.GetAllByTourId(id);

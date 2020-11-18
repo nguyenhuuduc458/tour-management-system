@@ -10,6 +10,6 @@ namespace DTO.Models
     {
         public string ExpenseTypeName { get; set; }
         public string ValueString { get; set; }
-        
+        public string ExpenseTypeId_String { get; set; }
     }
 }

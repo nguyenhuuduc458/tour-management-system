@@ -40,7 +40,10 @@ namespace BUS.Services
         {
             return groupInclusiveTourRepository.SearchByName(name);
         }
-
+        public IEnumerable<GITModel> SearchModelByName(string name)
+        {
+            return groupInclusiveTourRepository.SearchModelByName(name);
+        }
         public IEnumerable<GITModel> getModel()
         {
             return groupInclusiveTourRepository.getModel().ToList();

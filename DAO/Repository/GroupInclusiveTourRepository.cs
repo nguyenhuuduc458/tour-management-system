@@ -33,6 +33,25 @@ namespace DAO.Repository
                          select git;
             return result.ToList();
         }
+        public IEnumerable<GITModel> SearchModelByName(string name)
+        {
+            var result = from git in context.GroupInclusiveTours
+                         join t in context.Tours
+                         on git.TourId equals t.Id
+                         where git.GITId.Contains(name) || git.GITName.Contains(name)
+                         select new GITModel
+                         {
+                             TourName = t.TourName,
+                             Id = git.Id,
+                             GITId = git.GITId,
+                             GITName = git.GITName,
+                             TourId = git.TourId,
+                             EndDate = git.EndDate,
+                             StartDate = git.StartDate,
+                             TourIdName = t.TourId
+                         };
+            return result.ToList();
+        }
         public IEnumerable<GITModel> getModel()
         {
             var result = from git in context.GroupInclusiveTours
@@ -46,7 +65,8 @@ namespace DAO.Repository
                              GITName = git.GITName,
                              TourId = git.TourId,
                              EndDate = git.EndDate,
-                             StartDate = git.StartDate
+                             StartDate = git.StartDate,
+                             TourIdName = t.TourId
                          };
             return result.ToList();
         }

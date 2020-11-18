@@ -42,7 +42,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
         public void loadData()
         {
-            bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
+            bdsGITModel.DataSource = groupInclusiveTourServices.getModel();
             
             bdsCustomer.DataSource = customerServices.GetAll();
 
@@ -57,7 +57,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
         private void dtgGIT_CurrentCellChanged(object sender, EventArgs e)
         {
-            GroupInclusiveTour groupInclusiveTour = bdsGIT.Current as GroupInclusiveTour;
+            GITModel groupInclusiveTour = bdsGITModel.Current as GITModel;
 
             if (groupInclusiveTour != null)
             {
@@ -118,7 +118,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                 groupInclusiveTourServices.Insert(addGIT);
 
                 // reset
-                bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
+                bdsGITModel.DataSource = groupInclusiveTourServices.getModel();
                 dtgGIT.Refresh();
 
                 // set the datagridview to select the last row
@@ -143,8 +143,9 @@ namespace PhanLop.UI.GroupInclusiveTourUI
             {
                 if (validateInputForGIT())
                 {
-                    GroupInclusiveTour updateGIT = bdsGIT.Current as GroupInclusiveTour;
-
+                    GITModel model = bdsGITModel.Current as GITModel;
+                    GroupInclusiveTour updateGIT = new GroupInclusiveTour();
+                    updateGIT.GITId = model.GITId;
                     if (!updateGIT.GITId.Equals(txtGITId.Text))
                     {
                         MessageBox.Show("Sai mã đoàn so với dòng được chọn.");
@@ -152,6 +153,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                     }
                     else
                     {
+                        updateGIT.Id = model.Id;
                         updateGIT.GITName = txtGITName.Text;
                         updateGIT.TourId = tourServices.GetIdFromTourId(tourId);
                         updateGIT.StartDate = dtpStartDate.Value;
@@ -165,10 +167,10 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                             MessageBox.Show("Đoàn khách du lịch đã tồn tại, vui lòng kiểm tra lại hoặc đổi tên đoàn mới.");
                             return;
                         }
-
+                        updateGIT.GITTypeId = gitTypeServices.GetIdFromName(cbGITTypeId.SelectedValue.ToString());
                         // reset
                         groupInclusiveTourServices.Update(updateGIT);
-                        bdsGIT.DataSource = groupInclusiveTourServices.GetAll();
+                        bdsGITModel.DataSource = groupInclusiveTourServices.getModel();
 
                         MessageBox.Show("Sửa đoàn khách thành công.");
                     }
@@ -192,7 +194,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
         private void txtSearchGIT_TextChanged(object sender, EventArgs e)
         {
-            bdsGIT.DataSource = groupInclusiveTourServices.SearchByName(txtSearchGIT.Text);
+            bdsGITModel.DataSource = groupInclusiveTourServices.SearchModelByName(txtSearchGIT.Text);
             dtgGIT.Refresh();
         }
 
@@ -224,7 +226,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
         private void txtSearchGITDetail_TextChanged(object sender, EventArgs e)
         {
-            GroupInclusiveTour git = bdsGIT.Current as GroupInclusiveTour;
+            GITModel git = bdsGITModel.Current as GITModel;
             bdsGITDetail.DataSource = gitDetailServices.searchCustomerIDfromGITID(git.Id, txtSearchGITDetail.Text);
         }
 
@@ -235,7 +237,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         private void btnInsertGITDetail_Click(object sender, EventArgs e)
         {
             Customer customer = bdsCustomer.Current as Customer;
-            GroupInclusiveTour git = bdsGIT.Current as GroupInclusiveTour;
+            GITModel git = bdsGITModel.Current as GITModel;
             if (customer != null && git !=null && !gitDetailServices.isExists(git.Id,customer.Id))
             { 
                 GITDetail gitDetail = new GITDetail();
@@ -257,7 +259,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                 GITDetail gitDetail = gitDetailServices.GetById(gitDetailModel.Id);
                 gitDetailServices.Delete(gitDetail);
                 MessageBox.Show("Xóa khách trong đoàn thành công.");
-                GroupInclusiveTour git = bdsGIT.Current as GroupInclusiveTour;
+                GITModel git = bdsGITModel.Current as GITModel;
                 bdsGITDetail.DataSource = gitDetailServices.getCustomerIDfromGITID(git.Id);
             }
         }

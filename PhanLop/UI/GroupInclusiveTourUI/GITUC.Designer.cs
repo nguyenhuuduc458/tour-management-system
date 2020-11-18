@@ -104,6 +104,7 @@
             this.lblGITId = new System.Windows.Forms.Label();
             this.showPanel = new System.Windows.Forms.Panel();
             this.dtgGIT = new System.Windows.Forms.DataGridView();
+            this.bdsGITModel = new System.Windows.Forms.BindingSource(this.components);
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tourIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -126,6 +127,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.bdsGITType)).BeginInit();
             this.showPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgGIT)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsGITModel)).BeginInit();
             this.SuspendLayout();
             // 
             // iCNumberDataGridViewTextBoxColumn
@@ -1029,7 +1031,7 @@
             this.gITNameDataGridViewTextBoxColumn,
             this.startDateDataGridViewTextBoxColumn,
             this.endDateDataGridViewTextBoxColumn});
-            this.dtgGIT.DataSource = this.bdsGIT;
+            this.dtgGIT.DataSource = this.bdsGITModel;
             dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
@@ -1058,6 +1060,10 @@
             this.dtgGIT.TabIndex = 34;
             this.dtgGIT.CurrentCellChanged += new System.EventHandler(this.dtgGIT_CurrentCellChanged);
             // 
+            // bdsGITModel
+            // 
+            this.bdsGITModel.DataSource = typeof(DTO.Models.GITModel);
+            // 
             // idDataGridViewTextBoxColumn
             // 
             this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
@@ -1074,7 +1080,7 @@
             // 
             // tourIdDataGridViewTextBoxColumn
             // 
-            this.tourIdDataGridViewTextBoxColumn.DataPropertyName = "TourId";
+            this.tourIdDataGridViewTextBoxColumn.DataPropertyName = "TourIdName";
             this.tourIdDataGridViewTextBoxColumn.HeaderText = "Mã tour";
             this.tourIdDataGridViewTextBoxColumn.Name = "tourIdDataGridViewTextBoxColumn";
             this.tourIdDataGridViewTextBoxColumn.ReadOnly = true;
@@ -1148,6 +1154,7 @@
             this.showPanel.ResumeLayout(false);
             this.showPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtgGIT)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bdsGITModel)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1216,15 +1223,16 @@
         private System.Windows.Forms.ComboBox cbGITTypeId;
         private System.Windows.Forms.Label lblGITTypeId;
         private System.Windows.Forms.BindingSource bdsGITType;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn customerIdDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn noteDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn gITNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn startDateDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn endDateDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn customerIdDataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn noteDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.BindingSource bdsGITModel;
     }
 }

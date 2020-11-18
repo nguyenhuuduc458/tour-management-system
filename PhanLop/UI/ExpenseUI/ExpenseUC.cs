@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DTO;
+using DTO.Models;
 using BUS.Services;
 using System.Text.RegularExpressions;
 using System.Globalization;
@@ -51,17 +52,17 @@ namespace PhanLop.UI.ExpenseUI
 
         private void dtgExpenseList_CurrentCellChanged(object sender, EventArgs e)
         {
-            Expense expense = bdsExpense.Current as Expense;
+            ExpenseModel expense = bdsExpenseModel.Current as ExpenseModel;
             if (expense != null)
             {
                 txtExpenseId.Text = expense.ExpenseId.ToString();
-                
-                txtExpenseTypeId.Text = expense.ExpenseType.ExpenseTypeId;
-                cbExpenseTypeName.SelectedValue = expense.ExpenseType.ExpenseTypeName;
+
+                txtExpenseTypeId.Text = expense.ExpenseTypeId_String;
+                cbExpenseTypeName.SelectedValue = expense.ExpenseTypeId_String;
                 txtExpenseValue.Text = expense.Value.ToString();
 
                 total = FormatMoney.format(expenseServices.
-                                           GetSumValueByETIdAndGITId(expense.ExpenseTypeId,
+                                           GetSumValueByGITId(expense.ExpenseTypeId,
                                            expense.GITId));
                 txtTotal.Text = total;
             }
@@ -72,16 +73,22 @@ namespace PhanLop.UI.ExpenseUI
             if (validateInputForExpense())
             {
                 Expense expense = new Expense();
-                //MessageBox.Show(cbExpenseTypeName.SelectedValue.ToString());
-                //Actually is from TypeId
-                expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
-                //expense.ExpenseTypeId = 1;
-                expense.Value = FormatMoney.moneyStringToNumber(txtExpenseValue.Text);
-                expense.GITId = groupInclusiveTour.Id;
-                expenseServices.Insert(expense);
-
+                int expenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
+                Expense checkExpense = expenseServices.GetByETIdAndGITId(expenseTypeId, groupInclusiveTour.Id);
+                if (checkExpense != null)
+                {
+                    checkExpense.Value += FormatMoney.moneyStringToNumber(txtExpenseValue.Text);
+                    expenseServices.Update(checkExpense);
+                }
+                else
+                {
+                    expense.ExpenseTypeId = expenseTypeId;
+                    expense.Value = FormatMoney.moneyStringToNumber(txtExpenseValue.Text);
+                    expense.GITId = groupInclusiveTour.Id;
+                    expenseServices.Insert(expense);
+                }
                 // reset
-                bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+                bdsExpenseModel.DataSource = expenseServices.GetModelByGITId(groupInclusiveTour.Id);
                 dtgExpenseList.Refresh();
 
                 //// set datagridview to select the last row
@@ -102,14 +109,14 @@ namespace PhanLop.UI.ExpenseUI
         {
             if (validateInputForExpense())
             {
-                Expense expense = bdsExpense.Current as Expense;
+                Expense expense = bdsExpenseModel.Current as Expense;
                 expense.Value = FormatMoney.moneyStringToNumber(txtExpenseValue.Text);
                 expense.ExpenseTypeId = expenseTypeServices.GetIdFromName(cbExpenseTypeName.SelectedValue.ToString());
 
                 expenseServices.Update(expense);
 
                 // reset
-                bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+                bdsExpenseModel.DataSource = expenseServices.GetModelByGITId(groupInclusiveTour.Id);
                 dtgExpenseList.Refresh();
 
                 MessageBox.Show("Sửa chi phí theo đoàn thành công!");
@@ -126,13 +133,20 @@ namespace PhanLop.UI.ExpenseUI
 
         private void btnDeleteExpense_Click(object sender, EventArgs e)
         {
-            Expense expense = bdsExpense.Current as Expense;
+            ExpenseModel expense = bdsExpenseModel.Current as ExpenseModel;
+            Expense deleteExpense = new Expense();
+            deleteExpense.ExpenseId = expense.ExpenseId;
+            deleteExpense.GITId = expense.GITId;
+            deleteExpense.Value = expense.Value;
+            deleteExpense.ExpenseTypeId = expense.ExpenseTypeId;
+            //deleteExpense.ExpenseType = expense.ExpenseType;
+            //deleteExpense.GroupInclusiveTour = expense.GroupInclusiveTour;
             DialogResult dialogResult = MessageBox.Show("Bạn có thật sự muốn xóa chi phi này của đoàn khách?", "Xóa", MessageBoxButtons.YesNo);
             if (dialogResult == DialogResult.Yes)
             {
-                expenseServices.Delete(expense);
+                expenseServices.Delete(deleteExpense);
                 MessageBox.Show("Xóa đoàn khách thành công.");
-                bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+                bdsExpenseModel.DataSource = expenseServices.GetModelByGITId(groupInclusiveTour.Id);
                 dtgExpenseList.Refresh();
             }
         }
@@ -148,12 +162,12 @@ namespace PhanLop.UI.ExpenseUI
             {
                 int id;
                 Int32.TryParse(txtSearchExpense.Text, out id);
-                bdsExpense.DataSource = expenseServices.GetAllByIdAndGITId(id, groupInclusiveTour.Id);
+                bdsExpenseModel.DataSource = expenseServices.GetModelByIdAndGITId(id, groupInclusiveTour.Id);
                 dtgExpenseList.Refresh();
             }
             else
             {
-                bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+                bdsExpenseModel.DataSource = expenseServices.GetModelByGITId(groupInclusiveTour.Id);
                 dtgExpenseList.Refresh();
             }
         }
@@ -167,7 +181,7 @@ namespace PhanLop.UI.ExpenseUI
             groupInclusiveTour = bdsGIT.Current as GroupInclusiveTour;
             if (groupInclusiveTour != null)
             {
-                bdsExpense.DataSource = expenseServices.GetAllByGITId(groupInclusiveTour.Id);
+                bdsExpenseModel.DataSource = expenseServices.GetModelByGITId(groupInclusiveTour.Id);
             }
         }
 
