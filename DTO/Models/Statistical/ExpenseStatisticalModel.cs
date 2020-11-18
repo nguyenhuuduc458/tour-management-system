@@ -9,6 +9,7 @@ namespace DTO.Models.Statistical
     public class ExpenseStatisticalModel
     {
         public string GITName { get; set; }
+        public int GITId { get; set; }
         public double ExpenseValue { get; set; }
         public void toString()
         {

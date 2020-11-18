@@ -101,8 +101,9 @@ namespace DAO.Repository
                          join git in context.GroupInclusiveTours
                          on e.GITId equals git.Id
                          where (/*e.ExpenseId.ToString().Contains(gitid.ToString())*/
-                                e.GITId == gitid
-                         && e.GITId == gitid)
+                                e.GITId == gitid)
+                        //  where (/*e.ExpenseId.ToString().Contains(gitid.ToString())
+                        //  &&*/ e.GITId == gitid)
                          select new ExpenseModel
                          {
                              ExpenseId = e.ExpenseId,

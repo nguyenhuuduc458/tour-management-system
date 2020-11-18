@@ -17,10 +17,12 @@ namespace BUS.Services
     {
         private static TourGuideWithGITServices instance;
         private TourGuideWithGITRepository tourGuideWithGITRepository;
+        private GroupInclusiveTourRepository gitRepository;
 
         private TourGuideWithGITServices() : base()
         {
             tourGuideWithGITRepository = new TourGuideWithGITRepository();
+            gitRepository = new GroupInclusiveTourRepository();
         }
 
         public static TourGuideWithGITServices getInstance()
@@ -45,6 +47,24 @@ namespace BUS.Services
         public List<TourGuideWithGIT> getByGITId(int id)
         {
             return tourGuideWithGITRepository.getGetByGITid(id);
+        }
+
+        public int checkValidateForTourGuideWithGIT(int tourGuideId, int gitId)
+        {
+            DateTime now = DateTime.Now;
+            GroupInclusiveTour git = gitRepository.GetById(gitId);   
+            //Nên lấy git có (dateStart <= now && dateEnd >= now) || dateStart >= now để giảm bớt tgian lọc
+            List<TourGuideWithGITModel> list = tourGuideWithGITRepository.getByTourGuideId(tourGuideId);
+            foreach(TourGuideWithGITModel t in list)
+            {
+                if(gitId != t.GITId)
+                {
+                    GroupInclusiveTour old = gitRepository.GetById(t.GITId);
+                    if ((git.StartDate > old.StartDate && git.StartDate < old.EndDate) || (git.EndDate > old.StartDate && git.EndDate < old.EndDate))
+                        return old.Id;
+                }
+            }
+            return git.Id;
         }
     }
 }

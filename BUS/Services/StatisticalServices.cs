@@ -35,7 +35,7 @@ namespace BUS.Services
         }
         public static StatisticalServices getInstance()
         {
-            if (instance != null)
+            if (instance == null)
             {
                 instance = new StatisticalServices();
             }
@@ -53,6 +53,7 @@ namespace BUS.Services
                 List<Expense> ex = expenseServices.GetAllByGITId(git.Id).ToList();
                 ExpenseStatisticalModel e = new ExpenseStatisticalModel();
                 e.GITName = git.GITName;
+                e.GITId = git.Id;
                 e.ExpenseValue = sumExpense(ex);
                 e.toString();
                 results.Add(e);
@@ -213,7 +214,7 @@ namespace BUS.Services
         public IEnumerable<IncomeDetailModel> getIncomeDetailModel(DateTime start, DateTime end,int tourId)
         {
             List<IncomeDetailModel> results = new List<IncomeDetailModel>();
-            List<GroupInclusiveTour> gits = gitServices.getFromTo(start, end).Where(t => t.TourId == tourId).ToList();
+            List<GroupInclusiveTour> gits = gitServices.getFromTo(start, end).Where(x => x.TourId == tourId).ToList();
             Tour t = tourServices.GetById(tourId);
             foreach (GroupInclusiveTour git in gits)
             {

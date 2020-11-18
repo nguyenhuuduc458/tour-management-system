@@ -59,6 +59,9 @@ namespace PhanLop.UI.ExpenseUI
 
                 txtExpenseTypeId.Text = expense.ExpenseTypeId_String;
                 cbExpenseTypeName.SelectedValue = expense.ExpenseTypeId_String;
+                
+                // txtExpenseTypeId.Text = expense.ExpenseTypeId.ToString();
+                // cbExpenseTypeName.SelectedValue = expense.ExpenseType.ExpenseTypeName;
                 txtExpenseValue.Text = expense.Value.ToString();
 
                 total = FormatMoney.format(expenseServices.
