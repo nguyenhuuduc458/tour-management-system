@@ -26,6 +26,8 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         #region CUSTOM VARIABLES
         private string tourId;
         private string gitName;
+        public static int TourIdInt { get; set; }
+        public static string TourIdString { get; set; }
         #endregion
 
         public GITUC()
@@ -192,7 +194,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         private void btnSelectTour_Click(object sender, EventArgs e)
         {
             SelectTourFRM selectTourFRM = new SelectTourFRM();
-            selectTourFRM.Show();
+            selectTourFRM.Show(this);
         }
 
         private void txtSearchGIT_TextChanged(object sender, EventArgs e)

@@ -23,9 +23,9 @@ namespace DTO.Models
         [Display(Name = "Tên loại tour")]
         public string TourTypeName { get; set; }
 
-
+        //==============Có sửa > ở đây!!
         [Display(Name = "Mã giá tour")]
-        public int? TourPriceId { get; set; }
+        public int TourPriceId { get; set; }
 
 
         [Display(Name = "Tên tour")]
