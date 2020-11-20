@@ -49,10 +49,10 @@
             this.lblSearchExpenseType = new System.Windows.Forms.Label();
             this.lblExpenseTypeList = new System.Windows.Forms.Label();
             this.dtgExpenseType = new System.Windows.Forms.DataGridView();
+            this.bdsExpenseType = new System.Windows.Forms.BindingSource(this.components);
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.expenseTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.expenseTypeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsExpenseType = new System.Windows.Forms.BindingSource(this.components);
             this.cardExpenseTypeInfo.SuspendLayout();
             this.buttonPanelExpenseType.SuspendLayout();
             this.searchExpenseTypePanel.SuspendLayout();
@@ -71,7 +71,7 @@
             this.cardExpenseTypeInfo.Controls.Add(this.lblExpenseTypeName);
             this.cardExpenseTypeInfo.Controls.Add(this.lblExpenseTypeId);
             this.cardExpenseTypeInfo.LeftSahddow = false;
-            this.cardExpenseTypeInfo.Location = new System.Drawing.Point(208, 25);
+            this.cardExpenseTypeInfo.Location = new System.Drawing.Point(159, 24);
             this.cardExpenseTypeInfo.Name = "cardExpenseTypeInfo";
             this.cardExpenseTypeInfo.RightSahddow = true;
             this.cardExpenseTypeInfo.ShadowDepth = 20;
@@ -124,7 +124,7 @@
             // 
             this.lblExpenseTypeInfo.AutoSize = true;
             this.lblExpenseTypeInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblExpenseTypeInfo.Location = new System.Drawing.Point(205, 9);
+            this.lblExpenseTypeInfo.Location = new System.Drawing.Point(156, 8);
             this.lblExpenseTypeInfo.Name = "lblExpenseTypeInfo";
             this.lblExpenseTypeInfo.Size = new System.Drawing.Size(129, 13);
             this.lblExpenseTypeInfo.TabIndex = 1;
@@ -252,7 +252,7 @@
             this.buttonPanelExpenseType.Controls.Add(this.btnDeleteExpenseType);
             this.buttonPanelExpenseType.Controls.Add(this.btnUpdateExpenseType);
             this.buttonPanelExpenseType.Controls.Add(this.btnClearExpenseType);
-            this.buttonPanelExpenseType.Location = new System.Drawing.Point(342, 119);
+            this.buttonPanelExpenseType.Location = new System.Drawing.Point(293, 118);
             this.buttonPanelExpenseType.Name = "buttonPanelExpenseType";
             this.buttonPanelExpenseType.Size = new System.Drawing.Size(393, 50);
             this.buttonPanelExpenseType.TabIndex = 8;
@@ -261,7 +261,7 @@
             // 
             this.searchExpenseTypePanel.Controls.Add(this.txtSearchExpenseType);
             this.searchExpenseTypePanel.Controls.Add(this.lblSearchExpenseType);
-            this.searchExpenseTypePanel.Location = new System.Drawing.Point(196, 523);
+            this.searchExpenseTypePanel.Location = new System.Drawing.Point(147, 522);
             this.searchExpenseTypePanel.Name = "searchExpenseTypePanel";
             this.searchExpenseTypePanel.Size = new System.Drawing.Size(232, 37);
             this.searchExpenseTypePanel.TabIndex = 9;
@@ -292,7 +292,7 @@
             // 
             this.lblExpenseTypeList.AutoSize = true;
             this.lblExpenseTypeList.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblExpenseTypeList.Location = new System.Drawing.Point(205, 191);
+            this.lblExpenseTypeList.Location = new System.Drawing.Point(156, 190);
             this.lblExpenseTypeList.Name = "lblExpenseTypeList";
             this.lblExpenseTypeList.Size = new System.Drawing.Size(161, 13);
             this.lblExpenseTypeList.TabIndex = 12;
@@ -333,7 +333,7 @@
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dtgExpenseType.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtgExpenseType.EnableHeadersVisualStyles = false;
-            this.dtgExpenseType.Location = new System.Drawing.Point(208, 207);
+            this.dtgExpenseType.Location = new System.Drawing.Point(159, 206);
             this.dtgExpenseType.Name = "dtgExpenseType";
             this.dtgExpenseType.ReadOnly = true;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -352,12 +352,17 @@
             this.dtgExpenseType.TabIndex = 11;
             this.dtgExpenseType.CurrentCellChanged += new System.EventHandler(this.dtgExpenseType_CurrentCellChanged);
             // 
+            // bdsExpenseType
+            // 
+            this.bdsExpenseType.DataSource = typeof(DTO.ExpenseType);
+            // 
             // idDataGridViewTextBoxColumn
             // 
             this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
             this.idDataGridViewTextBoxColumn.HeaderText = "Số thứ tự";
             this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
             this.idDataGridViewTextBoxColumn.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn.Visible = false;
             // 
             // expenseTypeIdDataGridViewTextBoxColumn
             // 
@@ -372,10 +377,6 @@
             this.expenseTypeNameDataGridViewTextBoxColumn.HeaderText = "Nội dung chi phí";
             this.expenseTypeNameDataGridViewTextBoxColumn.Name = "expenseTypeNameDataGridViewTextBoxColumn";
             this.expenseTypeNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // bdsExpenseType
-            // 
-            this.bdsExpenseType.DataSource = typeof(DTO.ExpenseType);
             // 
             // ExpenseTypeUC
             // 
@@ -419,10 +420,10 @@
         private System.Windows.Forms.TextBox txtExpenseTypeName;
         private System.Windows.Forms.Label lblExpenseTypeList;
         private System.Windows.Forms.DataGridView dtgExpenseType;
+        private System.Windows.Forms.BindingSource bdsExpenseType;
+        private System.Windows.Forms.TextBox txtSearchExpenseType;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn expenseTypeIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn expenseTypeNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.BindingSource bdsExpenseType;
-        private System.Windows.Forms.TextBox txtSearchExpenseType;
     }
 }

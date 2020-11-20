@@ -362,6 +362,7 @@
             this.idDataGridViewTextBoxColumn.HeaderText = "Số thứ tự";
             this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
             this.idDataGridViewTextBoxColumn.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn.Visible = false;
             // 
             // tourTypeIdDataGridViewTextBoxColumn
             // 
@@ -420,9 +421,9 @@
         private System.Windows.Forms.TextBox txtTourTypeName;
         private System.Windows.Forms.Label lblTourTypeList;
         private System.Windows.Forms.DataGridView dtgTourType;
+        private System.Windows.Forms.TextBox txtSearchTourType;
         private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourTypeIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn tourTypeNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.TextBox txtSearchTourType;
     }
 }

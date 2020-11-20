@@ -98,6 +98,12 @@
     <Compile Include="UI\ExpenseUI\ExpenseUC.Designer.cs">
       <DependentUpon>ExpenseUC.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\GroupInclusiveTourUI\SelectTourFRM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\GroupInclusiveTourUI\SelectTourFRM.Designer.cs">
+      <DependentUpon>SelectTourFRM.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\GroupInclusiveTourUI\GITUC.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -196,6 +202,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\ExpenseUI\ExpenseUC.resx">
       <DependentUpon>ExpenseUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\GroupInclusiveTourUI\SelectTourFRM.resx">
+      <DependentUpon>SelectTourFRM.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\GroupInclusiveTourUI\GITUC.resx">
       <DependentUpon>GITUC.cs</DependentUpon>

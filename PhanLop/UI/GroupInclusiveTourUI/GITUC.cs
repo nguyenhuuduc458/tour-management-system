@@ -189,6 +189,11 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         {
 
         }
+        private void btnSelectTour_Click(object sender, EventArgs e)
+        {
+            SelectTourFRM selectTourFRM = new SelectTourFRM();
+            selectTourFRM.Show();
+        }
 
         private void txtSearchGIT_TextChanged(object sender, EventArgs e)
         {
@@ -317,16 +322,17 @@ namespace PhanLop.UI.GroupInclusiveTourUI
             gitName = RemoveVietNameseLetter.remove(gitName);
 
             result = gitName.ToUpper() + "-" +
-                     startDate.Day.ToString("D2") +
-                     startDate.Month.ToString("D2") +
+                     startDate.Day.ToString("D2") + "/" +
+                     startDate.Month.ToString("D2") + "/" +
                      startDate.Year.ToString("D2") + "-" +
-                     endDate.Day.ToString("D2") +
-                     endDate.Month.ToString("D2") +
+                     endDate.Day.ToString("D2") + "/" +
+                     endDate.Month.ToString("D2") + "/" +
                      endDate.Year.ToString("D2");
 
             return result;
         }
 
         #endregion
+
     }
 }

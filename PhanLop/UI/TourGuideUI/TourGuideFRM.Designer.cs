@@ -50,14 +50,6 @@
             this.btnClear = new Bunifu.Framework.UI.BunifuThinButton2();
             this.lblTourGuideList = new System.Windows.Forms.Label();
             this.dtgTourGuide = new System.Windows.Forms.DataGridView();
-            this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourGuideIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.iCNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.firstNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.lastNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.genderDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.birthdayDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.phoneNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsTourGuide = new System.Windows.Forms.BindingSource(this.components);
             this.lblTourGuideInfo = new System.Windows.Forms.Label();
             this.cardTourGuideInfo = new Bunifu.Framework.UI.BunifuCards();
@@ -77,17 +69,14 @@
             this.lblTourGuideId = new System.Windows.Forms.Label();
             this.lblTourGuideWithGITList = new System.Windows.Forms.Label();
             this.dtgTourGuideWithGIT = new System.Windows.Forms.DataGridView();
+            this.gITIdStringDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourGuideIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dutyDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsTourGuideWithGIT = new System.Windows.Forms.BindingSource(this.components);
             this.lblGITList = new System.Windows.Forms.Label();
             this.dtgGroupInclusiveTour = new System.Windows.Forms.DataGridView();
-            this.idDataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gITIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gITNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.endDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.expensesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsGroupInclusiveTour = new System.Windows.Forms.BindingSource(this.components);
             this.searchGITPanel = new System.Windows.Forms.Panel();
             this.txtSearchGIT = new System.Windows.Forms.TextBox();
@@ -100,11 +89,22 @@
             this.grpDutyList = new System.Windows.Forms.GroupBox();
             this.lbDuty = new System.Windows.Forms.ListBox();
             this.btnReturn = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.gITIdStringDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.idDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tourGuideIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dutyDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourGuideIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.iCNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.firstNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lastNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.genderDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.birthdayDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.phoneNumberDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.idDataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gITIdDataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gITNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tourIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.startDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.endDateDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.expensesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.topPanel.SuspendLayout();
             this.searchPanel.SuspendLayout();
             this.buttonPanelTour.SuspendLayout();
@@ -162,7 +162,7 @@
             this.btnMinimize.IconZoom = 90D;
             this.btnMinimize.IsTab = false;
             this.btnMinimize.Location = new System.Drawing.Point(1170, 12);
-            this.btnMinimize.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMinimize.Margin = new System.Windows.Forms.Padding(4);
             this.btnMinimize.Name = "btnMinimize";
             this.btnMinimize.Normalcolor = System.Drawing.Color.Transparent;
             this.btnMinimize.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
@@ -200,7 +200,7 @@
             this.btnClose.IconZoom = 90D;
             this.btnClose.IsTab = false;
             this.btnClose.Location = new System.Drawing.Point(1201, 12);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4);
             this.btnClose.Name = "btnClose";
             this.btnClose.Normalcolor = System.Drawing.Color.Transparent;
             this.btnClose.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
@@ -295,7 +295,7 @@
             this.btnInsert.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsert.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsert.Location = new System.Drawing.Point(6, 3);
-            this.btnInsert.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnInsert.Margin = new System.Windows.Forms.Padding(4);
             this.btnInsert.Name = "btnInsert";
             this.btnInsert.Size = new System.Drawing.Size(87, 46);
             this.btnInsert.TabIndex = 4;
@@ -326,7 +326,7 @@
             this.btnDelete.IconZoom = 90D;
             this.btnDelete.IsTab = false;
             this.btnDelete.Location = new System.Drawing.Point(301, 8);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Normalcolor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(17)))), ((int)(((byte)(35)))));
             this.btnDelete.OnHovercolor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(80)))), ((int)(((byte)(92)))));
@@ -358,7 +358,7 @@
             this.btnUpdate.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnUpdate.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnUpdate.Location = new System.Drawing.Point(99, 3);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(103, 46);
             this.btnUpdate.TabIndex = 5;
@@ -384,7 +384,7 @@
             this.btnClear.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnClear.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnClear.Location = new System.Drawing.Point(208, 3);
-            this.btnClear.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClear.Margin = new System.Windows.Forms.Padding(4);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(87, 46);
             this.btnClear.TabIndex = 6;
@@ -459,62 +459,6 @@
             this.dtgTourGuide.Size = new System.Drawing.Size(812, 310);
             this.dtgTourGuide.TabIndex = 13;
             this.dtgTourGuide.CurrentCellChanged += new System.EventHandler(this.dtgTourGuide_CurrentCellChanged);
-            // 
-            // idDataGridViewTextBoxColumn
-            // 
-            this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn.HeaderText = "Số thứ tự";
-            this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
-            this.idDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // tourGuideIdDataGridViewTextBoxColumn
-            // 
-            this.tourGuideIdDataGridViewTextBoxColumn.DataPropertyName = "TourGuideId";
-            this.tourGuideIdDataGridViewTextBoxColumn.HeaderText = "Mã HDV";
-            this.tourGuideIdDataGridViewTextBoxColumn.Name = "tourGuideIdDataGridViewTextBoxColumn";
-            this.tourGuideIdDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // iCNumberDataGridViewTextBoxColumn
-            // 
-            this.iCNumberDataGridViewTextBoxColumn.DataPropertyName = "ICNumber";
-            this.iCNumberDataGridViewTextBoxColumn.HeaderText = "Số CMND";
-            this.iCNumberDataGridViewTextBoxColumn.Name = "iCNumberDataGridViewTextBoxColumn";
-            this.iCNumberDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // firstNameDataGridViewTextBoxColumn
-            // 
-            this.firstNameDataGridViewTextBoxColumn.DataPropertyName = "FirstName";
-            this.firstNameDataGridViewTextBoxColumn.HeaderText = "Họ";
-            this.firstNameDataGridViewTextBoxColumn.Name = "firstNameDataGridViewTextBoxColumn";
-            this.firstNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // lastNameDataGridViewTextBoxColumn
-            // 
-            this.lastNameDataGridViewTextBoxColumn.DataPropertyName = "LastName";
-            this.lastNameDataGridViewTextBoxColumn.HeaderText = "Tên";
-            this.lastNameDataGridViewTextBoxColumn.Name = "lastNameDataGridViewTextBoxColumn";
-            this.lastNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // genderDataGridViewTextBoxColumn
-            // 
-            this.genderDataGridViewTextBoxColumn.DataPropertyName = "Gender";
-            this.genderDataGridViewTextBoxColumn.HeaderText = "Giới tính";
-            this.genderDataGridViewTextBoxColumn.Name = "genderDataGridViewTextBoxColumn";
-            this.genderDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // birthdayDataGridViewTextBoxColumn
-            // 
-            this.birthdayDataGridViewTextBoxColumn.DataPropertyName = "Birthday";
-            this.birthdayDataGridViewTextBoxColumn.HeaderText = "Ngày sinh";
-            this.birthdayDataGridViewTextBoxColumn.Name = "birthdayDataGridViewTextBoxColumn";
-            this.birthdayDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // phoneNumberDataGridViewTextBoxColumn
-            // 
-            this.phoneNumberDataGridViewTextBoxColumn.DataPropertyName = "PhoneNumber";
-            this.phoneNumberDataGridViewTextBoxColumn.HeaderText = "Số điện thoại";
-            this.phoneNumberDataGridViewTextBoxColumn.Name = "phoneNumberDataGridViewTextBoxColumn";
-            this.phoneNumberDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // bdsTourGuide
             // 
@@ -782,6 +726,44 @@
             this.dtgTourGuideWithGIT.Size = new System.Drawing.Size(364, 212);
             this.dtgTourGuideWithGIT.TabIndex = 21;
             // 
+            // gITIdStringDataGridViewTextBoxColumn
+            // 
+            this.gITIdStringDataGridViewTextBoxColumn.DataPropertyName = "GITName";
+            this.gITIdStringDataGridViewTextBoxColumn.HeaderText = "Tên đoàn";
+            this.gITIdStringDataGridViewTextBoxColumn.Name = "gITIdStringDataGridViewTextBoxColumn";
+            this.gITIdStringDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // idDataGridViewTextBoxColumn1
+            // 
+            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn1.HeaderText = "Id";
+            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
+            this.idDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn1.Visible = false;
+            // 
+            // tourGuideIdDataGridViewTextBoxColumn1
+            // 
+            this.tourGuideIdDataGridViewTextBoxColumn1.DataPropertyName = "TourGuideId";
+            this.tourGuideIdDataGridViewTextBoxColumn1.HeaderText = "TourGuideId";
+            this.tourGuideIdDataGridViewTextBoxColumn1.Name = "tourGuideIdDataGridViewTextBoxColumn1";
+            this.tourGuideIdDataGridViewTextBoxColumn1.ReadOnly = true;
+            this.tourGuideIdDataGridViewTextBoxColumn1.Visible = false;
+            // 
+            // gITIdDataGridViewTextBoxColumn
+            // 
+            this.gITIdDataGridViewTextBoxColumn.DataPropertyName = "GITId";
+            this.gITIdDataGridViewTextBoxColumn.HeaderText = "GITId";
+            this.gITIdDataGridViewTextBoxColumn.Name = "gITIdDataGridViewTextBoxColumn";
+            this.gITIdDataGridViewTextBoxColumn.ReadOnly = true;
+            this.gITIdDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // dutyDataGridViewTextBoxColumn
+            // 
+            this.dutyDataGridViewTextBoxColumn.DataPropertyName = "Duty";
+            this.dutyDataGridViewTextBoxColumn.HeaderText = "Nhiệm vụ";
+            this.dutyDataGridViewTextBoxColumn.Name = "dutyDataGridViewTextBoxColumn";
+            this.dutyDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
             // bdsTourGuideWithGIT
             // 
             this.bdsTourGuideWithGIT.DataSource = typeof(DTO.Models.TourGuideWithGITModel);
@@ -854,65 +836,6 @@
             this.dtgGroupInclusiveTour.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtgGroupInclusiveTour.Size = new System.Drawing.Size(481, 212);
             this.dtgGroupInclusiveTour.TabIndex = 23;
-            // 
-            // idDataGridViewTextBoxColumn2
-            // 
-            this.idDataGridViewTextBoxColumn2.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn2.HeaderText = "Id";
-            this.idDataGridViewTextBoxColumn2.Name = "idDataGridViewTextBoxColumn2";
-            this.idDataGridViewTextBoxColumn2.ReadOnly = true;
-            this.idDataGridViewTextBoxColumn2.Visible = false;
-            // 
-            // gITIdDataGridViewTextBoxColumn1
-            // 
-            this.gITIdDataGridViewTextBoxColumn1.DataPropertyName = "GITId";
-            this.gITIdDataGridViewTextBoxColumn1.HeaderText = "Mã đoàn";
-            this.gITIdDataGridViewTextBoxColumn1.Name = "gITIdDataGridViewTextBoxColumn1";
-            this.gITIdDataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
-            // tourNameDataGridViewTextBoxColumn
-            // 
-            this.tourNameDataGridViewTextBoxColumn.DataPropertyName = "TourName";
-            this.tourNameDataGridViewTextBoxColumn.HeaderText = "Tên Tour";
-            this.tourNameDataGridViewTextBoxColumn.Name = "tourNameDataGridViewTextBoxColumn";
-            this.tourNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // gITNameDataGridViewTextBoxColumn
-            // 
-            this.gITNameDataGridViewTextBoxColumn.DataPropertyName = "GITName";
-            this.gITNameDataGridViewTextBoxColumn.HeaderText = "Tên đoàn";
-            this.gITNameDataGridViewTextBoxColumn.Name = "gITNameDataGridViewTextBoxColumn";
-            this.gITNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // tourIdDataGridViewTextBoxColumn
-            // 
-            this.tourIdDataGridViewTextBoxColumn.DataPropertyName = "TourId";
-            this.tourIdDataGridViewTextBoxColumn.HeaderText = "TourId";
-            this.tourIdDataGridViewTextBoxColumn.Name = "tourIdDataGridViewTextBoxColumn";
-            this.tourIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.tourIdDataGridViewTextBoxColumn.Visible = false;
-            // 
-            // startDateDataGridViewTextBoxColumn
-            // 
-            this.startDateDataGridViewTextBoxColumn.DataPropertyName = "StartDate";
-            this.startDateDataGridViewTextBoxColumn.HeaderText = "Từ ngày";
-            this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
-            this.startDateDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // endDateDataGridViewTextBoxColumn
-            // 
-            this.endDateDataGridViewTextBoxColumn.DataPropertyName = "EndDate";
-            this.endDateDataGridViewTextBoxColumn.HeaderText = "Đến ngày";
-            this.endDateDataGridViewTextBoxColumn.Name = "endDateDataGridViewTextBoxColumn";
-            this.endDateDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // expensesDataGridViewTextBoxColumn
-            // 
-            this.expensesDataGridViewTextBoxColumn.DataPropertyName = "Expenses";
-            this.expensesDataGridViewTextBoxColumn.HeaderText = "Chi phí";
-            this.expensesDataGridViewTextBoxColumn.Name = "expensesDataGridViewTextBoxColumn";
-            this.expensesDataGridViewTextBoxColumn.ReadOnly = true;
-            this.expensesDataGridViewTextBoxColumn.Visible = false;
             // 
             // bdsGroupInclusiveTour
             // 
@@ -999,7 +922,7 @@
             this.btnInsertTGWithGIT.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsertTGWithGIT.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnInsertTGWithGIT.Location = new System.Drawing.Point(722, 558);
-            this.btnInsertTGWithGIT.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnInsertTGWithGIT.Margin = new System.Windows.Forms.Padding(4);
             this.btnInsertTGWithGIT.Name = "btnInsertTGWithGIT";
             this.btnInsertTGWithGIT.Size = new System.Drawing.Size(136, 46);
             this.btnInsertTGWithGIT.TabIndex = 8;
@@ -1025,7 +948,7 @@
             this.btnDeleteTGWithGIT.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnDeleteTGWithGIT.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnDeleteTGWithGIT.Location = new System.Drawing.Point(722, 612);
-            this.btnDeleteTGWithGIT.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDeleteTGWithGIT.Margin = new System.Windows.Forms.Padding(4);
             this.btnDeleteTGWithGIT.Name = "btnDeleteTGWithGIT";
             this.btnDeleteTGWithGIT.Size = new System.Drawing.Size(136, 46);
             this.btnDeleteTGWithGIT.TabIndex = 27;
@@ -1080,50 +1003,128 @@
             this.btnReturn.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnReturn.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnReturn.Location = new System.Drawing.Point(15, 57);
-            this.btnReturn.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnReturn.Margin = new System.Windows.Forms.Padding(4);
             this.btnReturn.Name = "btnReturn";
             this.btnReturn.Size = new System.Drawing.Size(135, 46);
             this.btnReturn.TabIndex = 30;
             this.btnReturn.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
             // 
-            // gITIdStringDataGridViewTextBoxColumn
+            // idDataGridViewTextBoxColumn
             // 
-            this.gITIdStringDataGridViewTextBoxColumn.DataPropertyName = "GITName";
-            this.gITIdStringDataGridViewTextBoxColumn.HeaderText = "Tên đoàn";
-            this.gITIdStringDataGridViewTextBoxColumn.Name = "gITIdStringDataGridViewTextBoxColumn";
-            this.gITIdStringDataGridViewTextBoxColumn.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn.HeaderText = "Số thứ tự";
+            this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
+            this.idDataGridViewTextBoxColumn.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn.Visible = false;
             // 
-            // idDataGridViewTextBoxColumn1
+            // tourGuideIdDataGridViewTextBoxColumn
             // 
-            this.idDataGridViewTextBoxColumn1.DataPropertyName = "Id";
-            this.idDataGridViewTextBoxColumn1.HeaderText = "Id";
-            this.idDataGridViewTextBoxColumn1.Name = "idDataGridViewTextBoxColumn1";
-            this.idDataGridViewTextBoxColumn1.ReadOnly = true;
-            this.idDataGridViewTextBoxColumn1.Visible = false;
+            this.tourGuideIdDataGridViewTextBoxColumn.DataPropertyName = "TourGuideId";
+            this.tourGuideIdDataGridViewTextBoxColumn.HeaderText = "Mã HDV";
+            this.tourGuideIdDataGridViewTextBoxColumn.Name = "tourGuideIdDataGridViewTextBoxColumn";
+            this.tourGuideIdDataGridViewTextBoxColumn.ReadOnly = true;
             // 
-            // tourGuideIdDataGridViewTextBoxColumn1
+            // iCNumberDataGridViewTextBoxColumn
             // 
-            this.tourGuideIdDataGridViewTextBoxColumn1.DataPropertyName = "TourGuideId";
-            this.tourGuideIdDataGridViewTextBoxColumn1.HeaderText = "TourGuideId";
-            this.tourGuideIdDataGridViewTextBoxColumn1.Name = "tourGuideIdDataGridViewTextBoxColumn1";
-            this.tourGuideIdDataGridViewTextBoxColumn1.ReadOnly = true;
-            this.tourGuideIdDataGridViewTextBoxColumn1.Visible = false;
+            this.iCNumberDataGridViewTextBoxColumn.DataPropertyName = "ICNumber";
+            this.iCNumberDataGridViewTextBoxColumn.HeaderText = "Số CMND";
+            this.iCNumberDataGridViewTextBoxColumn.Name = "iCNumberDataGridViewTextBoxColumn";
+            this.iCNumberDataGridViewTextBoxColumn.ReadOnly = true;
             // 
-            // gITIdDataGridViewTextBoxColumn
+            // firstNameDataGridViewTextBoxColumn
             // 
-            this.gITIdDataGridViewTextBoxColumn.DataPropertyName = "GITId";
-            this.gITIdDataGridViewTextBoxColumn.HeaderText = "GITId";
-            this.gITIdDataGridViewTextBoxColumn.Name = "gITIdDataGridViewTextBoxColumn";
-            this.gITIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.gITIdDataGridViewTextBoxColumn.Visible = false;
+            this.firstNameDataGridViewTextBoxColumn.DataPropertyName = "FirstName";
+            this.firstNameDataGridViewTextBoxColumn.HeaderText = "Họ";
+            this.firstNameDataGridViewTextBoxColumn.Name = "firstNameDataGridViewTextBoxColumn";
+            this.firstNameDataGridViewTextBoxColumn.ReadOnly = true;
             // 
-            // dutyDataGridViewTextBoxColumn
+            // lastNameDataGridViewTextBoxColumn
             // 
-            this.dutyDataGridViewTextBoxColumn.DataPropertyName = "Duty";
-            this.dutyDataGridViewTextBoxColumn.HeaderText = "Nhiệm vụ";
-            this.dutyDataGridViewTextBoxColumn.Name = "dutyDataGridViewTextBoxColumn";
-            this.dutyDataGridViewTextBoxColumn.ReadOnly = true;
+            this.lastNameDataGridViewTextBoxColumn.DataPropertyName = "LastName";
+            this.lastNameDataGridViewTextBoxColumn.HeaderText = "Tên";
+            this.lastNameDataGridViewTextBoxColumn.Name = "lastNameDataGridViewTextBoxColumn";
+            this.lastNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // genderDataGridViewTextBoxColumn
+            // 
+            this.genderDataGridViewTextBoxColumn.DataPropertyName = "Gender";
+            this.genderDataGridViewTextBoxColumn.HeaderText = "Giới tính";
+            this.genderDataGridViewTextBoxColumn.Name = "genderDataGridViewTextBoxColumn";
+            this.genderDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // birthdayDataGridViewTextBoxColumn
+            // 
+            this.birthdayDataGridViewTextBoxColumn.DataPropertyName = "Birthday";
+            this.birthdayDataGridViewTextBoxColumn.HeaderText = "Ngày sinh";
+            this.birthdayDataGridViewTextBoxColumn.Name = "birthdayDataGridViewTextBoxColumn";
+            this.birthdayDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // phoneNumberDataGridViewTextBoxColumn
+            // 
+            this.phoneNumberDataGridViewTextBoxColumn.DataPropertyName = "PhoneNumber";
+            this.phoneNumberDataGridViewTextBoxColumn.HeaderText = "Số điện thoại";
+            this.phoneNumberDataGridViewTextBoxColumn.Name = "phoneNumberDataGridViewTextBoxColumn";
+            this.phoneNumberDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // idDataGridViewTextBoxColumn2
+            // 
+            this.idDataGridViewTextBoxColumn2.DataPropertyName = "Id";
+            this.idDataGridViewTextBoxColumn2.HeaderText = "Id";
+            this.idDataGridViewTextBoxColumn2.Name = "idDataGridViewTextBoxColumn2";
+            this.idDataGridViewTextBoxColumn2.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn2.Visible = false;
+            // 
+            // gITIdDataGridViewTextBoxColumn1
+            // 
+            this.gITIdDataGridViewTextBoxColumn1.DataPropertyName = "GITId";
+            this.gITIdDataGridViewTextBoxColumn1.HeaderText = "Mã đoàn";
+            this.gITIdDataGridViewTextBoxColumn1.Name = "gITIdDataGridViewTextBoxColumn1";
+            this.gITIdDataGridViewTextBoxColumn1.ReadOnly = true;
+            // 
+            // tourNameDataGridViewTextBoxColumn
+            // 
+            this.tourNameDataGridViewTextBoxColumn.DataPropertyName = "TourName";
+            this.tourNameDataGridViewTextBoxColumn.HeaderText = "Tên tour";
+            this.tourNameDataGridViewTextBoxColumn.Name = "tourNameDataGridViewTextBoxColumn";
+            this.tourNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // gITNameDataGridViewTextBoxColumn
+            // 
+            this.gITNameDataGridViewTextBoxColumn.DataPropertyName = "GITName";
+            this.gITNameDataGridViewTextBoxColumn.HeaderText = "Tên đoàn";
+            this.gITNameDataGridViewTextBoxColumn.Name = "gITNameDataGridViewTextBoxColumn";
+            this.gITNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // tourIdDataGridViewTextBoxColumn
+            // 
+            this.tourIdDataGridViewTextBoxColumn.DataPropertyName = "TourId";
+            this.tourIdDataGridViewTextBoxColumn.HeaderText = "TourId";
+            this.tourIdDataGridViewTextBoxColumn.Name = "tourIdDataGridViewTextBoxColumn";
+            this.tourIdDataGridViewTextBoxColumn.ReadOnly = true;
+            this.tourIdDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // startDateDataGridViewTextBoxColumn
+            // 
+            this.startDateDataGridViewTextBoxColumn.DataPropertyName = "StartDate";
+            this.startDateDataGridViewTextBoxColumn.HeaderText = "Từ ngày";
+            this.startDateDataGridViewTextBoxColumn.Name = "startDateDataGridViewTextBoxColumn";
+            this.startDateDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // endDateDataGridViewTextBoxColumn
+            // 
+            this.endDateDataGridViewTextBoxColumn.DataPropertyName = "EndDate";
+            this.endDateDataGridViewTextBoxColumn.HeaderText = "Đến ngày";
+            this.endDateDataGridViewTextBoxColumn.Name = "endDateDataGridViewTextBoxColumn";
+            this.endDateDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // expensesDataGridViewTextBoxColumn
+            // 
+            this.expensesDataGridViewTextBoxColumn.DataPropertyName = "Expenses";
+            this.expensesDataGridViewTextBoxColumn.HeaderText = "Chi phí";
+            this.expensesDataGridViewTextBoxColumn.Name = "expensesDataGridViewTextBoxColumn";
+            this.expensesDataGridViewTextBoxColumn.ReadOnly = true;
+            this.expensesDataGridViewTextBoxColumn.Visible = false;
             // 
             // TourGuideFRM
             // 
@@ -1221,24 +1222,8 @@
         private System.Windows.Forms.Label lblSearchTourGuideWithGIT;
         private System.Windows.Forms.GroupBox grpDutyList;
         private System.Windows.Forms.ListBox lbDuty;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourGuideIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn iCNumberDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn firstNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn lastNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn genderDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn birthdayDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn phoneNumberDataGridViewTextBoxColumn;
         private System.Windows.Forms.BindingSource bdsTourGuideWithGIT;
         private System.Windows.Forms.BindingSource bdsGroupInclusiveTour;
-        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gITNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn startDateDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn endDateDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn expensesDataGridViewTextBoxColumn;
         private System.Windows.Forms.TextBox txtSearch;
         private Bunifu.Framework.UI.BunifuThinButton2 btnReturn;
         private System.Windows.Forms.TextBox txtSearchGIT;
@@ -1248,5 +1233,21 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn tourGuideIdDataGridViewTextBoxColumn1;
         private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn dutyDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn gITNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn startDateDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn endDateDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn expensesDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn tourGuideIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn iCNumberDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn firstNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn lastNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn genderDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn birthdayDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn phoneNumberDataGridViewTextBoxColumn;
     }
 }

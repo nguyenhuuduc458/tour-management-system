@@ -49,10 +49,10 @@
             this.lblSearchGITType = new System.Windows.Forms.Label();
             this.lblGITTypeList = new System.Windows.Forms.Label();
             this.dtgGITType = new System.Windows.Forms.DataGridView();
+            this.bdsGITType = new System.Windows.Forms.BindingSource(this.components);
             this.idDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gITTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.gITTypeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bdsGITType = new System.Windows.Forms.BindingSource(this.components);
             this.cardTourTypeInfo.SuspendLayout();
             this.buttonPanelGITType.SuspendLayout();
             this.searchPanel.SuspendLayout();
@@ -352,12 +352,17 @@
             this.dtgGITType.TabIndex = 11;
             this.dtgGITType.CurrentCellChanged += new System.EventHandler(this.dtgGITType_CurrentCellChanged);
             // 
+            // bdsGITType
+            // 
+            this.bdsGITType.DataSource = typeof(DTO.GITType);
+            // 
             // idDataGridViewTextBoxColumn
             // 
             this.idDataGridViewTextBoxColumn.DataPropertyName = "Id";
             this.idDataGridViewTextBoxColumn.HeaderText = "Số thứ tự";
             this.idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
             this.idDataGridViewTextBoxColumn.ReadOnly = true;
+            this.idDataGridViewTextBoxColumn.Visible = false;
             // 
             // gITTypeIdDataGridViewTextBoxColumn
             // 
@@ -372,10 +377,6 @@
             this.gITTypeNameDataGridViewTextBoxColumn.HeaderText = "Kiểu đoàn";
             this.gITTypeNameDataGridViewTextBoxColumn.Name = "gITTypeNameDataGridViewTextBoxColumn";
             this.gITTypeNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // bdsGITType
-            // 
-            this.bdsGITType.DataSource = typeof(DTO.GITType);
             // 
             // GITTypeUC
             // 

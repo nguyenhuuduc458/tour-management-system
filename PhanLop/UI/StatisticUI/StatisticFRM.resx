@@ -157,12 +157,12 @@
   <data name="btnExpenseStatistic.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAJ0AAAAuCAYAAAAyeBsNAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEnSURBVHhe7dSrSkRRGIbhHS0KYlFERsTL8IAIOnjCIl7B
-        dOvcgxiMXoTZJtgEx+UUiyJMEjF4VsYDI3uzMRvcPwjPA19Zf31ZGQAAAPwfA1PH9fHVs9Q/c9Iz++vl
-        bY0spEaZW5aN1tPGdOP87ig99qAKeVubzcuH2vJps4hubCldtS9eyjNU4/7pszc033otosu/P4iQtyY6
-        QomOcKIjnOgIJzrCiY5woiOc6AgnOsKJjnCiI5zoCCc6womOcKIjnOgIJzrCiY5woiOc6AgnOsKJjnCi
-        I5zoCCc6womOcKIjnOgI9xPd8GK67Vx3y2eoxlv3qzc41/oooptYS9tbO53n8gaV2Nu/eZ9cbx8U0eVq
-        K2k3//rMqloR3OxhX5kcAADAb2XZN53lIOSXL0OZAAAAAElFTkSuQmCC
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEsSURBVHhe7dyxKsVhGMdxN2C0uQOXoEymcwF2bsBolMUN
+        yKBkMpmUstjOZJCTlJJSQiTlRNIpevW+p84VnP9v+nzqWZ53/faM70yBMNERJzriREec6IgTHXGT6M7O
+        h6W3fltmly6MmfrUtg5P31trLbqT/kdb9gefbQnTVtta3bovu0ev4+gW127K1d13e4SuDL9+y3xvMI6u
+        nj9IqK2JjijRESc64kRHnOiIEx1xoiNOdMSJjjjRESc64kRHnOiIEx1xoiNOdMSJjjjRESc64kRHnOiI
+        Ex1xoiNOdMSJjjjRESc64kRH3CS6hZXr8vAyakvoys/or8wtX46j2z54Lhs7j+0BurJ//Nb+qGvRVZt7
+        T+30GdPV1ODqtZtEBymiI050xImOONERVso/x7erDRX2exkAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="btnReturn.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

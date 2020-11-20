@@ -110,6 +110,7 @@ namespace PhanLop.UI.TourUI
                 // get generated tour id
                 tourId = generateTourId(tourDep, tourDes, tourTypeId);
                 tourId = tourId.Remove(tourId.Length - 2, 2);
+
                 // insert first in database
                 tour.TourId = tourId;
                 tour.TourName = txtTourName.Text;
@@ -152,16 +153,21 @@ namespace PhanLop.UI.TourUI
                 
                 // get generated tour id
                 tourId = generateTourId(tourDep, tourDes, tourTypeId);
+                tourId = tourId.Remove(tourId.Length - 2, 2);
 
                 //tour.TourId = tourId;
                 tour.Id = model.Id;
-                tour.TourId = model.TourId;
+                tour.TourId = tourId;
                 tour.TourName = txtTourName.Text;
                 tour.TourFeature = txtTourFeature.Text;
                 tour.TourDep = txtTourDep.Text;
                 tour.TourDes = txtTourDes.Text;
                 tour.TourTypeId = Int32.Parse(tourTypeId);
                 tour.TourPriceId = Int32.Parse(txtTourPriceIdTour.Text.ToString());
+
+                string tourTypeString = tourTypeServices.GetById(Int32.Parse(tourTypeId)).TourTypeId;
+                tour.TourId = tourId + "-" + tour.Id + "-" + tourTypeString;
+
                 tourServices.Update(tour);
 
                 // reset

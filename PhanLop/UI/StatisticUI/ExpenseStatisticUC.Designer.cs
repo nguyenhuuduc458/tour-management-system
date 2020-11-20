@@ -30,26 +30,21 @@
         {
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ExpenseStatisticUC));
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblGITExpenseStatistic = new System.Windows.Forms.Label();
             this.dtgGITTotalExpense = new System.Windows.Forms.DataGridView();
-            this.gITNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.GITIdString = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.expenseValueDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsGITExpense = new System.Windows.Forms.BindingSource(this.components);
             this.searchGITExpensePanel = new System.Windows.Forms.Panel();
             this.txtSearchGITExpense = new System.Windows.Forms.TextBox();
             this.lblSearchGITExpense = new System.Windows.Forms.Label();
             this.dtgGITExpenseDetail = new System.Windows.Forms.DataGridView();
-            this.expenseTypeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.expenseTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.valueDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bdsGITExpenseDetail = new System.Windows.Forms.BindingSource(this.components);
             this.searchGITExpenseDetailPanel = new System.Windows.Forms.Panel();
             this.txtSearchGITExpenseDetail = new System.Windows.Forms.TextBox();
@@ -63,6 +58,13 @@
             this.bdsExpenseType = new System.Windows.Forms.BindingSource(this.components);
             this.lblExpenseType = new System.Windows.Forms.Label();
             this.btnStatistic = new Bunifu.Framework.UI.BunifuThinButton2();
+            this.GITIdString = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gITNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.gITIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.expenseValueDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.expenseTypeNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.expenseTypeIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.valueDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dtgGITTotalExpense)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGITExpense)).BeginInit();
             this.searchGITExpensePanel.SuspendLayout();
@@ -76,10 +78,9 @@
             // 
             this.lblGITExpenseStatistic.AutoSize = true;
             this.lblGITExpenseStatistic.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblGITExpenseStatistic.Location = new System.Drawing.Point(4, 17);
-            this.lblGITExpenseStatistic.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblGITExpenseStatistic.Location = new System.Drawing.Point(3, 14);
             this.lblGITExpenseStatistic.Name = "lblGITExpenseStatistic";
-            this.lblGITExpenseStatistic.Size = new System.Drawing.Size(330, 17);
+            this.lblGITExpenseStatistic.Size = new System.Drawing.Size(264, 13);
             this.lblGITExpenseStatistic.TabIndex = 22;
             this.lblGITExpenseStatistic.Text = "Danh sách tổng chi phí của mỗi đoàn du lịch";
             this.lblGITExpenseStatistic.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -106,70 +107,39 @@
             this.dtgGITTotalExpense.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dtgGITTotalExpense.ColumnHeadersHeight = 35;
             this.dtgGITTotalExpense.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.gITNameDataGridViewTextBoxColumn,
             this.GITIdString,
+            this.gITNameDataGridViewTextBoxColumn,
             this.gITIdDataGridViewTextBoxColumn,
             this.expenseValueDataGridViewTextBoxColumn});
             this.dtgGITTotalExpense.DataSource = this.bdsGITExpense;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.Format = "N2";
-            dataGridViewCellStyle2.NullValue = null;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgGITTotalExpense.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.NullValue = null;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgGITTotalExpense.DefaultCellStyle = dataGridViewCellStyle3;
             this.dtgGITTotalExpense.EnableHeadersVisualStyles = false;
-            this.dtgGITTotalExpense.Location = new System.Drawing.Point(8, 50);
-            this.dtgGITTotalExpense.Margin = new System.Windows.Forms.Padding(4);
+            this.dtgGITTotalExpense.Location = new System.Drawing.Point(6, 41);
             this.dtgGITTotalExpense.Name = "dtgGITTotalExpense";
             this.dtgGITTotalExpense.ReadOnly = true;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgGITTotalExpense.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgGITTotalExpense.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dtgGITTotalExpense.RowHeadersVisible = false;
             this.dtgGITTotalExpense.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgGITTotalExpense.RowTemplate.Height = 25;
             this.dtgGITTotalExpense.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgGITTotalExpense.Size = new System.Drawing.Size(891, 372);
+            this.dtgGITTotalExpense.Size = new System.Drawing.Size(668, 302);
             this.dtgGITTotalExpense.TabIndex = 24;
             this.dtgGITTotalExpense.CurrentCellChanged += new System.EventHandler(this.dtgGITTotalExpense_CurrentCellChanged);
-            // 
-            // gITNameDataGridViewTextBoxColumn
-            // 
-            this.gITNameDataGridViewTextBoxColumn.DataPropertyName = "GITName";
-            this.gITNameDataGridViewTextBoxColumn.HeaderText = "Tên đoàn du lịch";
-            this.gITNameDataGridViewTextBoxColumn.Name = "gITNameDataGridViewTextBoxColumn";
-            this.gITNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // GITIdString
-            // 
-            this.GITIdString.DataPropertyName = "GITIdString";
-            this.GITIdString.HeaderText = "Mã đoàn";
-            this.GITIdString.Name = "GITIdString";
-            this.GITIdString.ReadOnly = true;
-            // 
-            // gITIdDataGridViewTextBoxColumn
-            // 
-            this.gITIdDataGridViewTextBoxColumn.DataPropertyName = "GITId";
-            this.gITIdDataGridViewTextBoxColumn.HeaderText = "GITId";
-            this.gITIdDataGridViewTextBoxColumn.Name = "gITIdDataGridViewTextBoxColumn";
-            this.gITIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.gITIdDataGridViewTextBoxColumn.Visible = false;
-            // 
-            // expenseValueDataGridViewTextBoxColumn
-            // 
-            this.expenseValueDataGridViewTextBoxColumn.DataPropertyName = "ExpenseValue";
-            this.expenseValueDataGridViewTextBoxColumn.HeaderText = "Chi phí";
-            this.expenseValueDataGridViewTextBoxColumn.Name = "expenseValueDataGridViewTextBoxColumn";
-            this.expenseValueDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // bdsGITExpense
             // 
@@ -179,19 +149,17 @@
             // 
             this.searchGITExpensePanel.Controls.Add(this.txtSearchGITExpense);
             this.searchGITExpensePanel.Controls.Add(this.lblSearchGITExpense);
-            this.searchGITExpensePanel.Location = new System.Drawing.Point(0, 430);
-            this.searchGITExpensePanel.Margin = new System.Windows.Forms.Padding(4);
+            this.searchGITExpensePanel.Location = new System.Drawing.Point(0, 349);
             this.searchGITExpensePanel.Name = "searchGITExpensePanel";
-            this.searchGITExpensePanel.Size = new System.Drawing.Size(309, 46);
+            this.searchGITExpensePanel.Size = new System.Drawing.Size(232, 37);
             this.searchGITExpensePanel.TabIndex = 23;
             // 
             // txtSearchGITExpense
             // 
             this.txtSearchGITExpense.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchGITExpense.Location = new System.Drawing.Point(88, 5);
-            this.txtSearchGITExpense.Margin = new System.Windows.Forms.Padding(4);
+            this.txtSearchGITExpense.Location = new System.Drawing.Point(66, 4);
             this.txtSearchGITExpense.Name = "txtSearchGITExpense";
-            this.txtSearchGITExpense.Size = new System.Drawing.Size(216, 29);
+            this.txtSearchGITExpense.Size = new System.Drawing.Size(163, 24);
             this.txtSearchGITExpense.TabIndex = 22;
             this.txtSearchGITExpense.TextChanged += new System.EventHandler(this.txtSearchGIT_TextChanged);
             // 
@@ -201,10 +169,9 @@
             this.lblSearchGITExpense.BackColor = System.Drawing.Color.Transparent;
             this.lblSearchGITExpense.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblSearchGITExpense.ForeColor = System.Drawing.Color.Black;
-            this.lblSearchGITExpense.Location = new System.Drawing.Point(4, 14);
-            this.lblSearchGITExpense.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSearchGITExpense.Location = new System.Drawing.Point(3, 11);
             this.lblSearchGITExpense.Name = "lblSearchGITExpense";
-            this.lblSearchGITExpense.Size = new System.Drawing.Size(72, 17);
+            this.lblSearchGITExpense.Size = new System.Drawing.Size(57, 13);
             this.lblSearchGITExpense.TabIndex = 20;
             this.lblSearchGITExpense.Text = "Tìm kiếm";
             this.lblSearchGITExpense.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -219,74 +186,51 @@
             this.dtgGITExpenseDetail.BackgroundColor = System.Drawing.Color.White;
             this.dtgGITExpenseDetail.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dtgGITExpenseDetail.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.Format = "N2";
-            dataGridViewCellStyle4.NullValue = null;
-            dataGridViewCellStyle4.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgGITExpenseDetail.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.Format = "N2";
+            dataGridViewCellStyle5.NullValue = null;
+            dataGridViewCellStyle5.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(72)))), ((int)(((byte)(116)))), ((int)(((byte)(243)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgGITExpenseDetail.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dtgGITExpenseDetail.ColumnHeadersHeight = 35;
             this.dtgGITExpenseDetail.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.expenseTypeNameDataGridViewTextBoxColumn,
             this.expenseTypeIdDataGridViewTextBoxColumn,
             this.valueDataGridViewTextBoxColumn});
             this.dtgGITExpenseDetail.DataSource = this.bdsGITExpenseDetail;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle5.Format = "N2";
-            dataGridViewCellStyle5.NullValue = null;
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtgGITExpenseDetail.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle7.Format = "N2";
+            dataGridViewCellStyle7.NullValue = null;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtgGITExpenseDetail.DefaultCellStyle = dataGridViewCellStyle7;
             this.dtgGITExpenseDetail.EnableHeadersVisualStyles = false;
-            this.dtgGITExpenseDetail.Location = new System.Drawing.Point(8, 521);
-            this.dtgGITExpenseDetail.Margin = new System.Windows.Forms.Padding(4);
+            this.dtgGITExpenseDetail.Location = new System.Drawing.Point(6, 423);
             this.dtgGITExpenseDetail.Name = "dtgGITExpenseDetail";
             this.dtgGITExpenseDetail.ReadOnly = true;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtgGITExpenseDetail.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(229)))), ((int)(((byte)(229)))));
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtgGITExpenseDetail.RowHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.dtgGITExpenseDetail.RowHeadersVisible = false;
             this.dtgGITExpenseDetail.RowTemplate.DefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.dtgGITExpenseDetail.RowTemplate.Height = 25;
             this.dtgGITExpenseDetail.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtgGITExpenseDetail.Size = new System.Drawing.Size(891, 228);
+            this.dtgGITExpenseDetail.Size = new System.Drawing.Size(668, 185);
             this.dtgGITExpenseDetail.TabIndex = 26;
-            // 
-            // expenseTypeNameDataGridViewTextBoxColumn
-            // 
-            this.expenseTypeNameDataGridViewTextBoxColumn.DataPropertyName = "ExpenseTypeName";
-            this.expenseTypeNameDataGridViewTextBoxColumn.HeaderText = "Tên chi phí";
-            this.expenseTypeNameDataGridViewTextBoxColumn.Name = "expenseTypeNameDataGridViewTextBoxColumn";
-            this.expenseTypeNameDataGridViewTextBoxColumn.ReadOnly = true;
-            // 
-            // expenseTypeIdDataGridViewTextBoxColumn
-            // 
-            this.expenseTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ExpenseTypeId";
-            this.expenseTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã chi phí";
-            this.expenseTypeIdDataGridViewTextBoxColumn.Name = "expenseTypeIdDataGridViewTextBoxColumn";
-            this.expenseTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
-            this.expenseTypeIdDataGridViewTextBoxColumn.Visible = false;
-            // 
-            // valueDataGridViewTextBoxColumn
-            // 
-            this.valueDataGridViewTextBoxColumn.DataPropertyName = "Value";
-            this.valueDataGridViewTextBoxColumn.HeaderText = "Chi phí";
-            this.valueDataGridViewTextBoxColumn.Name = "valueDataGridViewTextBoxColumn";
-            this.valueDataGridViewTextBoxColumn.ReadOnly = true;
             // 
             // bdsGITExpenseDetail
             // 
@@ -296,19 +240,17 @@
             // 
             this.searchGITExpenseDetailPanel.Controls.Add(this.txtSearchGITExpenseDetail);
             this.searchGITExpenseDetailPanel.Controls.Add(this.lblSearchGITExpenseDetail);
-            this.searchGITExpenseDetailPanel.Location = new System.Drawing.Point(0, 756);
-            this.searchGITExpenseDetailPanel.Margin = new System.Windows.Forms.Padding(4);
+            this.searchGITExpenseDetailPanel.Location = new System.Drawing.Point(0, 614);
             this.searchGITExpenseDetailPanel.Name = "searchGITExpenseDetailPanel";
-            this.searchGITExpenseDetailPanel.Size = new System.Drawing.Size(313, 49);
+            this.searchGITExpenseDetailPanel.Size = new System.Drawing.Size(235, 40);
             this.searchGITExpenseDetailPanel.TabIndex = 25;
             // 
             // txtSearchGITExpenseDetail
             // 
             this.txtSearchGITExpenseDetail.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchGITExpenseDetail.Location = new System.Drawing.Point(88, 5);
-            this.txtSearchGITExpenseDetail.Margin = new System.Windows.Forms.Padding(4);
+            this.txtSearchGITExpenseDetail.Location = new System.Drawing.Point(66, 4);
             this.txtSearchGITExpenseDetail.Name = "txtSearchGITExpenseDetail";
-            this.txtSearchGITExpenseDetail.Size = new System.Drawing.Size(216, 29);
+            this.txtSearchGITExpenseDetail.Size = new System.Drawing.Size(163, 24);
             this.txtSearchGITExpenseDetail.TabIndex = 22;
             this.txtSearchGITExpenseDetail.TextChanged += new System.EventHandler(this.txtSearchGITExpenseDetail_TextChanged);
             // 
@@ -318,10 +260,9 @@
             this.lblSearchGITExpenseDetail.BackColor = System.Drawing.Color.Transparent;
             this.lblSearchGITExpenseDetail.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblSearchGITExpenseDetail.ForeColor = System.Drawing.Color.Black;
-            this.lblSearchGITExpenseDetail.Location = new System.Drawing.Point(4, 14);
-            this.lblSearchGITExpenseDetail.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSearchGITExpenseDetail.Location = new System.Drawing.Point(3, 11);
             this.lblSearchGITExpenseDetail.Name = "lblSearchGITExpenseDetail";
-            this.lblSearchGITExpenseDetail.Size = new System.Drawing.Size(72, 17);
+            this.lblSearchGITExpenseDetail.Size = new System.Drawing.Size(57, 13);
             this.lblSearchGITExpenseDetail.TabIndex = 20;
             this.lblSearchGITExpenseDetail.Text = "Tìm kiếm";
             this.lblSearchGITExpenseDetail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -330,10 +271,9 @@
             // 
             this.lblGITExpenseDetail.AutoSize = true;
             this.lblGITExpenseDetail.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
-            this.lblGITExpenseDetail.Location = new System.Drawing.Point(4, 490);
-            this.lblGITExpenseDetail.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblGITExpenseDetail.Location = new System.Drawing.Point(3, 398);
             this.lblGITExpenseDetail.Name = "lblGITExpenseDetail";
-            this.lblGITExpenseDetail.Size = new System.Drawing.Size(220, 17);
+            this.lblGITExpenseDetail.Size = new System.Drawing.Size(178, 13);
             this.lblGITExpenseDetail.TabIndex = 27;
             this.lblGITExpenseDetail.Text = "Các chi tiết chi phí theo đoàn";
             this.lblGITExpenseDetail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -344,10 +284,9 @@
             this.dtpTo.CustomFormat = "dd-MM-yyyy";
             this.dtpTo.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpTo.Location = new System.Drawing.Point(743, 6);
-            this.dtpTo.Margin = new System.Windows.Forms.Padding(4);
+            this.dtpTo.Location = new System.Drawing.Point(557, 5);
             this.dtpTo.Name = "dtpTo";
-            this.dtpTo.Size = new System.Drawing.Size(155, 29);
+            this.dtpTo.Size = new System.Drawing.Size(117, 24);
             this.dtpTo.TabIndex = 30;
             this.dtpTo.Value = new System.DateTime(2020, 11, 15, 0, 0, 0, 0);
             // 
@@ -357,10 +296,9 @@
             this.lblTo.BackColor = System.Drawing.Color.Transparent;
             this.lblTo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblTo.ForeColor = System.Drawing.Color.Black;
-            this.lblTo.Location = new System.Drawing.Point(695, 15);
-            this.lblTo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTo.Location = new System.Drawing.Point(521, 12);
             this.lblTo.Name = "lblTo";
-            this.lblTo.Size = new System.Drawing.Size(37, 17);
+            this.lblTo.Size = new System.Drawing.Size(30, 13);
             this.lblTo.TabIndex = 29;
             this.lblTo.Text = "Đến";
             this.lblTo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -371,10 +309,9 @@
             this.dtpFrom.CustomFormat = "dd-MM-yyyy";
             this.dtpFrom.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpFrom.Location = new System.Drawing.Point(531, 6);
-            this.dtpFrom.Margin = new System.Windows.Forms.Padding(4);
+            this.dtpFrom.Location = new System.Drawing.Point(398, 5);
             this.dtpFrom.Name = "dtpFrom";
-            this.dtpFrom.Size = new System.Drawing.Size(155, 29);
+            this.dtpFrom.Size = new System.Drawing.Size(117, 24);
             this.dtpFrom.TabIndex = 31;
             this.dtpFrom.Value = new System.DateTime(2020, 11, 15, 0, 0, 0, 0);
             // 
@@ -384,10 +321,9 @@
             this.lblFrom.BackColor = System.Drawing.Color.Transparent;
             this.lblFrom.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblFrom.ForeColor = System.Drawing.Color.Black;
-            this.lblFrom.Location = new System.Drawing.Point(491, 15);
-            this.lblFrom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblFrom.Location = new System.Drawing.Point(368, 12);
             this.lblFrom.Name = "lblFrom";
-            this.lblFrom.Size = new System.Drawing.Size(27, 17);
+            this.lblFrom.Size = new System.Drawing.Size(22, 13);
             this.lblFrom.TabIndex = 28;
             this.lblFrom.Text = "Từ";
             this.lblFrom.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -398,10 +334,9 @@
             this.cbExpenseType.DisplayMember = "ExpenseTypeName";
             this.cbExpenseType.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbExpenseType.FormattingEnabled = true;
-            this.cbExpenseType.Location = new System.Drawing.Point(737, 481);
-            this.cbExpenseType.Margin = new System.Windows.Forms.Padding(4);
+            this.cbExpenseType.Location = new System.Drawing.Point(553, 391);
             this.cbExpenseType.Name = "cbExpenseType";
-            this.cbExpenseType.Size = new System.Drawing.Size(160, 32);
+            this.cbExpenseType.Size = new System.Drawing.Size(121, 26);
             this.cbExpenseType.TabIndex = 32;
             this.cbExpenseType.ValueMember = "ExpenseTypeId";
             this.cbExpenseType.SelectedIndexChanged += new System.EventHandler(this.cbExpenseType_SelectedIndexChanged);
@@ -416,10 +351,9 @@
             this.lblExpenseType.BackColor = System.Drawing.Color.Transparent;
             this.lblExpenseType.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(129)));
             this.lblExpenseType.ForeColor = System.Drawing.Color.Black;
-            this.lblExpenseType.Location = new System.Drawing.Point(629, 490);
-            this.lblExpenseType.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblExpenseType.Location = new System.Drawing.Point(472, 398);
             this.lblExpenseType.Name = "lblExpenseType";
-            this.lblExpenseType.Size = new System.Drawing.Size(92, 17);
+            this.lblExpenseType.Size = new System.Drawing.Size(75, 13);
             this.lblExpenseType.TabIndex = 33;
             this.lblExpenseType.Text = "Loại chi phí";
             this.lblExpenseType.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -442,17 +376,72 @@
             this.btnStatistic.IdleFillColor = System.Drawing.Color.White;
             this.btnStatistic.IdleForecolor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
             this.btnStatistic.IdleLineColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(62)))), ((int)(((byte)(204)))));
-            this.btnStatistic.Location = new System.Drawing.Point(365, 0);
-            this.btnStatistic.Margin = new System.Windows.Forms.Padding(5);
+            this.btnStatistic.Location = new System.Drawing.Point(274, 0);
+            this.btnStatistic.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnStatistic.Name = "btnStatistic";
-            this.btnStatistic.Size = new System.Drawing.Size(116, 42);
+            this.btnStatistic.Size = new System.Drawing.Size(87, 34);
             this.btnStatistic.TabIndex = 34;
             this.btnStatistic.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.btnStatistic.Click += new System.EventHandler(this.btnStatistic_Click);
             // 
+            // GITIdString
+            // 
+            this.GITIdString.DataPropertyName = "GITIdString";
+            this.GITIdString.HeaderText = "Mã đoàn";
+            this.GITIdString.Name = "GITIdString";
+            this.GITIdString.ReadOnly = true;
+            // 
+            // gITNameDataGridViewTextBoxColumn
+            // 
+            this.gITNameDataGridViewTextBoxColumn.DataPropertyName = "GITName";
+            this.gITNameDataGridViewTextBoxColumn.HeaderText = "Tên đoàn du lịch";
+            this.gITNameDataGridViewTextBoxColumn.Name = "gITNameDataGridViewTextBoxColumn";
+            this.gITNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // gITIdDataGridViewTextBoxColumn
+            // 
+            this.gITIdDataGridViewTextBoxColumn.DataPropertyName = "GITId";
+            this.gITIdDataGridViewTextBoxColumn.HeaderText = "GITId";
+            this.gITIdDataGridViewTextBoxColumn.Name = "gITIdDataGridViewTextBoxColumn";
+            this.gITIdDataGridViewTextBoxColumn.ReadOnly = true;
+            this.gITIdDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // expenseValueDataGridViewTextBoxColumn
+            // 
+            this.expenseValueDataGridViewTextBoxColumn.DataPropertyName = "ExpenseValue";
+            dataGridViewCellStyle2.Format = "N2";
+            this.expenseValueDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle2;
+            this.expenseValueDataGridViewTextBoxColumn.HeaderText = "Tổng chi phí (đ)";
+            this.expenseValueDataGridViewTextBoxColumn.Name = "expenseValueDataGridViewTextBoxColumn";
+            this.expenseValueDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // expenseTypeNameDataGridViewTextBoxColumn
+            // 
+            this.expenseTypeNameDataGridViewTextBoxColumn.DataPropertyName = "ExpenseTypeName";
+            this.expenseTypeNameDataGridViewTextBoxColumn.HeaderText = "Tên chi phí";
+            this.expenseTypeNameDataGridViewTextBoxColumn.Name = "expenseTypeNameDataGridViewTextBoxColumn";
+            this.expenseTypeNameDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // expenseTypeIdDataGridViewTextBoxColumn
+            // 
+            this.expenseTypeIdDataGridViewTextBoxColumn.DataPropertyName = "ExpenseTypeId";
+            this.expenseTypeIdDataGridViewTextBoxColumn.HeaderText = "Mã chi phí";
+            this.expenseTypeIdDataGridViewTextBoxColumn.Name = "expenseTypeIdDataGridViewTextBoxColumn";
+            this.expenseTypeIdDataGridViewTextBoxColumn.ReadOnly = true;
+            this.expenseTypeIdDataGridViewTextBoxColumn.Visible = false;
+            // 
+            // valueDataGridViewTextBoxColumn
+            // 
+            this.valueDataGridViewTextBoxColumn.DataPropertyName = "Value";
+            dataGridViewCellStyle6.Format = "N2";
+            this.valueDataGridViewTextBoxColumn.DefaultCellStyle = dataGridViewCellStyle6;
+            this.valueDataGridViewTextBoxColumn.HeaderText = "Chi phí (đ)";
+            this.valueDataGridViewTextBoxColumn.Name = "valueDataGridViewTextBoxColumn";
+            this.valueDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
             // ExpenseStatisticUC
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.btnStatistic);
             this.Controls.Add(this.lblExpenseType);
@@ -467,9 +456,8 @@
             this.Controls.Add(this.dtgGITTotalExpense);
             this.Controls.Add(this.searchGITExpensePanel);
             this.Controls.Add(this.lblGITExpenseStatistic);
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "ExpenseStatisticUC";
-            this.Size = new System.Drawing.Size(907, 847);
+            this.Size = new System.Drawing.Size(680, 688);
             this.Load += new System.EventHandler(this.ExpenseStatisticUC_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dtgGITTotalExpense)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bdsGITExpense)).EndInit();
@@ -505,12 +493,12 @@
         private System.Windows.Forms.Label lblExpenseType;
         private System.Windows.Forms.BindingSource bdsExpenseType;
         private Bunifu.Framework.UI.BunifuThinButton2 btnStatistic;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gITNameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn GITIdString;
-        private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn expenseValueDataGridViewTextBoxColumn;
         private System.Windows.Forms.BindingSource bdsGITExpense;
         private System.Windows.Forms.BindingSource bdsGITExpenseDetail;
+        private System.Windows.Forms.DataGridViewTextBoxColumn GITIdString;
+        private System.Windows.Forms.DataGridViewTextBoxColumn gITNameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn gITIdDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn expenseValueDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn expenseTypeNameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn expenseTypeIdDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn valueDataGridViewTextBoxColumn;

@@ -143,9 +143,9 @@
             this.lblFRM.ForeColor = System.Drawing.Color.DimGray;
             this.lblFRM.Location = new System.Drawing.Point(12, 18);
             this.lblFRM.Name = "lblFRM";
-            this.lblFRM.Size = new System.Drawing.Size(114, 16);
+            this.lblFRM.Size = new System.Drawing.Size(85, 16);
             this.lblFRM.TabIndex = 2;
-            this.lblFRM.Text = "TOUR DU LỊCH";
+            this.lblFRM.Text = "THỐNG KÊ";
             this.lblFRM.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // bunifuDragControl1

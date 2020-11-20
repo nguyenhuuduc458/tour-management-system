@@ -267,8 +267,8 @@ namespace PhanLop.UI.CustomerUI
 
             result = customerFirstName.ToUpper() + "-" +
                      customerLastName.ToUpper() + "-" +
-                     customerBirthday.Day.ToString("D2") + 
-                     customerBirthday.Month.ToString("D2") + 
+                     customerBirthday.Day.ToString("D2") + "/" +
+                     customerBirthday.Month.ToString("D2") + "/" +
                      customerBirthday.Year.ToString("D2") + "-" +
                      customerICNumber.ToUpper();
 

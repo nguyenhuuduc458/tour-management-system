@@ -57,12 +57,12 @@ namespace PhanLop.UI.StatisticUI
             if(!string.IsNullOrEmpty(search))
             {
                 List<IncomeDetailModel> listForSearch = listICDetail;
-                incomeDetailModelBindingSource.DataSource = listForSearch.Where(x => x.GITName.ToUpper().Contains(search.ToUpper()));
+                bdsIncomeDetail.DataSource = listForSearch.Where(x => x.GITName.ToUpper().Contains(search.ToUpper()));
                 dtgGITIncome.Refresh();
             }
             else
             {
-                incomeDetailModelBindingSource.DataSource = listICDetail;
+                bdsIncomeDetail.DataSource = listICDetail;
                 dtgGITIncome.Refresh();
             }
         }
@@ -74,8 +74,8 @@ namespace PhanLop.UI.StatisticUI
             IncomeStatistical ic = bdsIncome.Current as IncomeStatistical;
             if (ic != null)
             {
-                incomeDetailModelBindingSource.DataSource = service.getIncomeDetailModel(start,end,ic.TourId);
-                listICDetail = incomeDetailModelBindingSource.DataSource as List<IncomeDetailModel>;
+                bdsIncomeDetail.DataSource = service.getIncomeDetailModel(start,end,ic.TourId);
+                listICDetail = bdsIncomeDetail.DataSource as List<IncomeDetailModel>;
                 dtgGITIncome.Refresh();
             }
         }

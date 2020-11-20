@@ -42,17 +42,6 @@ namespace PhanLop.UI.StatisticUI
 
         private void txtSearchTour_TextChanged(object sender, EventArgs e)
         {
-            //string search = txtSearchGITExpense.Text;
-            //if (!String.IsNullOrEmpty(search))
-            //{
-            //    List<ExpenseStatisticalModel> listForSearch = listExpenseOrigin;
-            //    bdsGITExpense.DataSource = listForSearch.Where(x => x.GITName.ToUpper().Contains(search.ToUpper()));
-            //    dtgGITTotalExpense.Refresh();
-            //}
-            //else
-            //{
-            //    bdsGITExpense.DataSource = listExpenseOrigin;
-            //}
             string search = txtSearchTour.Text;
 
             if (!string.IsNullOrEmpty(search))
