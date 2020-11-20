@@ -60,5 +60,10 @@ namespace BUS.Services
         {
             repository.Update(entity);
         }
+
+        public void UpdateTour(T entity)
+        {
+            repository.UpdateTour(entity);
+        }
     }
 }

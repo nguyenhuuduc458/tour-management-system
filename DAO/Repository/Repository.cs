@@ -68,6 +68,13 @@ namespace DAO.Repository
             Complete();
         }
 
+        public void UpdateTour(T entity)
+        {
+            Context.Set<T>().Attach(entity);
+            Context.Entry(entity).State = EntityState.Modified;
+            //Context.Set<T>().AddOrUpdate(entity);
+        }
+
         public int Complete()
         {
             return Context.SaveChanges();

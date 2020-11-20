@@ -27,7 +27,7 @@ namespace DAO.Repository
                           on tgwg.GITId equals g.Id
                           where g.StartDate >= start && g.EndDate <= end
                           select tg;
-            return results;
+            return results.GroupBy(x => x.Id).Select(x => x.FirstOrDefault());
         }
 
         public IEnumerable<TourGuideDetailStatistical> getStatisticalModelFromToById(DateTime start, DateTime end, int tourGuideId)
@@ -38,13 +38,15 @@ namespace DAO.Repository
                           join g in context.GroupInclusiveTours
                           on tgwg.GITId equals g.Id
                           where g.StartDate >= start && g.EndDate <= end
+                          && tgwg.TourGuideId == tourGuideId
                           select new TourGuideDetailStatistical
                           {
                               GITName = g.GITName,
                               GITId = g.Id,
-                              Duty = tgwg.Duty
+                              Duty = tgwg.Duty,
+                              GITIdString = g.GITId
                           };
-            return results;
+            return results.ToList();
         }
 
         //public bool isICNumberExists(string icNumber)

@@ -9,6 +9,7 @@ namespace DTO.Models.Statistical
     public class GITOfTourModel
     {
         public string GITName { get; set; }
+        public string GITIdString { get; set; }
         public int NumberCustomerOfGit { get; set; }
         public double Revenue { get; set; }
 

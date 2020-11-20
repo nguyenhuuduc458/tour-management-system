@@ -16,7 +16,12 @@ namespace PhanLop.UI.StatisticUI
 {
     public partial class TourStatisticUC : UserControl
     {
-        
+        StatisticalServices services = StatisticalServices.getInstance();
+        List<TourStatisticalModel> listTourOrigin = new List<TourStatisticalModel>();
+        List<GITOfTourModel> listDetailOrigin = new List<GITOfTourModel>();
+
+        DateTime start;
+        DateTime end ;
 
         public TourStatisticUC()
         {
@@ -48,50 +53,68 @@ namespace PhanLop.UI.StatisticUI
             //{
             //    bdsGITExpense.DataSource = listExpenseOrigin;
             //}
+            string search = txtSearchTour.Text;
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                List<TourStatisticalModel> listForSearch = listTourOrigin;
+                bdsTour.DataSource = listForSearch.Where(x => x.TourName.ToUpper().Contains(search.ToUpper()));
+                dtgTour.Refresh();
+            }
+            else
+            {
+                bdsTour.DataSource = listTourOrigin;
+                dtgTour.Refresh();
+            }
         }
 
         private void txtSearchGITOfTour_TextChanged(object sender, EventArgs e)
         {
-            //string search = txtSearchGITExpenseDetail.Text;
-
-            //if(!String.IsNullOrEmpty(search))
-            //{
-            //    List<ExpenseModel> listForSearch = listExpenseDetailOrigin;
-            //    bdsGITExpenseDetail.DataSource = listForSearch.Where(x => x.ExpenseTypeName.ToUpper().Contains(search.ToUpper()));
-            //    dtgGITExpenseDetail.Refresh();
-            //}
-            //else
-            //{
-            //    bdsGITExpenseDetail.DataSource = listExpenseDetailOrigin;
-            //    dtgGITExpenseDetail.Refresh();
-            //}
+            string search = txtSearchGITOfTour.Text;
+            if(!string.IsNullOrEmpty(search))
+            {
+                List<GITOfTourModel> listForSearch = listDetailOrigin;
+                bdsGITOfTour.DataSource = listForSearch.Where(x => x.GITName.ToUpper().Contains(search.ToUpper()));
+                dtgTGWithGIT.Refresh();
+            }
+            else
+            {
+                bdsGITOfTour.DataSource = listDetailOrigin;
+                dtgTGWithGIT.Refresh();
+            }
         }
 
         private void dtgTour_CurrentCellChanged(object sender, EventArgs e)
         {
-            //ExpenseStatisticalModel ex = bdsGITExpense.Current as ExpenseStatisticalModel;
-            //if(ex != null)
-            //{
-            //    bdsGITExpenseDetail.DataSource = service.getExpenseDetailModel(ex.GITId);
-            //    listExpenseDetailOrigin = bdsGITExpenseDetail.DataSource as List<ExpenseModel>;
-            //    dtgGITExpenseDetail.Refresh();
-            //}
-            //else
-            //{
-            //    bdsGITExpenseDetail.DataSource = null;
-            //    dtgGITExpenseDetail.Refresh();
-            //}
+            TourStatisticalModel t = bdsTour.Current as TourStatisticalModel;
+            if(t != null)
+            {
+                bdsGITOfTour.DataSource = services.getTourDetailModel(start, end,t.TourId);
+                listDetailOrigin = bdsGITOfTour.DataSource as List<GITOfTourModel>;
+                dtgTGWithGIT.Refresh();
+            }
+            else
+            {
+                bdsGITOfTour.DataSource = null;
+                dtgTGWithGIT.Refresh();
+            }
         }
 
         private void btnStatistic_Click(object sender, EventArgs e)
         {
-            //DateTime start = DateTime.ParseExact(dtpFrom.Text, "dd-MM-yyyy", null);
-            //DateTime end = DateTime.ParseExact(dtpTo.Text, "dd-MM-yyyy", null);
-            //bdsGITExpense.DataSource = service.getExpenseModel(start, end);
-            //listExpenseOrigin = bdsGITExpense.DataSource as List<ExpenseStatisticalModel>;
-            //dtgGITTotalExpense.Refresh();
+            bdsTour.DataSource = services.getTourModel(start, end);
+            listTourOrigin = bdsTour.DataSource as List<TourStatisticalModel>;
+            dtgTour.Refresh();
         }
 
-        
+        private void dtpFrom_ValueChanged(object sender, EventArgs e)
+        {
+            start= DateTime.ParseExact(dtpFrom.Text, "dd-MM-yyyy", null);
+        }
+
+        private void dtpTo_ValueChanged(object sender, EventArgs e)
+        {
+            end = DateTime.ParseExact(dtpTo.Text, "dd-MM-yyyy", null);
+        }
     }
 }

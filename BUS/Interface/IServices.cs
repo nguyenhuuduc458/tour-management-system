@@ -18,6 +18,7 @@ namespace BUS.Interface
         void Update(T entity);
         void Delete(T entity);
         void DeleteRange(IEnumerable<T> entities);
+        void UpdateTour(T entity);
     }
 }
 

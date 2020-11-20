@@ -55,7 +55,7 @@ namespace BUS.Services
                 e.GITName = git.GITName;
                 e.GITId = git.Id;
                 e.ExpenseValue = sumExpense(ex);
-                e.toString();
+                e.GITIdString = git.GITId;
                 results.Add(e);
             }
             return results; 
@@ -89,18 +89,19 @@ namespace BUS.Services
                 t.TourName = tour.TourName;
                 t.TourId = git.TourId;
                 t.NumberGITOfTour= CountGIT(gits,tour.Id);
-                t.NumberCustomerOfTour = CountCustomerOfTour(tour.Id);
+                t.NumberCustomerOfTour = CountCustomerOfTour(start,end, tour.Id);
                 t.Revenue = SumRevenue(t.NumberCustomerOfTour, tour.TourPriceId);
+                t.TourIdString = tour.TourId;
                 results.Add(t);
             }
-            return results;
+            return results.GroupBy(x=>x.TourId).Select(x =>x.FirstOrDefault()).ToList();
         }
 
-        private int CountCustomerOfTour(int id)
+        private int CountCustomerOfTour(DateTime start, DateTime end,int id)
         {
             int count = 0;
-            List<GroupInclusiveTour> gits = gitServices.GetByTourId(id).ToList();
-            foreach(GroupInclusiveTour git in gits)
+            List<GroupInclusiveTour> gits = gitServices.getFromTo(start, end).Where(x=>x.TourId == id).ToList();
+            foreach (GroupInclusiveTour git in gits)
             {
                 count += CountCustomerOfGIT(git.Id);
             }
@@ -141,6 +142,7 @@ namespace BUS.Services
                 g.NumberCustomerOfGit = CountCustomerOfGIT(git.Id);
                 Tour t = tourServices.GetById(tourId);
                 g.Revenue = SumRevenue(g.NumberCustomerOfGit, t.TourPriceId);
+                g.GITIdString = git.GITId;
                 results.Add(g);
             }
             return results;
@@ -171,6 +173,8 @@ namespace BUS.Services
                 model.FirstName = tg.FirstName;
                 model.LastName = tg.LastName;
                 model.NumberOfGIT = listTGWG.Where(t => t.TourGuideId == tg.Id).Count();
+                model.TourGuideId = tg.Id;
+                model.TourGuideIdString = tg.TourGuideId;
 
                 results.Add(model);
             }
@@ -203,10 +207,11 @@ namespace BUS.Services
                 IncomeStatistical model = new IncomeStatistical();
                 model.TourName = t.TourName;
                 model.TourId = t.Id;
-                model.Revenue = SumRevenue(CountCustomerOfTour(t.Id),t.TourPriceId);
+                model.Revenue = SumRevenue(CountCustomerOfTour(start,end,t.Id),t.TourPriceId);
                 List<Expense> ex = expenseServices.GetAllByTourId(t.Id).ToList();
                 model.Expense = sumExpense(ex);
                 model.Income = model.Revenue - model.Expense;
+                model.TourIdString = t.TourId;
                 results.Add(model);
             }
             return results;
@@ -224,6 +229,7 @@ namespace BUS.Services
                 ic.Expense = sumExpense(ex);
                 ic.Revenue = SumRevenue(CountCustomerOfGIT(git.Id), t.TourPriceId);
                 ic.Income = ic.Revenue - ic.Expense;
+                ic.GITIdString = git.GITId;
                 results.Add(ic);
             }
 

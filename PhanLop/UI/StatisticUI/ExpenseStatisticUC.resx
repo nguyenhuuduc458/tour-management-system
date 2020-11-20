@@ -117,11 +117,14 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <metadata name="GITIdString.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <metadata name="bdsGITExpense.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
+    <value>644, 17</value>
   </metadata>
   <metadata name="bdsGITExpenseDetail.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>151, 17</value>
+    <value>803, 17</value>
   </metadata>
   <metadata name="bdsExpenseType.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>316, 17</value>
@@ -129,13 +132,13 @@
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="btnStatistic.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAAFcAAAAiCAYAAAAqJ0UeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEFSURBVGhD7dkxakJBGEVhN2Bp5Q6yAxsrQVxASsEFiK1p
-        xGwgjRYWprKzECxtbKwloogExaCIJFiEISGIkPDL5D10AePtzoHbzHQf003COWdMM3CFA1c4cIUDVzhw
-        hbvg9od7y5cXlsyOWcC8Ybu3u+J2B3srVF5tNPkyCssblh7X9tTZRLiZ0tymq5/4mkJz37+WLrxEuP45
-        023zpuCKAlcYuMLAFQauMHCFgSsMXGHgCgNXGLjCwBUGrjBwhYErDFxhF9y7+5lt30/xMYV2PP1ZKhf/
-        RNRbb1Zt7uIrCu25f7BibRnh+j001v9PmYXPw34cPq+47PYDVzhwhQNXOHBlc3YGffrTV4Gz280AAAAA
-        SUVORK5CYII=
+        iVBORw0KGgoAAAANSUhEUgAAAHQAAAAqCAYAAABiHn+gAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAEcSURBVHhe7doxSkNBGEVhN2Bp5Q7cgY2VIFmApZAFiK1p
+        xGzARgsLrexSCCltbKwloogEJaKEoKSQQZEQUH4Z3yNZwxzOgdvMlB/TzUJKKRxngsImKGyCwiYobILC
+        NgPtXo5iY/shFteuXWHLbifnwzlo52IUjZ1+XN18hpVXdmu2B3Fw9lKBrjbv4/bpu762EktfP7Hc6FWg
+        +dla+WVHQUEJCktQWILCEhSWoLAEhSUoLEFhCQpLUFiCwhIUlqCwBIUlKCxBYQkKS1BYgsISFJagsASF
+        JSisGejK5l28vk3rYyuxyfQ3ltbrn/P7x8+xezSsr6zETrvj2Np7rEDzWoeD/yfrylzGfB9/zEEdY4LC
+        JihsgsImKGop/gDYbtkrvpE9WgAAAABJRU5ErkJggg==
 </value>
   </data>
 </root>

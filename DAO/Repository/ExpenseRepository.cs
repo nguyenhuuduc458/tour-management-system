@@ -113,7 +113,8 @@ namespace DAO.Repository
                              ExpenseTypeName = et.ExpenseTypeName,
                              ExpenseTypeId_String = et.ExpenseTypeId,
                              GroupInclusiveTour = git,
-                             ExpenseType = et
+                             ExpenseType = et,
+                             
                              //ValueString = FormatMoney.format(e.Value)
                          };
             return result.ToList();

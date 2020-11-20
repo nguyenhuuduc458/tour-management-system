@@ -153,8 +153,9 @@ namespace PhanLop.UI.TourUI
                 // get generated tour id
                 tourId = generateTourId(tourDep, tourDes, tourTypeId);
 
-                tour.TourId = tourId;
+                //tour.TourId = tourId;
                 tour.Id = model.Id;
+                tour.TourId = model.TourId;
                 tour.TourName = txtTourName.Text;
                 tour.TourFeature = txtTourFeature.Text;
                 tour.TourDep = txtTourDep.Text;
@@ -185,7 +186,7 @@ namespace PhanLop.UI.TourUI
 
             // map to tour's id and price
             txtTourPriceIdTour.Text = tourPrice.TourPriceId.ToString();
-            txtTourPriceTour.Text = tourPrice.Price.ToString();
+            txtTourPriceTour.Text = FormatMoney.format(tourPrice.Price);
 
             // map to tour price
             txtTourPriceId.Text = tourPrice.TourPriceId.ToString();
@@ -264,8 +265,17 @@ namespace PhanLop.UI.TourUI
         private void dtgLocation_CurrentCellChanged(object sender, EventArgs e)
         {
             Location location = bdsLocation.Current as Location;
-            txtLocationId.Text = location.LocationId;
-            txtLocationName.Text = location.LocationName;
+            if(location != null)
+            {
+                txtLocationId.Text = location.LocationId;
+                txtLocationName.Text = location.LocationName;
+            }
+            else
+            {
+                txtLocationId.Text = "";
+                txtLocationName.Text = "";
+            }
+           
         }
 
         private void btnInsertLocationOrderNumber_Click(object sender, EventArgs e)
@@ -301,7 +311,7 @@ namespace PhanLop.UI.TourUI
                 {
                     TourDetail t = new TourDetail();
                     t.LocationId = Int32.Parse(r.Cells[3].Value.ToString());
-                    t.OrderNumber = Byte.Parse(r.Cells[4].Value.ToString());
+                    t.OrderNumber = Byte.Parse(r.Cells[2].Value.ToString());
                     t.TourId = tm.Id;
                     tourDetailServices.Insert(t);
                 }
@@ -511,7 +521,11 @@ namespace PhanLop.UI.TourUI
         private void addToDTGVTourDetail()
         {
             List<TourDetailModel> list = new List<TourDetailModel>();
-
+            byte i = 0;
+            if (bdsTourDetailModel.Count != 0)
+            {
+                i = Byte.Parse(bdsTourDetailModel.Count.ToString());
+            }
             // create list model from selected row in dtgLocation
             foreach (DataGridViewRow r in dtgLocation.SelectedRows)
             {
@@ -519,7 +533,8 @@ namespace PhanLop.UI.TourUI
                 t.LocationId = r.Cells[0].Value.ToString();
                 t.LocationName = r.Cells[2].Value.ToString();
                 t.TourId = txtTourId.ToString();
-
+                i++;
+                t.OrderNumber = i;
                 list.Add(t);
             }
 

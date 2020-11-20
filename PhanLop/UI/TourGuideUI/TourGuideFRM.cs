@@ -229,8 +229,8 @@ namespace PhanLop.UI.TourGuideUI
                         GroupInclusiveTour tmp = groupInclusiveTourServices.GetById(g.Id);
                         GroupInclusiveTour old = groupInclusiveTourServices.GetById(flag);
                         MessageBox.Show("Nhân viên " + txtFirstName.Text + " " + txtLastName.Text + " đã có nhiệm vụ trong đoàn " + tmp.GITName
-                                        + " trong thời gian " + tmp.StartDate + "-" + tmp.EndDate + " nên không thể nhận phụ trách đoàn " +
-                                        old.GITName + " do có thời gian trùng (" + old.StartDate + "-" + old.EndDate + ")");
+                                        + " trong thời gian " + tmp.StartDate.ToShortDateString() + "-" + tmp.EndDate.ToShortDateString() + " nên không thể nhận phụ trách đoàn " +
+                                        old.GITName + " do có thời gian trùng (" + old.StartDate.ToShortDateString() + "-" + old.EndDate.ToShortDateString() + ")");
                     }
                     else
                     {
@@ -296,14 +296,15 @@ namespace PhanLop.UI.TourGuideUI
 
         private void txtSearchGIT_TextChanged(object sender, EventArgs e)
         {
-            bdsGroupInclusiveTour.DataSource = groupInclusiveTourServices.SearchByName(txtSearchGIT.Text);
+            string search = txtSearchGIT.Text;
+            bdsGroupInclusiveTour.DataSource = groupInclusiveTourServices.getModel().Where(x=>x.GITName.ToUpper().Contains(search.ToUpper()));
         }
 
         List<TourGuideWithGITModel> list = new List<TourGuideWithGITModel>();
         private void txtSearchTourGuideWithGIT_TextChanged(object sender, EventArgs e)
         {
             if(list.Count() == 0 )
-            list = (List<TourGuideWithGITModel>)bdsTourGuideWithGIT.DataSource;
+            list = bdsGroupInclusiveTour.DataSource as List<TourGuideWithGITModel>;
 
             bdsTourGuideWithGIT.DataSource = list.Where(x => x.Duty.ToUpper().Contains(txtSearchTourGuideWithGIT.Text.ToUpper()) ||
                                                         x.GITName.ToUpper().Contains(txtSearchTourGuideWithGIT.Text.ToUpper()) ).ToList();
