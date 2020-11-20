@@ -63,7 +63,8 @@ namespace PhanLop.UI.GroupInclusiveTourUI
             {
                 txtGITId.Text = groupInclusiveTour.GITId;
                 txtGITName.Text = groupInclusiveTour.GITName;
-                cbTourId.SelectedValue = tourServices.GetTourIdFromId(groupInclusiveTour.TourId);
+                string tourId = groupInclusiveTour.TourIdName;
+                cbTourId.SelectedValue = tourServices.GetIdFromTourId(tourId);
                 dtpStartDate.Value = groupInclusiveTour.StartDate;
                 dtpEndDate.Value = groupInclusiveTour.EndDate;
 
@@ -193,8 +194,8 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         }
         private void btnSelectTour_Click(object sender, EventArgs e)
         {
-            SelectTourFRM selectTourFRM = new SelectTourFRM();
-            selectTourFRM.Show(this);
+            SelectTourFRM selectTourFRM = new SelectTourFRM(this);
+            selectTourFRM.Show();
         }
 
         private void txtSearchGIT_TextChanged(object sender, EventArgs e)
@@ -332,6 +333,11 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                      endDate.Year.ToString("D2");
 
             return result;
+        }
+
+        public void setTourId(int tourIdInt)
+        {
+            cbTourId.SelectedValue = tourIdInt;
         }
 
         #endregion

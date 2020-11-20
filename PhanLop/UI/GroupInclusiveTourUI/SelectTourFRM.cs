@@ -18,19 +18,20 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 {
     public partial class SelectTourFRM : Form
     {
+
         #region CUSTOM VARIABLES
         TourServices tourServices = TourServices.getInstance();
         TourPriceServices tourPriceSevices = TourPriceServices.getInstance();
-        
-        
+        GITUC gitUC;
         #endregion
 
-        public SelectTourFRM()
+        public SelectTourFRM(GITUC gitUC)
         {
+            this.gitUC = gitUC;
             InitializeComponent();
         }
 
-        private void CustomerFRM_Load(object sender, EventArgs e)
+        private void SelectTourFRM_Load(object sender, EventArgs e)
         {
             bdsTour.DataSource = tourServices.getModel();
             dtgTour.Refresh();
@@ -87,20 +88,14 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         private void btnSelect_Click(object sender, EventArgs e)
         {
             TourModel model = bdsTour.Current as TourModel;
-            GITUC.TourIdInt = model.Id;
-            GITUC.TourIdString = model.TourId;
-                this.Close();
+            int tourIdInt = model.Id;
 
+            gitUC.setTourId(tourIdInt);
+            this.Close();
         }
 
         private void txtSearchTour_TextChanged(object sender, EventArgs e)
         {
-            //if (txtSearchTour.Text == "")
-            //    bdsCustomer.DataSource = customerServices.GetAll();
-            //else
-            //{
-            //    bdsCustomer.DataSource = customerServices.searchByName(txtSearchTour.Text);
-            //}
             string search = txtSearchTour.Text;
             if(!string.IsNullOrEmpty(search))
             {
@@ -113,9 +108,5 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
             }
         }
-
-        #region OTHER FUNCTIONS
-
-        #endregion
     }
 }
