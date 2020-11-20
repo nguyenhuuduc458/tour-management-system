@@ -76,13 +76,13 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
         private void btnInsert_Click(object sender, EventArgs e)
         {
-            tourId = cbTourId.SelectedValue.ToString();
+            int tourIdInt = Int32.Parse(cbTourId.SelectedValue.ToString());
 
             if (validateInputForGIT())
             {
                 GroupInclusiveTour addGIT = new GroupInclusiveTour();
 
-                addGIT.TourId = tourServices.GetIdFromTourId(tourId);
+                addGIT.TourId = tourIdInt;
                 addGIT.GITName = txtGITName.Text;
                 addGIT.StartDate = dtpStartDate.Value;
                 addGIT.EndDate = dtpEndDate.Value;
@@ -138,7 +138,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            tourId = cbTourId.SelectedValue.ToString();
+            int tourIdInt = Int32.Parse(cbTourId.SelectedValue.ToString());
 
             if (groupInclusiveTourServices.isGITIDExist(txtGITId.Text))
             {
@@ -156,7 +156,7 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                     {
                         updateGIT.Id = model.Id;
                         updateGIT.GITName = txtGITName.Text;
-                        updateGIT.TourId = tourServices.GetIdFromTourId(tourId);
+                        updateGIT.TourId = tourIdInt;
                         updateGIT.StartDate = dtpStartDate.Value;
                         updateGIT.EndDate = dtpEndDate.Value;
                         updateGIT.GITId = generateGITID(updateGIT.GITName,
