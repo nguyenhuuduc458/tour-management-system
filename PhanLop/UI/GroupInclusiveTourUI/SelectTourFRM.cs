@@ -23,11 +23,13 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         TourServices tourServices = TourServices.getInstance();
         TourPriceServices tourPriceSevices = TourPriceServices.getInstance();
         GITUC gitUC;
+        int tourIdInt;
         #endregion
 
-        public SelectTourFRM(GITUC gitUC)
+        public SelectTourFRM(GITUC gitUC, int tourIdInt)
         {
             this.gitUC = gitUC;
+            this.tourIdInt = tourIdInt;
             InitializeComponent();
         }
 
@@ -35,6 +37,8 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         {
             bdsTour.DataSource = tourServices.getModel();
             dtgTour.Refresh();
+
+            getSelectedTour(tourIdInt);
         }
 
         private void dtgTour_CurrentCellChanged(object sender, EventArgs e)
@@ -106,6 +110,19 @@ namespace PhanLop.UI.GroupInclusiveTourUI
                 bdsTour.DataSource = tourServices.getModel();
                 dtgTour.Refresh();
 
+            }
+        }
+
+        private void getSelectedTour(int tourIdInt)
+        {
+            dtgTour.ClearSelection();
+            foreach (DataGridViewRow row in dtgTour.Rows)
+            {
+                if (Int32.Parse(row.Cells[0].Value.ToString()) == tourIdInt)
+                {
+                    dtgTour.Rows[row.Index].Selected = true;
+                    break;
+                }
             }
         }
     }

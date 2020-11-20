@@ -194,7 +194,8 @@ namespace PhanLop.UI.GroupInclusiveTourUI
         }
         private void btnSelectTour_Click(object sender, EventArgs e)
         {
-            SelectTourFRM selectTourFRM = new SelectTourFRM(this);
+            int tourIdInt = Int32.Parse(cbTourId.SelectedValue.ToString());
+            SelectTourFRM selectTourFRM = new SelectTourFRM(this, tourIdInt);
             selectTourFRM.Show();
         }
 
